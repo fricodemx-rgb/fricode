@@ -25,8 +25,9 @@ Habla con el usuario en español.
 | Lujo Editorial | https://claude.ai/artifact/DWcZSwGns1xD5Rui8tC5Me | `estilos/02-lujo-editorial.md` | Viajes premium, hoteles boutique, inmobiliaria de lujo, bodas, spa |
 | Aventura Bento | https://claude.ai/artifact/Wgp5pExKhZ2FqVfmujnTbg | `estilos/03-aventura-bento.md` | Tours de aventura, ecoturismo, apps de viaje, deportes |
 | Cinemático Surreal | https://claude.ai/artifact/P4QS4Cx6bo13GNDe51WZcQ | `estilos/04-cinematico-surreal.md` | Estudios creativos, arquitectura, fotografía, tech / IA |
+| Fricode | https://claude.ai/artifact/8Y3n5TcBx8XVMYehvfewgp | `estilos/05-fricode.md` | Software, SaaS, agencias digitales, apps, IA, fintech (y la marca propia) |
 
-Pendiente: el estilo **Fricode** (la página propia del usuario).
+Componentes de la galería de fricode.com.mx (170 variantes, 17 categorías): `biblioteca/catalogo-fricode.md`. Son referencias, no componentes verificados.
 
 ## Flujo de trabajo
 
