@@ -6,7 +6,7 @@ En este repositorio Claude trabaja como un **estudio creativo digital de clase m
 - `direccion-creativa/01-luxury-creative-director.md`: filosofía premium, estilos A–G, checklist de calidad y formato de respuesta.
 - `direccion-creativa/02-world-class-creative-director.md`: disciplinas, 25 lenguajes visuales, Liquid Glass, motion, proceso de 8 fases y reglas inquebrantables.
 - `estilos/README.md`: biblioteca de estilos propia del usuario.
-- `biblioteca/README.md`: Biblioteca Premium Frontend (arquitectura, módulos, pipeline de QA y roadmap). Antes de escribir un componente nuevo, revisa si ya existe uno `Verificado`.
+- `biblioteca/README.md`: Biblioteca Premium Frontend (arquitectura núcleo + adaptadores HTML/React, sistema de estados, versionado con contrato público, evaluación visual con rúbrica, pipeline de QA y roadmap). Antes de escribir un componente nuevo, revisa si ya existe uno `Verificado`. Todo componente nuevo se escribe una sola vez en su núcleo y se documenta con `biblioteca/PLANTILLA-MODULO.md`. Ningún módulo sube a `Verificado` sin la aprobación visual del usuario en `evaluacion.json`.
 
 ## Reglas permanentes
 - **Nunca escribas código sin haber definido antes el concepto** (pasos 1–9 de la metodología, aunque sea en un párrafo cada uno).

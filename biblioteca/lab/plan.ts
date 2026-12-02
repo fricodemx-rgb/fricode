@@ -1,0 +1,21 @@
+/** Los 18 módulos del roadmap (biblioteca/README.md). La fuente de verdad del estado real es el modulo.json de cada módulo. */
+export const PLAN: { id: string; nombre: string; etapa: string }[] = [
+  { id: '01', nombre: 'Liquid Glass Effects', etapa: '3' },
+  { id: '02', nombre: 'Glassmorphism Components', etapa: '1' },
+  { id: '03', nombre: 'Neumorphism Components', etapa: '1' },
+  { id: '04', nombre: 'GSAP Animations', etapa: '2' },
+  { id: '05', nombre: 'Scroll Interactions', etapa: '2' },
+  { id: '06', nombre: 'Typography Animations', etapa: '2' },
+  { id: '07', nombre: 'Cursor Effects', etapa: '2' },
+  { id: '08', nombre: 'Page Transitions', etapa: '4' },
+  { id: '09', nombre: 'Three.js Experiences', etapa: '5' },
+  { id: '10', nombre: 'WebGL Shaders', etapa: '5' },
+  { id: '11', nombre: 'Premium Navigation', etapa: '2' },
+  { id: '12', nombre: 'Hero Sections', etapa: '2' },
+  { id: '13', nombre: 'Interactive Cards', etapa: '2' },
+  { id: '14', nombre: 'Premium Buttons', etapa: '1' },
+  { id: '15', nombre: 'Responsive Layouts', etapa: '1' },
+  { id: '16', nombre: 'Background Effects', etapa: '1 / 5' },
+  { id: '17', nombre: 'Dashboard Components', etapa: '6' },
+  { id: '18', nombre: 'Luxury UI Components', etapa: '3' },
+];

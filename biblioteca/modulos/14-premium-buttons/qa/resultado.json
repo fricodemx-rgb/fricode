@@ -1,0 +1,367 @@
+{
+  "modulo": "14-premium-buttons",
+  "version": "0.1.0",
+  "estadoDeclarado": "En revisión visual",
+  "estadoMaximo": "En revisión visual",
+  "fecha": "2026-12-02T23:15:58.035Z",
+  "entorno": "Playwright 1.63.0, Chromium 158.0.8127.36, Node v22.23.5",
+  "aprobado": false,
+  "resumen": {
+    "ok": 16,
+    "falla": 0,
+    "pendiente": 1,
+    "noEjecutado": 1
+  },
+  "pruebas": [
+    {
+      "nombre": "Consola limpia",
+      "estado": "ok",
+      "detalle": "html: 0 errores, 0 warnings, 0 peticiones fallidas · react: 0 errores, 0 warnings, 0 peticiones fallidas · revision: 0 errores, 0 warnings, 0 peticiones fallidas"
+    },
+    {
+      "nombre": "Registro de errores",
+      "estado": "ok",
+      "detalle": "Error provocado: registrado · promesa rechazada: registrada · panel de alerta: visible"
+    },
+    {
+      "nombre": "Visual (4 anchos)",
+      "estado": "ok",
+      "detalle": "Coincide con la referencia de regresión: 390px 0.000 %, 768px 0.000 %, 1280px 0.000 %, 1920px 0.000 %"
+    },
+    {
+      "nombre": "Sin scroll horizontal",
+      "estado": "ok",
+      "detalle": "html y react: sin desbordamiento en 390, 768, 1280, 1920 px"
+    },
+    {
+      "nombre": "Accesibilidad (axe)",
+      "estado": "ok",
+      "detalle": "WCAG 2.2 A/AA + buenas prácticas. html: 0 violaciones · react: 0 violaciones",
+      "datos": []
+    },
+    {
+      "nombre": "Teclado y foco visible",
+      "estado": "ok",
+      "detalle": "18/18 elementos alcanzables con Tab, todos con foco visible; los deshabilitados no reciben foco"
+    },
+    {
+      "nombre": "Clic en deshabilitado",
+      "estado": "ok",
+      "detalle": "html: 8 deshabilitados clicados, 0 clics llegaron a la página · react: 8 deshabilitados clicados, 0 clics llegaron a la página"
+    },
+    {
+      "nombre": "Objetivos táctiles",
+      "estado": "ok",
+      "detalle": "Emulación móvil táctil 390 px (pointer: coarse): 16 botones habilitados, todos ≥ 44×44 px"
+    },
+    {
+      "nombre": "Estados interactivos",
+      "estado": "ok",
+      "detalle": "16 combinaciones estilo × variante: hover, foco y deshabilitado perceptibles (cambio ≥ 2 % del área del botón), la presión cambia la imagen y el deshabilitado no responde al hover (0 píxeles). Hojas: revision/corporativo-azul.png, revision/lujo-editorial.png, revision/aventura-bento.png, revision/cinematico-surreal.png",
+      "datos": {
+        "hojas": [
+          "revision/corporativo-azul.png",
+          "revision/lujo-editorial.png",
+          "revision/aventura-bento.png",
+          "revision/cinematico-surreal.png"
+        ],
+        "resumen": [
+          {
+            "estilo": "corporativo-azul",
+            "variante": "solido",
+            "duracionHoverMs": 500,
+            "cambioPx": {
+              "hover": 93.48,
+              "activo": 6.24,
+              "foco": 104.11,
+              "deshabilitado": 93.52,
+              "deshabilitadoHover": 0
+            }
+          },
+          {
+            "estilo": "corporativo-azul",
+            "variante": "fantasma",
+            "duracionHoverMs": 500,
+            "cambioPx": {
+              "hover": 97.23,
+              "activo": 8.88,
+              "foco": 108.32,
+              "deshabilitado": 7.41,
+              "deshabilitadoHover": 0
+            }
+          },
+          {
+            "estilo": "corporativo-azul",
+            "variante": "enlace",
+            "duracionHoverMs": 700,
+            "cambioPx": {
+              "hover": 2.62,
+              "activo": 2.59,
+              "foco": 14.56,
+              "deshabilitado": 5.63,
+              "deshabilitadoHover": 0
+            }
+          },
+          {
+            "estilo": "corporativo-azul",
+            "variante": "orbita",
+            "duracionHoverMs": 500,
+            "cambioPx": {
+              "hover": 20.34,
+              "activo": 3.25,
+              "foco": 28.46,
+              "deshabilitado": 2.12,
+              "deshabilitadoHover": 0
+            }
+          },
+          {
+            "estilo": "lujo-editorial",
+            "variante": "solido",
+            "duracionHoverMs": 800,
+            "cambioPx": {
+              "hover": 87.97,
+              "activo": 6.81,
+              "foco": 97.06,
+              "deshabilitado": 88.25,
+              "deshabilitadoHover": 0
+            }
+          },
+          {
+            "estilo": "lujo-editorial",
+            "variante": "fantasma",
+            "duracionHoverMs": 800,
+            "cambioPx": {
+              "hover": 89.65,
+              "activo": 7.49,
+              "foco": 98.86,
+              "deshabilitado": 6.23,
+              "deshabilitadoHover": 0
+            }
+          },
+          {
+            "estilo": "lujo-editorial",
+            "variante": "enlace",
+            "duracionHoverMs": 1120,
+            "cambioPx": {
+              "hover": 2.59,
+              "activo": 3.04,
+              "foco": 14.25,
+              "deshabilitado": 5.84,
+              "deshabilitadoHover": 0
+            }
+          },
+          {
+            "estilo": "lujo-editorial",
+            "variante": "orbita",
+            "duracionHoverMs": 800,
+            "cambioPx": {
+              "hover": 19.39,
+              "activo": 3.68,
+              "foco": 27.42,
+              "deshabilitado": 2.07,
+              "deshabilitadoHover": 0
+            }
+          },
+          {
+            "estilo": "aventura-bento",
+            "variante": "solido",
+            "duracionHoverMs": 400,
+            "cambioPx": {
+              "hover": 87.35,
+              "activo": 8.2,
+              "foco": 96.49,
+              "deshabilitado": 87.64,
+              "deshabilitadoHover": 0
+            }
+          },
+          {
+            "estilo": "aventura-bento",
+            "variante": "fantasma",
+            "duracionHoverMs": 400,
+            "cambioPx": {
+              "hover": 89.67,
+              "activo": 7.34,
+              "foco": 98.94,
+              "deshabilitado": 6.76,
+              "deshabilitadoHover": 0
+            }
+          },
+          {
+            "estilo": "aventura-bento",
+            "variante": "enlace",
+            "duracionHoverMs": 560,
+            "cambioPx": {
+              "hover": 2.6,
+              "activo": 2.94,
+              "foco": 14.39,
+              "deshabilitado": 6.51,
+              "deshabilitadoHover": 0
+            }
+          },
+          {
+            "estilo": "aventura-bento",
+            "variante": "orbita",
+            "duracionHoverMs": 400,
+            "cambioPx": {
+              "hover": 19.42,
+              "activo": 3.43,
+              "foco": 27.5,
+              "deshabilitado": 2.41,
+              "deshabilitadoHover": 0
+            }
+          },
+          {
+            "estilo": "cinematico-surreal",
+            "variante": "solido",
+            "duracionHoverMs": 900,
+            "cambioPx": {
+              "hover": 93.08,
+              "activo": 6.58,
+              "foco": 104.16,
+              "deshabilitado": 93.08,
+              "deshabilitadoHover": 0
+            }
+          },
+          {
+            "estilo": "cinematico-surreal",
+            "variante": "fantasma",
+            "duracionHoverMs": 900,
+            "cambioPx": {
+              "hover": 96.84,
+              "activo": 8.55,
+              "foco": 108.37,
+              "deshabilitado": 8.04,
+              "deshabilitadoHover": 0
+            }
+          },
+          {
+            "estilo": "cinematico-surreal",
+            "variante": "enlace",
+            "duracionHoverMs": 1260,
+            "cambioPx": {
+              "hover": 2.6,
+              "activo": 2.3,
+              "foco": 14.35,
+              "deshabilitado": 6.59,
+              "deshabilitadoHover": 0
+            }
+          },
+          {
+            "estilo": "cinematico-surreal",
+            "variante": "orbita",
+            "duracionHoverMs": 900,
+            "cambioPx": {
+              "hover": 19.19,
+              "activo": 3.24,
+              "foco": 27.23,
+              "deshabilitado": 2.31,
+              "deshabilitadoHover": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "nombre": "Movimiento reducido",
+      "estado": "ok",
+      "detalle": "24 elementos: 0 se desplazaron con el puntero; duración máxima de transición/animación 0.01 ms (límite 200 ms)"
+    },
+    {
+      "nombre": "Rendimiento",
+      "estado": "ok",
+      "detalle": "Interacción de 3 s. CPU 1×: 59.7 fps / p95 16.8 ms / 0 long tasks. CPU 4× (gama baja simulada), 3 corridas: 59.7 fps / p95 16.7 ms / 0 long tasks · 58.5 fps / p95 16.7 ms / 0 long tasks · 59.1 fps / p95 16.8 ms / 0 long tasks. Criterio: mediana ≥55 fps y long tasks en ≤1 de 3 corridas.",
+      "datos": {
+        "normal": {
+          "fps": 59.68583661446696,
+          "p95": 16.799999999999727,
+          "largos": 0,
+          "frames": 188
+        },
+        "lentos": [
+          {
+            "fps": 59.68632929074861,
+            "p95": 16.700000000000273,
+            "largos": 0,
+            "frames": 188
+          },
+          {
+            "fps": 58.48156277356121,
+            "p95": 16.700000000000273,
+            "largos": 0,
+            "frames": 192
+          },
+          {
+            "fps": 59.066191636977315,
+            "p95": 16.800000000000182,
+            "largos": 0,
+            "frames": 189
+          }
+        ]
+      }
+    },
+    {
+      "nombre": "Paridad HTML / React",
+      "estado": "ok",
+      "detalle": "24 botones: 0 con marcado distinto; diferencia de píxeles a 1280 px por intento: 0.000 %"
+    },
+    {
+      "nombre": "Peso",
+      "estado": "ok",
+      "detalle": "JS por entrada (incluye el núcleo que importa): core 2.99 KB · html 3.42 KB · react 3.62 KB — máx. 3.62 / 4 KB · CSS 1.29 / 2 KB (gzip; React no incluido, es dependencia externa)",
+      "datos": {
+        "rutas": {
+          "core": 2.9921875,
+          "html": 3.419921875,
+          "react": 3.6181640625
+        },
+        "css": 1.2900390625
+      }
+    },
+    {
+      "nombre": "Archivo único (artefacto)",
+      "estado": "ok",
+      "detalle": "21.4 KB, sin archivos locales; 24 botones renderizados; consola limpia y estilos aplicados"
+    },
+    {
+      "nombre": "Contrato público",
+      "estado": "ok",
+      "detalle": "api.json coincide con el paquete construido (v0.1.0); CHANGELOG con entrada para 0.1.0"
+    },
+    {
+      "nombre": "Navegadores",
+      "estado": "no ejecutado",
+      "detalle": "Chromium: ejecutado (todas las pruebas anteriores) · Firefox: no ejecutado (navegador no instalado en este entorno) · WebKit: no ejecutado (navegador no instalado en este entorno)"
+    },
+    {
+      "nombre": "Evaluación visual",
+      "estado": "pendiente",
+      "detalle": "Director: media 3.88/5 (Fidelidad visual 4, Iluminación 4, Profundidad 3, Suavidad de animaciones 4, Consistencia tipográfica 4, Composición 4, Responsive 4, UX 4). Falta la aprobación visual del usuario.",
+      "datos": {
+        "registrada": true,
+        "media": 3.88,
+        "puntajes": {
+          "Fidelidad visual": 4,
+          "Iluminación": 4,
+          "Profundidad": 3,
+          "Suavidad de animaciones": 4,
+          "Consistencia tipográfica": 4,
+          "Composición": 4,
+          "Responsive": 4,
+          "UX": 4
+        },
+        "usuario": null
+      }
+    },
+    {
+      "nombre": "Estado declarado",
+      "estado": "ok",
+      "detalle": "\"En revisión visual\" respaldado por la evidencia (máximo alcanzable hoy: \"En revisión visual\")",
+      "datos": {
+        "declarado": "En revisión visual",
+        "valido": true,
+        "faltantes": [],
+        "maximo": "En revisión visual"
+      }
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+/* Estilos solo de la página de demostración (no forman parte del componente). */
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #F4F4F2;
+  color: #16181D;
+  font: 400 1rem/1.6 "Inter Tight", system-ui, sans-serif;
+}
+.demo-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem 3rem;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: clamp(2rem, 6vw, 4.5rem) clamp(1rem, 4vw, 3rem) 2rem;
+}
+.demo-eyebrow {
+  margin: 0 0 0.75rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #5A5F6A;
+}
+.demo-cabecera h1 {
+  margin: 0;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.demo-intro { max-width: 46ch; margin: 1rem 0 0; color: #4A4F59; }
+.demo-intro code { font-size: 0.875em; }
+.demo-controles {
+  display: grid;
+  gap: 0.5rem;
+  min-width: min(100%, 260px);
+  font-size: 0.875rem;
+}
+.demo-controles input { width: 100%; accent-color: #16181D; }
+.demo-volver { color: #16181D; }
+.demo-rejilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 560px), 1fr));
+  gap: 1px;
+  max-width: 1440px;
+  margin: 0 auto clamp(2rem, 6vw, 4.5rem);
+  padding: 0 clamp(1rem, 4vw, 3rem);
+}
+.demo-panel {
+  display: grid;
+  align-content: center;
+  gap: 2rem;
+  min-height: 360px;
+  padding: clamp(2rem, 5vw, 4rem);
+  background: var(--fc-ground);
+  color: var(--fc-ink);
+  font-family: var(--fc-font-text);
+}
+.demo-panel__titulo {
+  margin: 0;
+  font: 400 0.75rem/1 var(--fc-font-text);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--fc-muted);
+}
+.demo-fila {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 2rem;
+}
+.demo-aviso {
+  position: fixed;
+  left: 50%;
+  bottom: 1.5rem;
+  margin: 0;
+  padding: 0.75rem 1.25rem;
+  border-radius: 999px;
+  background: #16181D;
+  color: #F4F4F2;
+  font-size: 0.875rem;
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+.demo-aviso.visible { opacity: 1; }
+.demo-panel { gap: 1.75rem; }

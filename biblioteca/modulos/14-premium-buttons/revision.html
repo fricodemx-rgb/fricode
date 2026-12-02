@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Botón premium · Banco de revisión — Lab Fricode</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;1,400&family=Manrope:wght@400;500;600&family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="../../tokens/estilos.css">
+<style>
+  /* Banco de revisión: cada variante, habilitada y deshabilitada, en cada estilo.
+     La QA lo recorre para capturar reposo · hover · activo · foco · deshabilitado. */
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: #F4F4F2; font: 400 0.875rem/1.5 system-ui, sans-serif; color: #16181D; }
+  h1 { margin: 0; padding: 2rem 2rem 1rem; font-size: 1.25rem; font-weight: 500; }
+  .rev-panel { padding: 2rem; background: var(--fc-ground); color: var(--fc-ink); font-family: var(--fc-font-text); }
+  .rev-panel h2 { margin: 0 0 1rem; font: 400 0.75rem/1 var(--fc-font-text); letter-spacing: 0.2em; text-transform: uppercase; color: var(--fc-muted); }
+  .rev-rejilla { display: grid; grid-template-columns: repeat(4, max-content); gap: 0.5rem 1rem; }
+  .rev-celda { display: flex; align-items: center; justify-content: center; width: 300px; height: 112px; }
+</style>
+</head>
+<body>
+<h1>Banco de revisión del botón premium</h1>
+<main id="revision"></main>
+<script type="module" src="./demo/revision.ts"></script>
+</body>
+</html>

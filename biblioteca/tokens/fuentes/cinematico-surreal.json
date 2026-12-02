@@ -1,0 +1,145 @@
+{
+  "name": "Estilo · Cinemático Surreal",
+  "version": 1,
+  "color": {
+    "themes": [
+      {
+        "id": "night",
+        "name": "Noche"
+      }
+    ],
+    "tokens": [
+      {
+        "name": "dusk",
+        "value": "#23272E",
+        "usage": "Fondo base de la página (tono de cielo al anochecer)."
+      },
+      {
+        "name": "slate",
+        "value": "#3A3F48",
+        "usage": "Superficies elevadas y degradado medio."
+      },
+      {
+        "name": "peach",
+        "value": "#E8C39E",
+        "usage": "Palabra acento del titular y luz del horizonte (9:1 sobre dusk). Una por pantalla."
+      },
+      {
+        "name": "pearl",
+        "value": "#F5F5F2",
+        "usage": "Titular y menú (13.7:1 sobre dusk)."
+      },
+      {
+        "name": "muted",
+        "value": "#B9BCC2",
+        "usage": "Texto de cuerpo (7.9:1 sobre dusk)."
+      },
+      {
+        "name": "line",
+        "value": "rgba(245,245,242,0.32)",
+        "usage": "Divisores, bordes de botón circular, órbitas y línea de scroll."
+      }
+    ]
+  },
+  "type": {
+    "fonts": [],
+    "families": {
+      "sans": "Outfit, \"Jost\", system-ui, sans-serif"
+    },
+    "groups": [
+      {
+        "name": "Texto",
+        "family": "sans",
+        "styles": [
+          {
+            "name": "display",
+            "fontSize": "88px",
+            "lineHeight": 1.05,
+            "fontWeight": 300,
+            "letterSpacing": "-0.02em",
+            "sample": "Imaginando más allá de la realidad.",
+            "usage": "Titular en pearl; una palabra en peach."
+          },
+          {
+            "name": "h2",
+            "fontSize": "48px",
+            "lineHeight": 1.1,
+            "fontWeight": 300,
+            "letterSpacing": "-0.01em",
+            "sample": "Trabajo seleccionado",
+            "usage": "Títulos de capítulo."
+          },
+          {
+            "name": "nav",
+            "fontSize": "12px",
+            "lineHeight": 1.2,
+            "fontWeight": 400,
+            "letterSpacing": "0.2em",
+            "sample": "PROYECTOS",
+            "usage": "Menú y enlaces en MAYÚSCULAS."
+          },
+          {
+            "name": "body",
+            "fontSize": "15px",
+            "lineHeight": 1.75,
+            "fontWeight": 300,
+            "sample": "Exploramos la frontera entre la imaginación y la realidad.",
+            "usage": "Párrafos cortos en muted, máximo 40 caracteres por línea."
+          },
+          {
+            "name": "caption",
+            "fontSize": "11px",
+            "lineHeight": 1.4,
+            "fontWeight": 400,
+            "letterSpacing": "0.24em",
+            "sample": "SCROLL",
+            "usage": "Indicador de scroll y créditos."
+          }
+        ]
+      }
+    ]
+  },
+  "spacing": {
+    "tokens": [
+      {
+        "name": "space-1",
+        "value": "8px",
+        "usage": "Gap entre botón circular y su etiqueta."
+      },
+      {
+        "name": "space-2",
+        "value": "24px",
+        "usage": "Gap entre titular, divisor y texto."
+      },
+      {
+        "name": "space-3",
+        "value": "48px",
+        "usage": "Margen lateral en móvil."
+      },
+      {
+        "name": "space-4",
+        "value": "96px",
+        "usage": "Margen lateral en escritorio."
+      },
+      {
+        "name": "space-5",
+        "value": "160px",
+        "usage": "Separación entre capítulos."
+      }
+    ]
+  },
+  "radius": {
+    "tokens": [
+      {
+        "name": "radius-none",
+        "value": "0px",
+        "usage": "Imágenes, contenedores y todo lo demás: cero radios."
+      },
+      {
+        "name": "radius-full",
+        "value": "999px",
+        "usage": "Solo el botón circular de flecha."
+      }
+    ]
+  }
+}

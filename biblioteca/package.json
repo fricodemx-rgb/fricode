@@ -1,0 +1,29 @@
+{
+  "name": "fricode-biblioteca",
+  "private": true,
+  "type": "module",
+  "description": "Biblioteca Premium Frontend de Fricode: lab, módulos y pipeline de QA.",
+  "scripts": {
+    "tokens": "node scripts/tokens.mjs",
+    "dev": "npm run tokens && vite",
+    "typecheck": "tsc --noEmit",
+    "build": "npm run tokens && tsc --noEmit && vite build && node scripts/empaquetar.mjs",
+    "qa": "npm run build && node qa/run.mjs",
+    "qa:aprobar": "npm run build && node qa/run.mjs --aprobar",
+    "contrato": "node scripts/contrato.mjs",
+    "publicar": "node scripts/publicar.mjs",
+    "test:infra": "node --test scripts/*.test.mjs"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "axe-core": "4.14.1",
+    "pixelmatch": "8.0.0",
+    "playwright": "1.63.0",
+    "pngjs": "7.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "5.9.3",
+    "vite": "8.3.8"
+  }
+}

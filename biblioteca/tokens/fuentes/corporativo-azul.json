@@ -1,0 +1,186 @@
+{
+  "name": "Estilo · Corporativo Azul",
+  "version": 1,
+  "color": {
+    "themes": [
+      {
+        "id": "light",
+        "name": "Claro"
+      }
+    ],
+    "tokens": [
+      {
+        "name": "navy",
+        "value": "#1E2A47",
+        "usage": "Fondo del hero (overlay sobre foto), footer, botón secundario. Texto blanco encima: 14:1."
+      },
+      {
+        "name": "steel-strong",
+        "value": "#3F6F94",
+        "usage": "Botón primario y enlaces. Texto blanco encima: 5.4:1."
+      },
+      {
+        "name": "steel",
+        "value": "#4F7FA3",
+        "usage": "Iconos de línea, títulos de sección grandes (24px+). No usar como fondo de texto pequeño blanco (4.3:1)."
+      },
+      {
+        "name": "teal",
+        "value": "#2F6E86",
+        "usage": "CTA del menú ('Contacto'). Texto blanco encima: 5.7:1."
+      },
+      {
+        "name": "indigo",
+        "value": "#3E5A9A",
+        "usage": "Acento secundario, botón alterno en tarjetas destacadas."
+      },
+      {
+        "name": "mist",
+        "value": "#EEF2F6",
+        "usage": "Fondo de secciones claras y de la curva divisoria."
+      },
+      {
+        "name": "card",
+        "value": "#FFFFFF",
+        "usage": "Tarjetas de servicio."
+      },
+      {
+        "name": "ink",
+        "value": "#2B2F3A",
+        "usage": "Texto principal sobre mist o card (11.9:1)."
+      },
+      {
+        "name": "muted",
+        "value": "#5E6778",
+        "usage": "Texto secundario y descripciones (5:1 sobre mist)."
+      },
+      {
+        "name": "hairline",
+        "value": "#D5DCE5",
+        "usage": "Divisores verticales entre columnas y bordes finos."
+      }
+    ]
+  },
+  "type": {
+    "fonts": [],
+    "families": {
+      "sans": "\"Source Sans 3\", \"Segoe UI\", system-ui, sans-serif"
+    },
+    "groups": [
+      {
+        "name": "Texto",
+        "family": "sans",
+        "styles": [
+          {
+            "name": "display",
+            "fontSize": "72px",
+            "lineHeight": 1.05,
+            "fontWeight": 500,
+            "letterSpacing": "-0.01em",
+            "sample": "Estrategia que sostiene decisiones",
+            "usage": "Titular del hero, blanco sobre foto con overlay navy."
+          },
+          {
+            "name": "h2",
+            "fontSize": "40px",
+            "lineHeight": 1.15,
+            "fontWeight": 500,
+            "sample": "Cómo trabajamos",
+            "usage": "Títulos de bloque."
+          },
+          {
+            "name": "h3",
+            "fontSize": "24px",
+            "lineHeight": 1.25,
+            "fontWeight": 600,
+            "sample": "Estrategia de negocio",
+            "usage": "Título de tarjeta de servicio."
+          },
+          {
+            "name": "eyebrow",
+            "fontSize": "14px",
+            "lineHeight": 1.4,
+            "fontWeight": 500,
+            "letterSpacing": "0.12em",
+            "sample": "NUESTRO ENFOQUE",
+            "usage": "Títulos de sección en MAYÚSCULAS, color steel-strong."
+          },
+          {
+            "name": "body",
+            "fontSize": "17px",
+            "lineHeight": 1.65,
+            "fontWeight": 400,
+            "sample": "Acompañamos a direcciones generales en decisiones que no admiten improvisación.",
+            "usage": "Párrafos, color ink o muted."
+          },
+          {
+            "name": "button",
+            "fontSize": "15px",
+            "lineHeight": 1,
+            "fontWeight": 600,
+            "letterSpacing": "0.02em",
+            "sample": "Agenda una reunión",
+            "usage": "Etiquetas de botón."
+          }
+        ]
+      }
+    ]
+  },
+  "spacing": {
+    "tokens": [
+      {
+        "name": "space-1",
+        "value": "8px",
+        "usage": "Separación entre icono y texto."
+      },
+      {
+        "name": "space-2",
+        "value": "16px",
+        "usage": "Gap interno de tarjeta."
+      },
+      {
+        "name": "space-3",
+        "value": "32px",
+        "usage": "Padding de tarjeta, gap de columnas."
+      },
+      {
+        "name": "space-4",
+        "value": "64px",
+        "usage": "Separación entre bloques en móvil."
+      },
+      {
+        "name": "space-5",
+        "value": "128px",
+        "usage": "Separación entre secciones en escritorio."
+      }
+    ]
+  },
+  "radius": {
+    "tokens": [
+      {
+        "name": "radius-sm",
+        "value": "2px",
+        "usage": "Botones (casi rectos: transmiten rigor)."
+      },
+      {
+        "name": "radius-md",
+        "value": "4px",
+        "usage": "Tarjetas."
+      },
+      {
+        "name": "radius-lg",
+        "value": "12px",
+        "usage": "Contenedores de imagen grandes."
+      }
+    ]
+  },
+  "shadow": {
+    "tokens": [
+      {
+        "name": "shadow-card",
+        "value": "0 12px 32px rgba(30,42,71,0.10)",
+        "usage": "Tarjetas que se montan sobre el hero."
+      }
+    ]
+  }
+}

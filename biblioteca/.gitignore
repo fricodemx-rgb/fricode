@@ -1,0 +1,8 @@
+node_modules/
+dist/
+dist-core/
+standalone/
+.tmp-*
+
+# Capturas que se regeneran en cada QA. Se versionan la referencia aprobada (qa/referencia/) y las hojas de revisión (qa/revision/).
+modulos/*/qa/capturas/

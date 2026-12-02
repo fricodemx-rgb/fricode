@@ -1,0 +1,28 @@
+{
+  "version": "1.0.0",
+  "descripcion": "Rúbrica de evaluación visual de la Biblioteca Premium Frontend. Cada criterio se califica de 1 a 5 mirando la hoja de revisión (capturas de estados, tira de animación y capturas a 4 anchos), no el código. Un criterio puede ser N/A solo si el componente no usa ese recurso, y siempre con la razón escrita.",
+  "escala": {
+    "1": "Roto o amateur: se nota a simple vista.",
+    "2": "Funciona, pero se ve genérico o de plantilla.",
+    "3": "Correcto y limpio; no destaca.",
+    "4": "Premium: cuidado, intencional, consistente.",
+    "5": "Excepcional: a la altura de los mejores estudios (Apple, Linear, Stripe, Awwwards)."
+  },
+  "reglas": {
+    "minimoDirector": 3,
+    "minimoVerificado": 4,
+    "aprobacionUsuario": "Obligatoria para Verificado. La QA técnica nunca basta por sí sola."
+  },
+  "criterios": [
+    { "id": "fidelidad", "nombre": "Fidelidad visual", "pregunta": "¿Respeta el sistema de diseño de cada estilo (tokens, paleta, radios, carácter)? ¿Se reconoce cada estilo?", "naPermitido": false },
+    { "id": "iluminacion", "nombre": "Iluminación", "pregunta": "¿La luz es coherente (brillos, sombras, gradientes de luz) y verosímil? En componentes planos: ¿el contraste y el valor tonal crean jerarquía clara?", "naPermitido": true },
+    { "id": "profundidad", "nombre": "Profundidad", "pregunta": "¿Las capas (relleno, etiqueta, icono, sombra, paralaje) generan una sensación de profundidad física y ordenada?", "naPermitido": false },
+    { "id": "reflejos", "nombre": "Reflejos", "pregunta": "¿Los reflejos especulares y brillos se comportan como un material real?", "naPermitido": true },
+    { "id": "refraccion", "nombre": "Refracción", "pregunta": "¿La distorsión del fondo a través del material es creíble y legible?", "naPermitido": true },
+    { "id": "suavidad", "nombre": "Suavidad de animaciones", "pregunta": "¿La tira de animación muestra una curva sin saltos, con easing intencional y duración adecuada? ¿Se mantiene a 60 fps?", "naPermitido": false },
+    { "id": "tipografia", "nombre": "Consistencia tipográfica", "pregunta": "¿Peso, tamaño, tracking y mayúsculas son coherentes entre variantes y fieles a la tipografía de cada estilo? ¿El texto se mantiene nítido en todos los estados?", "naPermitido": false },
+    { "id": "composicion", "nombre": "Composición", "pregunta": "¿Proporciones, aire interior, alineación de icono y etiqueta, y relación entre variantes se sienten equilibradas?", "naPermitido": false },
+    { "id": "responsive", "nombre": "Responsive", "pregunta": "¿Se ve igual de cuidado a 390, 768, 1280 y 1920 px? ¿Los objetivos táctiles son cómodos?", "naPermitido": false },
+    { "id": "ux", "nombre": "UX", "pregunta": "¿Cada estado comunica claramente qué pasa (hover, presión, foco de teclado, deshabilitado)? ¿Es predecible y accesible?", "naPermitido": false }
+  ]
+}

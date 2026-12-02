@@ -1,0 +1,221 @@
+/* fc-boton — núcleo visual compartido por todos los adaptadores.
+   Solo lee variables semánticas --fc-* (tokens/semantica.json): el mismo componente
+   adopta cualquier estilo de la biblioteca vía [data-estilo] en un ancestro.
+
+   Estados: reposo · hover · active (presión) · focus-visible · disabled.
+   Animaciones solo con transform / translate / scale / opacity → compositor (GPU). */
+
+fc-boton { display: contents; }
+
+.fc-boton {
+  --fc-boton-bg: transparent;
+  --fc-boton-fg: var(--fc-ink);
+  --fc-boton-relleno: var(--fc-strong);
+  --fc-boton-fg-activo: var(--fc-on-strong);
+  --fc-boton-borde: transparent;
+
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 48px;
+  margin: 0;
+  padding: 0 2rem;
+  overflow: hidden;
+  border: 1px solid var(--fc-boton-borde);
+  border-radius: var(--fc-radius-control);
+  background: var(--fc-boton-bg);
+  color: var(--fc-boton-fg);
+  font: 500 0.9375rem/1 var(--fc-font-text);
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color var(--fc-dur) var(--fc-ease),
+    border-color var(--fc-dur) var(--fc-ease),
+    scale 0.18s var(--fc-ease),
+    opacity 0.2s ease;
+}
+
+/* Capa de relleno: sube desde abajo en hover/foco. */
+.fc-boton::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--fc-boton-relleno);
+  transform: translate3d(0, 101%, 0);
+  transition: transform var(--fc-dur) var(--fc-ease);
+}
+
+/* Etiqueta con "roll": el texto sale hacia arriba y entra su copia desde abajo. */
+.fc-boton__label {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.fc-boton__label > span {
+  position: relative;
+  display: inline-block;
+  transition: transform var(--fc-dur) var(--fc-ease);
+}
+.fc-boton__label > span[data-text]::after {
+  content: attr(data-text);
+  content: attr(data-text) / ''; /* texto alternativo vacío: el lector de pantalla no lo repite */
+  position: absolute;
+  left: 0;
+  top: 100%;
+}
+
+.fc-boton__icono {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex: none;
+  transition: transform var(--fc-dur) var(--fc-ease);
+}
+
+/* ── Estados interactivos (nunca en deshabilitado) ─────────────── */
+@media (hover: hover) {
+  .fc-boton:not(:disabled, [aria-disabled='true']):hover::before { transform: translate3d(0, 0, 0); }
+  .fc-boton:not(:disabled, [aria-disabled='true']):hover { color: var(--fc-boton-fg-activo); border-color: var(--fc-boton-relleno); }
+  .fc-boton:not(:disabled, [aria-disabled='true']):hover .fc-boton__label > span[data-text] { transform: translate3d(0, -100%, 0); }
+  .fc-boton:not(:disabled, [aria-disabled='true']):hover .fc-boton__icono { transform: translate3d(0.25rem, 0, 0); }
+}
+.fc-boton:focus-visible::before { transform: translate3d(0, 0, 0); }
+.fc-boton:focus-visible { color: var(--fc-boton-fg-activo); border-color: var(--fc-boton-relleno); }
+.fc-boton:focus-visible .fc-boton__label > span[data-text] { transform: translate3d(0, -100%, 0); }
+.fc-boton:focus-visible {
+  outline: 2px solid var(--fc-ink);
+  outline-offset: 4px;
+}
+
+/* Active: presión física sutil. `scale` es independiente del `translate` magnético. */
+.fc-boton:not(:disabled, [aria-disabled='true']):active { scale: 0.97; transition-duration: var(--fc-dur), var(--fc-dur), 0.08s, 0.2s; }
+
+/* Disabled: atenuado, sin relleno, sin magnetismo (lo bloquea el núcleo JS), sin cursor de acción. */
+.fc-boton:is(:disabled, [aria-disabled='true']) {
+  cursor: not-allowed;
+  opacity: 0.42;
+}
+
+/* ── Variantes ──────────────────────────────────────────────────── */
+
+/* Sólido: acción principal. */
+.fc-boton--solido {
+  --fc-boton-bg: var(--fc-strong);
+  --fc-boton-fg: var(--fc-on-strong);
+  --fc-boton-relleno: var(--fc-accent);
+  --fc-boton-fg-activo: var(--fc-on-accent);
+}
+
+/* Fantasma: borde fino (≥3:1 con el fondo), se rellena en hover. */
+.fc-boton--fantasma { --fc-boton-borde: var(--fc-line-control); }
+
+/* Enlace editorial: el subrayado se retira y vuelve a dibujarse; la flecha avanza. */
+.fc-boton--enlace {
+  min-height: 44px;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: 2px; /* solo redondea el anillo de foco */
+}
+/* El subrayado descansa al 40 %: en hover se retira y vuelve a dibujarse completo, y se queda así. */
+.fc-boton--enlace::before {
+  inset: auto 0 0.55rem 0;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.4;
+  transform: scaleX(1);
+  transform-origin: right;
+  transition: transform var(--fc-dur) var(--fc-ease), opacity var(--fc-dur) var(--fc-ease);
+}
+@media (hover: hover) {
+  .fc-boton--enlace:not(:disabled, [aria-disabled='true']):hover { color: var(--fc-ink); }
+  .fc-boton--enlace:not(:disabled, [aria-disabled='true']):hover::before {
+    opacity: 1;
+    transform: scaleX(1);
+    animation: fc-boton-subrayado calc(var(--fc-dur) * 1.4) var(--fc-ease) both;
+  }
+}
+.fc-boton--enlace:focus-visible { color: var(--fc-ink); }
+.fc-boton--enlace:focus-visible::before { opacity: 1; transform: scaleX(1); }
+
+@keyframes fc-boton-subrayado {
+  0% { transform: scaleX(1); transform-origin: right; }
+  45% { transform: scaleX(0); transform-origin: right; }
+  46% { transform: scaleX(0); transform-origin: left; }
+  100% { transform: scaleX(1); transform-origin: left; }
+}
+
+/* Órbita: círculo con icono + etiqueta en mayúsculas (lenguaje cinematográfico). */
+.fc-boton--orbita {
+  gap: 1rem;
+  min-height: 56px;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: 999px; /* sin borde visible: da forma de píldora al anillo de foco */
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.fc-boton--orbita::before { content: none; }
+.fc-boton__circulo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  flex: none;
+  border: 1px solid var(--fc-line-control);
+  border-radius: 50%;
+  transition: border-color var(--fc-dur) var(--fc-ease);
+}
+/* Disco de relleno con el icono invertido. Se revela desde el centro con clip-path: el disco y su icono
+   aparecen juntos en cada frame (antes el icono cambiaba de color a destiempo y se "disolvía" a medio camino). */
+.fc-boton__revelado {
+  position: absolute;
+  inset: -1px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--fc-strong);
+  color: var(--fc-on-strong);
+  clip-path: circle(0 at 50% 50%);
+  transition: clip-path var(--fc-dur) var(--fc-ease);
+}
+@media (hover: hover) {
+  .fc-boton--orbita:not(:disabled, [aria-disabled='true']):hover { color: var(--fc-ink); }
+  .fc-boton--orbita:not(:disabled, [aria-disabled='true']):hover .fc-boton__circulo { border-color: var(--fc-strong); }
+  .fc-boton--orbita:not(:disabled, [aria-disabled='true']):hover .fc-boton__revelado { clip-path: circle(50% at 50% 50%); }
+}
+.fc-boton--orbita:focus-visible { color: var(--fc-ink); }
+.fc-boton--orbita:focus-visible .fc-boton__circulo { border-color: var(--fc-strong); }
+.fc-boton--orbita:focus-visible .fc-boton__revelado { clip-path: circle(50% at 50% 50%); }
+
+/* Táctil: objetivos cómodos. */
+@media (pointer: coarse) {
+  .fc-boton { min-height: 52px; }
+  .fc-boton--orbita { min-height: 56px; }
+}
+
+/* Movimiento reducido: los estados cambian, sin desplazamientos ni escalas. */
+@media (prefers-reduced-motion: reduce) {
+  .fc-boton,
+  .fc-boton *,
+  .fc-boton::before,
+  .fc-boton *::before {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+  .fc-boton:active { scale: 1; }
+}

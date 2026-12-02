@@ -1,0 +1,180 @@
+{
+  "name": "Estilo · Aventura Bento",
+  "version": 1,
+  "color": {
+    "themes": [
+      {
+        "id": "light",
+        "name": "Claro"
+      }
+    ],
+    "tokens": [
+      {
+        "name": "ink",
+        "value": "#0B0F19",
+        "usage": "Titulares y texto principal (17:1 sobre cloud)."
+      },
+      {
+        "name": "night",
+        "value": "#0E1726",
+        "usage": "Tarjeta bento oscura y footer. Texto blanco encima."
+      },
+      {
+        "name": "paper",
+        "value": "#FFFFFF",
+        "usage": "Fondo principal de página."
+      },
+      {
+        "name": "cloud",
+        "value": "#F2F3F5",
+        "usage": "Tarjetas claras, etiquetas en píldora y botones fantasma."
+      },
+      {
+        "name": "accent",
+        "value": "#2563EB",
+        "usage": "Puntos de progreso, toggle y enlaces activos (texto blanco 5.2:1)."
+      },
+      {
+        "name": "muted",
+        "value": "#5F6673",
+        "usage": "Texto secundario (5.2:1 sobre cloud)."
+      },
+      {
+        "name": "sky",
+        "value": "#9DB8E0",
+        "usage": "Degradado de cielo detrás del hero (decorativo)."
+      }
+    ]
+  },
+  "type": {
+    "fonts": [],
+    "families": {
+      "sans": "\"Inter Tight\", Inter, system-ui, sans-serif",
+      "serif": "\"Instrument Serif\", Georgia, serif"
+    },
+    "groups": [
+      {
+        "name": "Texto",
+        "family": "sans",
+        "styles": [
+          {
+            "name": "display",
+            "family": "sans",
+            "fontSize": "64px",
+            "lineHeight": 1.0,
+            "fontWeight": 500,
+            "letterSpacing": "-0.03em",
+            "sample": "Montañas sin límites",
+            "usage": "Titular del hero, blanco y centrado. Las palabras clave van en el estilo serif-italic."
+          },
+          {
+            "name": "serif-italic",
+            "family": "serif",
+            "fontSize": "64px",
+            "lineHeight": 1.0,
+            "fontWeight": 400,
+            "fontStyle": "italic",
+            "sample": "sin límites",
+            "usage": "Palabras acento dentro de los titulares, mezcladas con la sans."
+          },
+          {
+            "name": "h2",
+            "family": "sans",
+            "fontSize": "48px",
+            "lineHeight": 1.05,
+            "fontWeight": 500,
+            "letterSpacing": "-0.03em",
+            "sample": "Descubre nuestros tours",
+            "usage": "Títulos de sección (mezclar con serif-italic)."
+          },
+          {
+            "name": "label",
+            "family": "sans",
+            "fontSize": "11px",
+            "lineHeight": 1.2,
+            "fontWeight": 600,
+            "letterSpacing": "0.08em",
+            "sample": "TU VIAJE",
+            "usage": "Etiqueta de sección en píldora cloud."
+          },
+          {
+            "name": "body",
+            "family": "sans",
+            "fontSize": "16px",
+            "lineHeight": 1.6,
+            "fontWeight": 400,
+            "sample": "Viajes hechos a tu ritmo, por rutas que casi nadie recorre.",
+            "usage": "Párrafos."
+          },
+          {
+            "name": "stat",
+            "family": "sans",
+            "fontSize": "44px",
+            "lineHeight": 1.0,
+            "fontWeight": 400,
+            "letterSpacing": "-0.03em",
+            "sample": "8,000 m",
+            "usage": "Fila de cifras grandes."
+          }
+        ]
+      }
+    ]
+  },
+  "spacing": {
+    "tokens": [
+      {
+        "name": "space-1",
+        "value": "8px",
+        "usage": "Gap entre chips."
+      },
+      {
+        "name": "space-2",
+        "value": "16px",
+        "usage": "Gap del grid bento."
+      },
+      {
+        "name": "space-3",
+        "value": "24px",
+        "usage": "Padding de tarjeta."
+      },
+      {
+        "name": "space-4",
+        "value": "64px",
+        "usage": "Separación interna de sección."
+      },
+      {
+        "name": "space-5",
+        "value": "120px",
+        "usage": "Separación entre secciones."
+      }
+    ]
+  },
+  "radius": {
+    "tokens": [
+      {
+        "name": "radius-md",
+        "value": "16px",
+        "usage": "Tarjetas del carrusel."
+      },
+      {
+        "name": "radius-lg",
+        "value": "24px",
+        "usage": "Tarjetas bento."
+      },
+      {
+        "name": "radius-full",
+        "value": "999px",
+        "usage": "Botones, etiquetas y flechas circulares."
+      }
+    ]
+  },
+  "shadow": {
+    "tokens": [
+      {
+        "name": "shadow-float",
+        "value": "0 24px 48px rgba(11,15,25,0.16)",
+        "usage": "Tarjeta central del carrusel."
+      }
+    ]
+  }
+}

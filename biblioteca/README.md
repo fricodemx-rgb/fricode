@@ -2,45 +2,154 @@
 
 Componentes reutilizables y verificados para los proyectos de Fricode. Se construye por etapas, con código real y pruebas reales.
 
-> **Estado actual: plan aprobado pendiente. Todavía no hay ningún componente construido.** Cada módulo se marca aquí cuando existe y pasa QA.
+> **Estado actual: Etapa 0 (cimientos) construida; está pendiente tu revisión.** Hay **un** componente: `14 Premium Buttons v0.1.0`, en estado **En revisión visual**. No hay ningún componente `Verificado` todavía. El estado real de cada módulo vive en su `modulo.json` y lo comprueba la QA.
 
 ---
 
-## 1. Decisión de arquitectura: núcleo agnóstico + adaptadores
+## 1. Arquitectura: un núcleo, varios adaptadores
 
-Nuestros entregables viven en dos mundos:
-
-1. **Artefactos de un solo archivo** (como las páginas ya publicadas: Tours Salinas, Cuenca CDMX): HTML con librerías por CDN y sin paso de build.
-2. **Proyectos de producción**: Next.js o Astro con React, TypeScript y Tailwind.
-
-Por eso cada componente se escribe como un **núcleo agnóstico** (CSS + TypeScript sin framework) y luego se envuelve:
+Nuestros entregables viven en dos mundos: **artefactos de un solo archivo** (HTML sin paso de build) y **proyectos de producción** (Next.js / Astro con React y TypeScript). Para no mantener dos implementaciones, todo lo que define a un componente vive **una sola vez** en su núcleo:
 
 ```
-núcleo (CSS + TS vanilla)  ──►  demo.html  (standalone, CDN: listo para artefactos)
-                           └─►  React     (wrapper fino: listo para Next/Astro)
+                  ┌──────────────── núcleo (core/) ────────────────┐
+                  │ PROPIEDADES   esquema público de props          │
+                  │ normalizarProps  validación + valores por defecto│
+                  │ describirX    anatomía única → árbol VNodo      │
+                  │ x.css         estilos (solo variables --fc-*)   │
+                  │ comportamiento (p. ej. magnetismo), sin framework│
+                  └───────────────┬───────────────────┬─────────────┘
+                                  │                   │
+             nucleo/vnodo.ts aDOM()│                   │aReact() nucleo/react.ts
+                                  ▼                   ▼
+                  html/  <fc-boton> (Web Component,    react/  <Boton> (componente
+                         light DOM)                           React 19)
+                                  │                   │
+                                  ▼                   ▼
+                  standalone/*.html (artefactos)     Next.js / Astro
 ```
 
-Así un mismo efecto, por ejemplo el Liquid Glass, sirve en ambos mundos sin escribirse dos veces.
+- **Un solo marcado:** `describirBoton()` devuelve un árbol neutro (`VNodo`). El adaptador HTML lo convierte en DOM y el de React en elementos React. La prueba **Paridad HTML / React** verifica que ambos producen el mismo marcado y los mismos píxeles.
+- **Un solo esquema:** `PROPIEDADES` alimenta la validación, los atributos del elemento HTML, la documentación y el contrato de versión.
+- **Un solo CSS**, que solo lee variables semánticas `--fc-*`. El mismo componente adopta cualquier estilo de la biblioteca con `data-estilo="lujo-editorial"` (o el que sea) en un ancestro.
+- **Los adaptadores son delgados:** ~0.4 KB (HTML) y ~0.6 KB (React) gzip encima del núcleo. React es dependencia externa (`peer`) y nunca se empaqueta.
 
 ## 2. Estructura
 
 ```
 biblioteca/
-├── README.md                ← este archivo: catálogo + estado
-├── PLANTILLA-MODULO.md      ← plantilla obligatoria de documentación
-├── tokens/                  ← puente con los sistemas de diseño (CSS vars por estilo)
+├── README.md                 ← este archivo: arquitectura, procesos y catálogo
+├── PLANTILLA-MODULO.md       ← plantilla obligatoria de documentación (12 campos)
+├── package.json              ← scripts (ver §8)
+├── vite.config.ts            ← Lab + todas las páginas .html de cada módulo
+├── tsconfig.json             ← TypeScript estricto
+├── index.html · lab/         ← el Lab: galería con estado, versión y QA de cada módulo
+├── nucleo/                   ← infraestructura compartida por todos los módulos
+│   ├── vnodo.ts              ←   árbol neutro + aDOM()
+│   ├── react.ts              ←   aReact()
+│   └── registro.ts           ←   registro de errores en tiempo de ejecución
+├── tokens/
+│   ├── fuentes/*.json        ← tokens de cada sistema de diseño (copiados de los artefactos)
+│   ├── semantica.json        ← roles --fc-* y su valor en cada estilo
+│   └── estilos.css           ← GENERADO: un bloque [data-estilo="…"] por estilo
 ├── modulos/
-│   └── 01-liquid-glass/
-│       ├── README.md        ← documentación según la plantilla
-│       ├── core/            ← liquid-glass.css + liquid-glass.ts (sin framework)
-│       ├── react/           ← LiquidGlassPanel.tsx, LiquidGlassButton.tsx…
-│       ├── demo.html        ← demo standalone con variantes
-│       └── qa/              ← capturas de referencia + reporte de QA
-├── lab/                     ← app Vite + TS: galería, comparador y playground
-└── tests/                   ← Playwright: visual, consola, accesibilidad, motion, rendimiento
+│   └── 14-premium-buttons/
+│       ├── modulo.json       ← id, versión, ESTADO declarado, presupuestos y páginas de QA
+│       ├── README.md         ← documentación (12 campos)
+│       ├── CHANGELOG.md      ← historial de versiones
+│       ├── api.json          ← contrato público registrado (lo que un proyecto puede usar)
+│       ├── evaluacion.json   ← evaluación visual: director + aprobación del usuario
+│       ├── core/ html/ react/
+│       ├── demo.html · demo-react.html · revision.html · demo/
+│       └── qa/               ← resultado.json, reporte.md, historial.jsonl, capturas/, referencia/, revision/
+├── qa/
+│   ├── run.mjs               ← pipeline de QA (Playwright + axe-core + pixelmatch)
+│   └── rubrica.json          ← rúbrica de evaluación visual (10 criterios)
+├── scripts/
+│   ├── tokens.mjs            ← genera tokens/estilos.css
+│   ├── empaquetar.mjs        ← dist-core/ (paquete) + standalone/ (archivo único)
+│   ├── contrato.mjs          ← extrae y compara el contrato público
+│   ├── publicar.mjs          ← publica una versión inmutable en versiones/
+│   ├── semver.mjs · estados.mjs
+│   └── pruebas-infraestructura.test.mjs   ← pruebas unitarias del versionado y los estados
+└── versiones/<modulo>/<versión>/   ← versiones publicadas, INMUTABLES (lo que consumen los proyectos)
 ```
 
-## 3. Los 18 módulos
+## 3. Sistema de estados
+
+Un módulo **declara** su estado en `modulo.json`. La QA **comprueba** que la evidencia lo respalda (prueba *Estado declarado*). Si un módulo declara más de lo que demuestra, la QA falla e indica el estado máximo que sí está respaldado.
+
+| Estado | Requisitos comprobados automáticamente |
+|---|---|
+| `Pendiente` | Planificado, sin código. |
+| `Borrador` | Existe `core/index.ts` y compila. |
+| `En revisión visual` | QA técnica **sin fallas** (solo se toleran *no ejecutado* en Navegadores y *pendiente* en la línea base visual), contrato al día y evaluación visual del director registrada **para esta versión**. |
+| `Verificado` | **Todas** las pruebas en `ok`, incluidos Firefox y WebKit, y evaluación visual **aprobada por el usuario** con todos los criterios ≥ 4 (o N/A justificado). |
+| `En producción` | Verificado + al menos un proyecto real en `modulo.json → produccion`. |
+| `Deprecado` | Motivo y reemplazo declarados; la versión sigue publicada para no romper a nadie. |
+
+## 4. Versionado (biblioteca evolutiva)
+
+- Cada módulo tiene su propia versión [SemVer](https://semver.org/lang/es/) en `modulo.json` y su `CHANGELOG.md`.
+- **Regla**, igual que el `^` de npm:
+
+  | Tipo de cambio | Versión ≥ 1.0 | Versión 0.x |
+  |---|---|---|
+  | Incompatible (se quita o cambia algo del contrato) | major | minor |
+  | Adición compatible (variante, prop, clase o export nuevos) | minor | patch |
+  | Solo visual o documentación | patch | patch |
+
+- **Contrato público (`api.json`):** se extrae del **paquete construido** (no del código fuente). Incluye las exportaciones de cada entrada, el esquema de propiedades, el elemento HTML y sus atributos, las clases CSS, las variables `--fc-*` que consume y las variables propias personalizables. La QA compara el contrato actual con el registrado. Si cambió sin el salto de versión exigido o sin entrada en el CHANGELOG, **falla**.
+- **Versiones inmutables:** `npm run publicar -- 14` copia el paquete a `versiones/14-premium-buttons/<versión>/`, con un manifiesto (estado, resultado de QA y hash SHA-256 de cada archivo). Una versión publicada no se puede sobrescribir. Un proyecto fija una versión exacta y las mejoras llegan como versiones nuevas, nunca bajo sus pies.
+
+## 5. Calidad visual: no basta con pasar las pruebas
+
+La QA técnica no aprueba un componente por sí sola. Son tres capas:
+
+1. **Mediciones automáticas de estados:** la QA recorre el banco de revisión con interacciones reales (ratón, presión, teclado) y **mide** que cada estado se vea. Hover y foco deben cambiar ≥ 2 % del área del botón, la presión debe cambiar la imagen, el deshabilitado debe distinguirse del reposo y **no** responder al hover (0 píxeles).
+2. **Hoja de revisión por estilo** (`qa/revision/<estilo>.png`): matriz variante × estado (reposo, hover, activo, foco, deshabilitado, deshabilitado + hover) y una **tira de animación**. La tira congela las animaciones en fracciones exactas de su duración mediante la Web Animations API, para juzgar la suavidad frame a frame.
+3. **Evaluación con rúbrica** (`qa/rubrica.json`, guardada en `evaluacion.json`), con 10 criterios de 1 a 5:
+   - Fidelidad visual
+   - Iluminación
+   - Profundidad
+   - Reflejos
+   - Refracción
+   - Suavidad de animaciones
+   - Consistencia tipográfica
+   - Composición
+   - Responsive
+   - UX
+
+   N/A solo si el componente no usa ese recurso, y con la razón escrita. El director califica con evidencia citada: un criterio < 3 reprueba. Para `Verificado` hacen falta todos los criterios ≥ 4 **y la aprobación explícita del usuario**.
+
+## 6. Pipeline de QA
+
+`npm run qa` construye todo y ejecuta, por módulo:
+
+| Prueba | Criterio para pasar |
+|---|---|
+| Consola limpia | 0 errores/warnings/peticiones fallidas en demo HTML, demo React y banco de revisión; también se lee `window.__fcErrores` |
+| Registro de errores | Autoprueba: un error y una promesa rechazada provocados quedan registrados y el panel aparece |
+| Visual (4 anchos) | 390/768/1280/1920 px contra la referencia de regresión: ≤ 0.1 % de píxeles distintos |
+| Sin scroll horizontal | En los 4 anchos, demo HTML y React |
+| Accesibilidad (axe) | WCAG 2.2 A/AA + buenas prácticas: 0 violaciones serias o críticas |
+| Teclado y foco visible | Todo alcanzable con Tab y con foco visible; los deshabilitados no reciben foco |
+| Objetivos táctiles | Emulación móvil táctil: todo control habilitado ≥ 44 × 44 px |
+| Estados interactivos | Ver §5.1; genera las hojas de revisión |
+| Movimiento reducido | Nada se desplaza con el puntero; duración máxima ≤ 200 ms |
+| Rendimiento | CPU 1× y 3 corridas a CPU 4×: mediana ≥ 55 fps y long tasks en ≤ 1 de 3 corridas |
+| Paridad HTML / React | Mismo marcado y 0 % de diferencia de píxeles |
+| Peso | JS por entrada (incluido el núcleo) y CSS, gzip, dentro del presupuesto de `modulo.json` |
+| Archivo único | El standalone abre desde `file://`, sin archivos locales y con consola limpia |
+| Contrato público | Ver §4 |
+| Navegadores | Chromium, Firefox y WebKit; si un navegador no está instalado: **no ejecutado** |
+| Evaluación visual | Ver §5.3 |
+| Estado declarado | Ver §3 |
+
+**Reglas de honestidad:** lo que no se pudo ejecutar se reporta *no ejecutado*, y lo que espera una decisión humana, *pendiente*. Nunca se reporta como *ok*. Cada ejecución añade una línea a `qa/historial.jsonl`. La propia QA tiene **controles negativos**: un módulo roto a propósito (8 de 10 pruebas de la versión original fallaron como se esperaba), las pruebas unitarias del versionado y los estados, y la autoprueba del registro de errores.
+
+**Línea base visual ≠ aprobación estética.** `npm run qa:aprobar` fija las capturas actuales como referencia de **regresión** (detecta cambios no intencionales). La aprobación estética es tuya y queda en `evaluacion.json → usuario`.
+
+## 7. Los 18 módulos
 
 | # | Módulo | Etapa | Estado |
 |---|---|---|---|
@@ -57,78 +166,47 @@ biblioteca/
 | 11 | Premium Navigation | 2 | Pendiente |
 | 12 | Hero Sections | 2 | Pendiente |
 | 13 | Interactive Cards | 2 | Pendiente |
-| 14 | Premium Buttons | 1 | Pendiente |
+| 14 | [Premium Buttons](modulos/14-premium-buttons/README.md) | 0 → 1 | **En revisión visual · v0.1.0** |
 | 15 | Responsive Layouts | 1 | Pendiente |
 | 16 | Background Effects | 1 (CSS) / 5 (WebGL) | Pendiente |
 | 17 | Dashboard Components | 6 | Pendiente |
 | 18 | Luxury UI Components | 3 | Pendiente |
 
-**Estados posibles:** `Pendiente` → `Borrador` (existe código, sin QA completo) → `Verificado` (pasó todo el pipeline de QA) → `En producción` (usado en un proyecto real, con enlace).
+## 8. Uso diario
 
-## 4. Qué contiene cada módulo (plantilla obligatoria)
+```bash
+cd biblioteca
+npm install
+npm run dev              # Lab en vivo (http://localhost:5173)
+npm run build            # tokens + typecheck + build del Lab + paquetes y standalone
+npm run qa -- 14         # QA completa del módulo 14 (o sin filtro: todos)
+npm run qa:aprobar -- 14 # fija la referencia de regresión visual (tras revisar las capturas)
+npm run contrato -- 14   # registra el contrato público si el salto de versión es correcto
+npm run publicar -- 14   # publica la versión actual en versiones/ (inmutable)
+npm run test:infra       # pruebas unitarias de versionado y estados
+```
 
-Cada `modulos/NN-nombre/README.md` sigue `PLANTILLA-MODULO.md`:
+**Flujo para cambiar un componente:**
+1. Edita.
+2. Sube la versión en `modulo.json` y añade la entrada en `CHANGELOG.md`.
+3. Ejecuta `npm run build` y `npm run contrato`.
+4. Ejecuta `npm run qa`.
+5. Revisa las hojas de `qa/revision/` y actualiza `evaluacion.json`.
+6. Si el cambio visual es intencional, ejecuta `qa:aprobar`.
+7. Ejecuta `publicar`.
 
-1. **Qué es y cuándo usarlo** (y cuándo no).
-2. **Explicación técnica**: cómo funciona por dentro.
-3. **Tecnologías y dependencias**, cada una justificada.
-4. **Código funcional**: rutas a `core/`, `react/` y `demo.html`.
-5. **Ejemplo visual**: captura de cada variante en escritorio y móvil.
-6. **Variantes**, por ejemplo: sutil, estándar, dramático.
-7. **Configuración**: props o variables CSS con valores por defecto.
-8. **Responsive**: qué cambia en táctil y en pantallas pequeñas.
-9. **Rendimiento**: costo medido, presupuesto y degradación en gama baja.
-10. **Accesibilidad**: contraste, foco, teclado, `prefers-reduced-motion`.
-11. **Soporte de navegadores y fallback.**
-12. **Reporte de QA**: fecha, resultados y pendientes.
+## 9. Roadmap por etapas
 
-## 5. Cómo probamos, comparamos y reutilizamos
-
-### Probar: pipeline de QA (automatizado con Playwright)
-Todo componente debe pasar esto antes de marcarse como `Verificado`:
-
-| Prueba | Cómo | Criterio para pasar |
-|---|---|---|
-| Consola limpia | Cargar la demo y capturar errores y warnings | 0 errores |
-| Visual | Capturas a 390, 768, 1280 y 1920 px, comparadas contra la referencia aprobada | Sin diferencias no intencionales |
-| Accesibilidad | axe-core + navegación por teclado + contraste | 0 violaciones serias; foco visible |
-| Reduced motion | Emular `prefers-reduced-motion: reduce` | La animación se reduce a fade o se desactiva |
-| Rendimiento | Medir frames con rAF durante la animación, con CPU throttling 4× | ≥ 55 fps en escritorio; sin long tasks > 50 ms |
-| Peso | Tamaño de JS y CSS (gzip) del componente y sus dependencias | Dentro del presupuesto del módulo |
-| Navegadores | Chromium, Firefox y WebKit (los tres los trae Playwright) | Funciona, o el fallback se ve digno |
-
-Las pruebas se ejecutan aquí, en la sesión, y los resultados se escriben en `qa/`. Nada se reporta como probado sin esa evidencia.
-
-### Comparar: el Lab
-`biblioteca/lab/` es una galería local donde cada módulo muestra sus variantes **lado a lado**, con controles en vivo y una ficha de calificación:
-
-| Criterio | 1–5 |
-|---|---|
-| Impacto visual (¿se siente caro?) | |
-| Claridad (¿ayuda o distrae?) | |
-| Rendimiento | |
-| Accesibilidad | |
-| Facilidad de reutilizar | |
-
-Cuando haya dos implementaciones del mismo efecto (por ejemplo, Liquid Glass con SVG vs. con WebGL), se comparan con datos y nos quedamos con la ganadora para cada caso de uso.
-
-### Reutilizar
-- Los componentes leen **tokens** (variables CSS) en vez de colores fijos, así que el mismo botón se ve "Lujo Editorial" o "Cinemático Surreal" según el sistema de diseño.
-- El catálogo de este README es la fuente de verdad: al iniciar un proyecto, el arquitecto revisa qué módulos `Verificados` cubren la necesidad antes de escribir algo nuevo.
-- Cada mejora hecha durante un proyecto real regresa a la biblioteca (con su QA).
-
-## 6. Roadmap por etapas
-
-Cada etapa termina con una **página piloto** que combina sus módulos: así probamos que funcionan juntos y no solo aislados.
+Cada etapa termina con una **página piloto** que combina sus módulos, para probar que funcionan juntos y no solo aislados.
 
 | Etapa | Objetivo | Módulos | Aprendizaje y técnica clave | Piloto |
 |---|---|---|---|---|
-| **0. Cimientos** | Infraestructura | Lab, tokens, plantilla, pipeline de QA | Vite + TS, Playwright, axe-core, medición de fps | El Lab funcionando con un componente de prueba |
-| **1. Fundamentos sin dependencias** | Dominar CSS moderno | 14 Buttons · 02 Glassmorphism · 03 Neumorphism · 15 Layouts · 16 Backgrounds (CSS) | `clamp()`, container queries, scroll-driven animations, `@property`, grano con SVG | Landing estática premium |
+| **0. Cimientos** ✔ construida, pendiente de tu revisión | Infraestructura | Lab, tokens, núcleo + adaptadores, QA, versionado, estados, evaluación visual · primer componente: 14 Buttons | Vite + TS, Playwright, axe-core, medición de fps, Web Animations API | El Lab funcionando con el botón premium |
+| **1. Fundamentos sin dependencias** | Dominar CSS moderno | 14 Buttons (cierre) · 02 Glassmorphism · 03 Neumorphism · 15 Layouts · 16 Backgrounds (CSS) | `clamp()`, container queries, scroll-driven animations, `@property`, grano con SVG | Landing estática premium |
 | **2. Motion** | Coreografía con GSAP | 04 GSAP · 05 Scroll · 06 Typography · 07 Cursor · 11 Navigation · 12 Hero · 13 Cards | Timelines, ScrollTrigger, SplitText, Lenis, magnetismo | Página narrativa con scroll storytelling |
 | **3. Materiales ópticos** | Cristal real | 01 Liquid Glass · 18 Luxury UI | `feDisplacementMap`, mapas de desplazamiento, especulares, fallbacks | Rediseño de **Tours Salinas** (Lujo Editorial + buscador de Liquid Glass) |
 | **4. Transiciones** | Navegación cinematográfica | 08 Page Transitions | View Transitions API, layout animations de Motion | Mini portafolio multipágina |
 | **5. WebGL y 3D** | Creative coding | 10 Shaders · 09 Three.js · 16 Backgrounds (WebGL) | GLSL, OGL vs. Three.js, R3F, carga diferida, limpieza de recursos | Hero inmersivo (Cinemático Surreal) |
 | **6. Producto** | Interfaces de datos premium | 17 Dashboard | Grids densos, visualización, estados | Panel de administración de reservas |
 
-**Por qué este orden:** primero lo que no pesa (CSS), después lo que más usan tus nichos (motion para turismo y servicios), y al final lo más caro y especializado (WebGL). El Liquid Glass va en la etapa 3 y no en la 1 porque necesita las bases de la 1 y 2 para hacerse bien y tener un fallback digno.
+**Por qué este orden:** primero lo que no pesa (CSS), después lo que más usan tus nichos (motion para turismo y servicios), y al final lo más caro y especializado (WebGL).
