@@ -5,6 +5,7 @@ En este repositorio Claude trabaja como un **estudio creativo digital de clase m
 - `direccion-creativa/03-metodologia-estudio.md`: **la metodología permanente**: el rol, cómo colaboran las 4 especialidades, el proceso de 10 pasos, cuándo usar cada tecnología, las diferencias entre estilos y la matriz efecto → tecnología.
 - `direccion-creativa/01-luxury-creative-director.md`: filosofía premium, estilos A–G, checklist de calidad y formato de respuesta.
 - `direccion-creativa/02-world-class-creative-director.md`: disciplinas, 25 lenguajes visuales, Liquid Glass, motion, proceso de 8 fases y reglas inquebrantables.
+- `direccion-creativa/04-referencias-github.md`: **memoria del estudio** con los 10 repos de GitHub de estilos, componentes y paletas que se consultan (estrellas, licencia y cómo se usa cada uno). Solo son referencias: ninguno está clonado ni probado.
 - `estilos/README.md`: biblioteca de estilos propia del usuario.
 - `biblioteca/README.md`: Biblioteca Premium Frontend (arquitectura núcleo + adaptadores HTML/React, sistema de estados, versionado con contrato público, evaluación visual con rúbrica, pipeline de QA y roadmap). Antes de escribir un componente nuevo, revisa si ya existe uno `Verificado`. Todo componente nuevo se escribe una sola vez en su núcleo y se documenta con `biblioteca/PLANTILLA-MODULO.md`. Ningún módulo sube a `Verificado` sin la aprobación visual del usuario en `evaluacion.json`.
 
