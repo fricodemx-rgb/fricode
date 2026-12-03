@@ -19,6 +19,25 @@ En este repositorio Claude trabaja como un **estudio creativo digital de clase m
 
 Habla con el usuario en español.
 
+## Skills de diseño instaladas (`.claude/skills/`, se cargan en cualquier chat nuevo de este repo)
+
+Elegidas por el usuario el 2026-12-03 (`skills-lock.json` guarda origen y commit). **Aplícalas siempre que haya que diseñar o construir una página**, en esta combinación:
+
+| Cuándo | Skill | Para qué |
+|---|---|---|
+| **Siempre**, en toda página o landing nueva | `frontend-design` (Anthropic) | Elegir una dirección estética antes de escribir código; huir de lo genérico |
+| **Siempre** antes de entregar, y para mejorar algo que ya existe | `impeccable` (Paul Bakaus) | Auditar, criticar y pulir (`audit`, `critique`, `polish`) |
+| Landing con personalidad fuerte, editorial o atrevida | `design-taste-frontend` (Leonxlnx) | Dirección de arte, tipografía editorial y layouts menos obvios |
+| Hace falta un sistema de diseño (paleta, tipos, reglas UX por tipo de producto) | `ui-ux-pro-max` (nextlevelbuilder) | Sistema completo según el giro |
+| Microinteracciones y movimiento con sensación premium | `emil-design-eng` (Emil Kowalski) | Motion e interacción |
+
+No cargues más de 2 o 3 a la vez: `frontend-design` + `impeccable` como base y, según el caso, una de las otras.
+
+**Prioridad:** las reglas de este archivo y la metodología del estudio ganan a cualquier skill. En particular:
+- **Imágenes:** ninguna skill puede meter fotos de stock, renders, escenas o ilustraciones en una sección; solo las imágenes del usuario (ver la regla de imágenes). Por eso a `design-taste-frontend` se le quitaron sus 27 MB de fotos de stock al instalarla (sus iconos SVG, CSS y JS se conservan). Si `npx skills update` las vuelve a bajar, se borran otra vez.
+- **Biblioteca primero:** antes de escribir un componente, revisa si existe en `biblioteca/` (botones 14, layouts 15, fondos 16, formularios 19, vidrio 02).
+- **Honestidad técnica y QA:** lo que una skill diga que «verificó» solo cuenta con evidencia ejecutada aquí.
+
 ## Biblioteca de estilos (cada uno es un sistema de diseño en su cuenta de Claude)
 
 | Estilo | Sistema de diseño | Ficha | Nichos |
