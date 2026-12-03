@@ -14,15 +14,18 @@ const { build } = await import(require.resolve('vite'));
 const { fotos } = JSON.parse(readFileSync(join(aqui, 'fotos.json'), 'utf8'));
 const css = [];
 const creditos = [];
+const ilustradas = [];
 for (const f of fotos) {
-  const archivo = ['webp', 'jpg', 'jpeg', 'avif'].map((e) => `img/${f.id}.${e}`).find((r) => existsSync(join(aqui, r)));
+  // Una fotografía real siempre gana a la ilustración: el .svg solo se usa si no hay foto.
+  const archivo = ['webp', 'jpg', 'jpeg', 'avif', 'svg'].map((e) => `img/${f.id}.${e}`).find((r) => existsSync(join(aqui, r)));
   if (!archivo) continue;
   css.push(`[data-foto='${f.id}'] { --foto: url('./${archivo}'); }\n[data-foto='${f.id}']::after { display: none; }`);
-  if (f.credito) creditos.push(`${f.lugar}: ${f.credito}`);
+  if (archivo.endsWith('.svg')) ilustradas.push(f.id);
+  else if (f.credito) creditos.push(`${f.lugar}: ${f.credito}`);
 }
 writeFileSync(join(aqui, 'fotos.css'), `/* GENERADO por construir.mjs desde fotos.json: ${css.length} de ${fotos.length} fotos presentes. */\n${css.join('\n')}\n`);
-writeFileSync(join(aqui, 'fotos.js'), `// GENERADO por construir.mjs\nexport const CREDITOS = ${JSON.stringify(creditos)};\n`);
-console.log(`fotos: ${css.length} de ${fotos.length} presentes`);
+writeFileSync(join(aqui, 'fotos.js'), `// GENERADO por construir.mjs\nexport const CREDITOS = ${JSON.stringify(creditos)};\nexport const ILUSTRADAS = ${JSON.stringify(ilustradas)};\n`);
+console.log(`imágenes: ${css.length} de ${fotos.length} presentes (${ilustradas.length} ilustraciones, ${css.length - ilustradas.length} fotos)`);
 
 if (process.argv.includes('--sin-dist')) process.exit(0);
 const tmp = join(aqui, '.tmp');

@@ -1,5 +1,5 @@
 {
-  "_nota": "Ranuras de fotografía. Pon cada archivo en img/<id>.webp (o .jpg) y ejecuta node construir.mjs: el build la coloca y agrega su crédito al pie. Sin archivo, la ranura muestra un marcador honesto con el lugar.",
+  "_nota": "Ranuras de fotografía. Pon cada foto en img/<id>.webp (o .jpg) y ejecuta node construir.mjs: el build la coloca y agrega su crédito al pie. Mientras no haya foto se usa img/<id>.svg (ilustración del estudio generada con ilustraciones.py) y la página lo declara en su texto alternativo y al pie. Sin ninguno, la ranura muestra un marcador con el lugar.",
   "fotos": [
     { "id": "bellas-artes", "lugar": "Palacio de Bellas Artes al atardecer", "uso": "Hero (horizontal, 2400 × 1500 o más)", "credito": "" },
     { "id": "centro-historico", "lugar": "Zócalo y Catedral Metropolitana", "uso": "Bento grande", "credito": "" },

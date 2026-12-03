@@ -54,7 +54,8 @@ body {
   font: 400 16px/1.6 var(--fc-font-text);
   -webkit-font-smoothing: antialiased;
 }
-em { font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
+/* Acento de los títulos: misma familia y peso, sin cursiva; solo cambia el color. */
+.acento { font-style: normal; }
 a { color: inherit; }
 :focus-visible { outline: 2px solid var(--celeste); outline-offset: 3px; }
 
@@ -72,7 +73,7 @@ a { color: inherit; }
   font-size: clamp(2rem, 4.4vw, 3.5rem); font-weight: 500; line-height: 1.02; letter-spacing: -0.04em;
   text-wrap: balance;
 }
-.h2 em { color: var(--celeste); }
+.h2 .acento { color: var(--celeste); }
 .texto { max-width: 46ch; margin: 18px 0 0; color: var(--fc-muted); font-size: 1.0625rem; }
 
 /* ── Vidrio ─────────────────────────────────────────────────────────── */
@@ -129,7 +130,7 @@ a { color: inherit; }
   margin: 0; max-width: 11ch;
   font-size: clamp(3.25rem, 9vw, 7.5rem); font-weight: 500; line-height: 0.94; letter-spacing: -0.055em;
 }
-.hero h1 em { color: var(--celeste); letter-spacing: -0.03em; }
+.hero h1 .acento { color: var(--celeste); }
 .bajada { max-width: 40ch; margin: 24px 0 0; font-size: clamp(1.0625rem, 1.6vw, 1.25rem); color: #D5DBE1; }
 
 .buscador {
@@ -212,7 +213,7 @@ a { color: inherit; }
   max-width: 16ch; margin: 0;
   font-size: clamp(2.25rem, 5.6vw, 4.75rem); font-weight: 500; line-height: 1; letter-spacing: -0.05em; text-wrap: balance;
 }
-.cierre__titulo em { color: var(--celeste); }
+.cierre__titulo .acento { color: var(--celeste); }
 .cierre .texto { margin-inline: auto; }
 .cierre__acciones { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 36px; }
 
