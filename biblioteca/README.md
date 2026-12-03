@@ -2,7 +2,7 @@
 
 Componentes reutilizables y verificados para los proyectos de Fricode. Se construye por etapas, con código real y pruebas reales.
 
-> **Estado actual: Etapa 1 en curso.** La Etapa 0 (cimientos) quedó aprobada por chat el 2026-12-03. Hay **un** componente: `14 Premium Buttons v0.2.0`, en estado **En revisión visual** (con cinco estilos, incluido Fricode). No hay ningún componente `Verificado` todavía. El estado real de cada módulo vive en su `modulo.json` y lo comprueba la QA.
+> **Estado actual: Etapa 1 en curso.** La Etapa 0 (cimientos) quedó aprobada por chat el 2026-12-03. Hay **dos** componentes, ambos en estado **En revisión visual**: `14 Premium Buttons v0.2.0` y `16 Background Effects v0.1.0` (la parte CSS; la de WebGL es de la Etapa 5). No hay ningún componente `Verificado` todavía. El estado real de cada módulo vive en su `modulo.json` y lo comprueba la QA.
 
 ---
 
@@ -52,7 +52,8 @@ biblioteca/
 │   ├── semantica.json        ← roles --fc-* y su valor en cada estilo
 │   └── estilos.css           ← GENERADO: un bloque [data-estilo="…"] por estilo
 ├── modulos/
-│   └── 14-premium-buttons/
+│   ├── 16-background-effects/
+│   └── 14-premium-buttons/   (todos los módulos tienen esta estructura)
 │       ├── modulo.json       ← id, versión, ESTADO declarado, presupuestos y páginas de QA
 │       ├── README.md         ← documentación (12 campos)
 │       ├── CHANGELOG.md      ← historial de versiones
@@ -61,6 +62,7 @@ biblioteca/
 │       ├── core/ html/ react/
 │       ├── demo.html · demo-react.html · revision.html · demo/
 │       └── qa/               ← resultado.json, reporte.md, historial.jsonl, capturas/, referencia/, revision/
+│                               y, si el tipo de componente lo pide, pruebas.mjs (pruebas propias del módulo)
 ├── qa/
 │   ├── run.mjs               ← pipeline de QA (Playwright + axe-core + pixelmatch)
 │   └── rubrica.json          ← rúbrica de evaluación visual (10 criterios)
@@ -168,7 +170,7 @@ La QA técnica no aprueba un componente por sí sola. Son tres capas:
 | 13 | Interactive Cards | 2 | Pendiente |
 | 14 | [Premium Buttons](modulos/14-premium-buttons/README.md) | 0 → 1 | **En revisión visual · v0.2.0** |
 | 15 | Responsive Layouts | 1 | Pendiente |
-| 16 | Background Effects | 1 (CSS) / 5 (WebGL) | Pendiente |
+| 16 | [Background Effects](modulos/16-background-effects/README.md) | 1 (CSS) / 5 (WebGL) | **CSS: En revisión visual · v0.1.0** · WebGL: Pendiente |
 | 17 | Dashboard Components | 6 | Pendiente |
 | 18 | Luxury UI Components | 3 | Pendiente |
 | 19 | Forms (formularios: campos, validación, pasos) · añadido el 2026-12-03 | 1 | Pendiente |

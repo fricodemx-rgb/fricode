@@ -18,7 +18,9 @@
     "dur": "Duración base de transición.",
     "line-control": "Borde de controles (botón fantasma, campos): contraste ≥3:1 con ground (WCAG 1.4.11).",
     "sombra-hover": "Sombra de elevación en hover de los botones con caja (sólido, fantasma). 'none' si el estilo no usa sombras.",
-    "lift": "Desplazamiento vertical en hover de los botones con caja (0px si el estilo no se eleva)."
+    "lift": "Desplazamiento vertical en hover de los botones con caja (0px si el estilo no se eleva).",
+    "glow": "Color de la luz ambiental (aurora): el acento del estilo usado como luz, nunca como texto.",
+    "luz": "Color del halo y del haz. En fondos oscuros, la luz más clara; en fondos claros, un tono del estilo (el blanco no se ve sobre blanco)."
   },
   "fuentesGoogle": "https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;1,400&family=Manrope:wght@400;500;600&family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500&family=Inter:wght@400;500;600;700;800&display=swap",
   "estilos": {
@@ -40,7 +42,9 @@
       "ease": "cubic-bezier(0.22, 1, 0.36, 1)",
       "dur": "0.5s",
       "sombra-hover": "0 10px 24px -12px rgba(30, 42, 71, 0.45)",
-      "lift": "-1px"
+      "lift": "-1px",
+      "glow": "{steel}",
+      "luz": "{steel}"
     },
     "lujo-editorial": {
       "ground": "{sand}",
@@ -60,7 +64,9 @@
       "ease": "cubic-bezier(0.16, 1, 0.3, 1)",
       "dur": "0.8s",
       "sombra-hover": "0 14px 30px -16px rgba(28, 35, 38, 0.45)",
-      "lift": "-1px"
+      "lift": "-1px",
+      "glow": "{star}",
+      "luz": "{star}"
     },
     "aventura-bento": {
       "ground": "{paper}",
@@ -80,7 +86,9 @@
       "ease": "cubic-bezier(0.33, 1, 0.68, 1)",
       "dur": "0.4s",
       "sombra-hover": "0 10px 22px -12px rgba(11, 15, 25, 0.35)",
-      "lift": "-1px"
+      "lift": "-1px",
+      "glow": "{accent}",
+      "luz": "{accent}"
     },
     "cinematico-surreal": {
       "ground": "{dusk}",
@@ -100,7 +108,9 @@
       "ease": "cubic-bezier(0.65, 0, 0.35, 1)",
       "dur": "0.9s",
       "sombra-hover": "none",
-      "lift": "0px"
+      "lift": "0px",
+      "glow": "{peach}",
+      "luz": "{pearl}"
     },
     "fricode": {
       "ground": "{void}",
@@ -120,7 +130,9 @@
       "ease": "cubic-bezier(0.22, 0.9, 0.3, 1)",
       "dur": "0.32s",
       "sombra-hover": "{shadow-button-hover}",
-      "lift": "-2px"
+      "lift": "-2px",
+      "glow": "{brand-purple}",
+      "luz": "{ink}"
     }
   },
   "esquemaOscuro": [

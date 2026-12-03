@@ -37,6 +37,8 @@
   --fc-dur: 0.4s;
   --fc-sombra-hover: 0 10px 22px -12px rgba(11, 15, 25, 0.35);
   --fc-lift: -1px;
+  --fc-glow: var(--accent);
+  --fc-luz: var(--accent);
   color-scheme: light;
 }
 
@@ -73,6 +75,8 @@
   --fc-dur: 0.9s;
   --fc-sombra-hover: none;
   --fc-lift: 0px;
+  --fc-glow: var(--peach);
+  --fc-luz: var(--pearl);
   color-scheme: dark;
 }
 
@@ -115,6 +119,8 @@
   --fc-dur: 0.5s;
   --fc-sombra-hover: 0 10px 24px -12px rgba(30, 42, 71, 0.45);
   --fc-lift: -1px;
+  --fc-glow: var(--steel);
+  --fc-luz: var(--steel);
   color-scheme: light;
 }
 
@@ -169,6 +175,8 @@
   --fc-dur: 0.32s;
   --fc-sombra-hover: var(--shadow-button-hover);
   --fc-lift: -2px;
+  --fc-glow: var(--brand-purple);
+  --fc-luz: var(--ink);
   color-scheme: dark;
 }
 
@@ -211,5 +219,7 @@
   --fc-dur: 0.8s;
   --fc-sombra-hover: 0 14px 30px -16px rgba(28, 35, 38, 0.45);
   --fc-lift: -1px;
+  --fc-glow: var(--star);
+  --fc-luz: var(--star);
   color-scheme: light;
 }

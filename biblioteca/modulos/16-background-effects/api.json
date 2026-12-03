@@ -1,0 +1,107 @@
+{
+  "modulo": "16-background-effects",
+  "version": "0.1.0",
+  "contrato": {
+    "clasesCss": [
+      "fc-fondo",
+      "fc-fondo--alta",
+      "fc-fondo--mascara-radial",
+      "fc-fondo--mascara-superior",
+      "fc-fondo--sutil",
+      "fc-fondo-contenedor",
+      "fc-fondo__capa",
+      "fc-fondo__capa--grano",
+      "fc-fondo__capa--halo",
+      "fc-fondo__capa--haz",
+      "fc-fondo__capa--puntos",
+      "fc-fondo__capa--rejilla",
+      "fc-fondo__linea",
+      "fc-fondo__mancha"
+    ],
+    "elementosHtml": {
+      "fc-fondo": {
+        "atributos": [
+          "animado",
+          "capas",
+          "intensidad",
+          "mascara"
+        ]
+      }
+    },
+    "exportaciones": {
+      "core": [
+        "CAPAS",
+        "INTENSIDADES",
+        "MASCARAS",
+        "PROPIEDADES",
+        "describirFondo",
+        "normalizarProps",
+        "propsDesdeAtributos",
+        "vigilarVisibilidad"
+      ],
+      "html": [
+        "FcFondo",
+        "registrarFcFondo"
+      ],
+      "react": [
+        "Fondo"
+      ]
+    },
+    "propiedades": {
+      "animado": {
+        "atributo": "animado",
+        "defecto": true,
+        "descripcion": "Movimiento ambiental; \"false\" lo apaga. Se detiene con movimiento reducido y fuera de pantalla.",
+        "tipo": "boolean"
+      },
+      "capas": {
+        "atributo": "capas",
+        "defecto": "aurora grano",
+        "descripcion": "Capas separadas por espacios; se apilan en orden fijo.",
+        "tipo": "lista",
+        "valores": [
+          "aurora",
+          "halo",
+          "rejilla",
+          "puntos",
+          "haz",
+          "grano"
+        ]
+      },
+      "intensidad": {
+        "atributo": "intensidad",
+        "defecto": "media",
+        "descripcion": "Cuánto se notan las capas.",
+        "tipo": "enum",
+        "valores": [
+          "sutil",
+          "media",
+          "alta"
+        ]
+      },
+      "mascara": {
+        "atributo": "mascara",
+        "defecto": "radial",
+        "descripcion": "Desvanecido de rejilla y puntos hacia los bordes.",
+        "tipo": "enum",
+        "valores": [
+          "radial",
+          "superior",
+          "ninguna"
+        ]
+      }
+    },
+    "variablesConsumidas": [
+      "--fc-glow",
+      "--fc-ink",
+      "--fc-luz"
+    ],
+    "variablesPersonalizables": [
+      "--fc-fondo-a",
+      "--fc-fondo-celda",
+      "--fc-fondo-k",
+      "--fc-fondo-paso",
+      "--fc-fondo-trazo"
+    ]
+  }
+}

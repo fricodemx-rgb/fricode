@@ -95,3 +95,11 @@ test('estados: Deprecado exige motivo y reemplazo', () => {
   assert.equal(evaluarEstado({ meta: { estado: 'Deprecado' }, pruebas: [] }).valido, false);
   assert.equal(evaluarEstado({ meta: { estado: 'Deprecado', deprecado: { motivo: 'x', reemplazo: '14@1.0.0' } }, pruebas: [] }).valido, true);
 });
+
+test('estados: "no aplica" (declarado con razón por la QA) cuenta como cumplido; "no ejecutado" no', () => {
+  const na = { nombre: 'Objetivos táctiles', estado: 'no aplica' };
+  const pruebas = [...pruebasTecnicas, na, evaluacion(true), ok('Navegadores')];
+  assert.equal(evaluarEstado({ meta: { estado: 'Verificado' }, tieneCodigo: true, pruebas }).valido, true);
+  const sinEjecutar = [...pruebasTecnicas, { nombre: 'Objetivos táctiles', estado: 'no ejecutado' }, evaluacion(true), ok('Navegadores')];
+  assert.equal(evaluarEstado({ meta: { estado: 'Verificado' }, tieneCodigo: true, pruebas: sinEjecutar }).valido, false);
+});

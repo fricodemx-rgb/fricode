@@ -370,14 +370,14 @@ async function pruebaRendimiento(url, selector) {
   );
 }
 
-async function pruebaParidad(urlHtml, urlReact, dirQa) {
+async function pruebaParidad(urlHtml, urlReact, dirQa, selector) {
   // El mismo contenido renderizado con el adaptador HTML y con el adaptador React debe producir
   // exactamente el mismo marcado y los mismos píxeles: prueba de que no hay dos implementaciones.
   const capturar = async (url) => {
     const { ctx, page } = await abrir(url, { movimiento: 'reduce' });
-    const marcado = await page.evaluate(() =>
-      [...document.querySelectorAll('#demo .fc-boton')].map((el) => el.outerHTML.replace(/>\s+</g, '><').trim()),
-    );
+    const marcado = await page.evaluate((s) =>
+      [...document.querySelectorAll(`#demo ${s}`)].map((el) => el.outerHTML.replace(/>\s+</g, '><').trim()),
+    selector);
     const png = await page.screenshot({ fullPage: true, animations: 'disabled', caret: 'hide' });
     await ctx.close();
     return { marcado, png };
@@ -403,7 +403,7 @@ async function pruebaParidad(urlHtml, urlReact, dirQa) {
   return r(
     'Paridad HTML / React',
     ok ? 'ok' : 'falla',
-    `${marcadoA.length} botones: ${distintos} con marcado distinto; diferencia de píxeles a 1280 px por intento: ${intentos.join(' → ')}`,
+    `${marcadoA.length} elementos: ${distintos} con marcado distinto; diferencia de píxeles a 1280 px por intento: ${intentos.join(' → ')}`,
   );
 }
 
@@ -439,7 +439,7 @@ async function pruebaStandalone(m, selector) {
   await ctx.close();
   const kb = (readFileSync(archivo).length / 1024).toFixed(1);
   const ok = res.n > 0 && res.estilos && !errores.length;
-  return r('Archivo único (artefacto)', ok ? 'ok' : 'falla', `${kb} KB, sin archivos locales; ${res.n} botones renderizados; ${errores.length ? errores.join(' | ') : 'consola limpia y estilos aplicados'}`);
+  return r('Archivo único (artefacto)', ok ? 'ok' : 'falla', `${kb} KB, sin archivos locales; ${res.n} elementos renderizados; ${errores.length ? errores.join(' | ') : 'consola limpia y estilos aplicados'}`);
 }
 
 async function pruebaContrato(m) {
@@ -713,10 +713,16 @@ for (const m of modulos) {
   console.log(`\n▶ ${m} v${meta.version} (${meta.estado})`);
 
   const pruebas = [];
-  const correr = async (fn) => {
-    const res = await fn();
+  // Pruebas que no aplican a este tipo de componente: se declaran en modulo.json → qa.noAplica con su razón
+  // (≥ 20 caracteres) y no se ejecutan. Un "no aplica" sin razón no existe: la prueba corre normal.
+  const noAplica = Object.fromEntries(Object.entries(meta.qa.noAplica ?? {}).filter(([, razon]) => typeof razon === 'string' && razon.length >= 20));
+  const registrar = (res) => {
     pruebas.push(res);
     console.log(`  ${res.estado.padEnd(12)} ${res.nombre} — ${res.detalle}`);
+  };
+  const correr = async (fn, nombre) => {
+    if (nombre && noAplica[nombre]) return registrar(r(nombre, 'no aplica', noAplica[nombre]));
+    registrar(await fn());
   };
   await correr(() => pruebaConsola({ ...demos, ...(pag.revision ? { revision: url(pag.revision) } : {}) }));
   await correr(() => pruebaRegistro(demos.html));
@@ -724,12 +730,20 @@ for (const m of modulos) {
   await correr(() => pruebaDesbordamiento(demos));
   await correr(() => pruebaAccesibilidad(demos));
   await correr(() => pruebaTeclado(demos.html));
-  await correr(() => pruebaClicDeshabilitado(demos));
-  await correr(() => pruebaTactil(demos.html, sel));
-  if (pag.revision) await correr(() => pruebaEstados(meta, url(pag.revision), dirQa));
+  await correr(() => pruebaClicDeshabilitado(demos), 'Clic en deshabilitado');
+  await correr(() => pruebaTactil(demos.html, sel), 'Objetivos táctiles');
+  if (pag.revision && !meta.qa.revisionPropia) await correr(() => pruebaEstados(meta, url(pag.revision), dirQa), 'Estados interactivos');
+  else if (noAplica['Estados interactivos']) await correr(null, 'Estados interactivos');
+  // Pruebas propias del módulo (modulos/<m>/qa/pruebas.mjs): las que su tipo de componente necesita.
+  const extension = join(raiz, 'modulos', m, 'qa', 'pruebas.mjs');
+  if (existsSync(extension)) {
+    const { default: pruebasPropias } = await import(pathToFileURL(extension).href);
+    for (const res of await pruebasPropias({ abrir, r, diferencia, leerPng, meta, dirQa, url, selector: sel, revision: pag.revision ? url(pag.revision) : null }))
+      registrar(res);
+  }
   await correr(() => pruebaMovimientoReducido(demos.html, sel));
   await correr(() => pruebaRendimiento(demos.html, sel));
-  if (demos.react) await correr(() => pruebaParidad(demos.html, demos.react, dirQa));
+  if (demos.react) await correr(() => pruebaParidad(demos.html, demos.react, dirQa, sel));
   await correr(() => pruebaPeso(m, meta.qa.presupuestoKb));
   await correr(() => pruebaStandalone(m, sel));
   await correr(() => pruebaContrato(m));
@@ -748,7 +762,7 @@ for (const m of modulos) {
   );
 
   const conteo = (e) => pruebas.filter((p) => p.estado === e).length;
-  const aprobado = pruebas.every((p) => p.estado === 'ok');
+  const aprobado = pruebas.every((p) => p.estado === 'ok' || p.estado === 'no aplica');
   hayFallas ||= conteo('falla') > 0;
   const resultado = {
     modulo: m,
@@ -758,7 +772,7 @@ for (const m of modulos) {
     fecha: new Date().toISOString(),
     entorno: `Playwright ${require('playwright/package.json').version}, Chromium ${navegador.version()}, Node ${process.version}`,
     aprobado,
-    resumen: { ok: conteo('ok'), falla: conteo('falla'), pendiente: conteo('pendiente'), noEjecutado: conteo('no ejecutado') },
+    resumen: { ok: conteo('ok'), falla: conteo('falla'), pendiente: conteo('pendiente'), noEjecutado: conteo('no ejecutado'), noAplica: conteo('no aplica') },
     pruebas,
   };
   writeFileSync(join(dirQa, 'resultado.json'), JSON.stringify(resultado, null, 2));
@@ -774,7 +788,7 @@ for (const m of modulos) {
     `- **Fecha:** ${resultado.fecha}`,
     `- **Entorno:** ${resultado.entorno}`,
     `- **Estado declarado:** ${meta.estado} · **máximo respaldado por la evidencia:** ${estado.maximo}`,
-    `- **Resumen:** ${resultado.resumen.ok} ok · ${resultado.resumen.falla} falla · ${resultado.resumen.pendiente} pendiente · ${resultado.resumen.noEjecutado} no ejecutado`,
+    `- **Resumen:** ${resultado.resumen.ok} ok · ${resultado.resumen.falla} falla · ${resultado.resumen.pendiente} pendiente · ${resultado.resumen.noEjecutado} no ejecutado · ${resultado.resumen.noAplica} no aplica (con razón declarada)`,
     `- **Resultado:** ${aprobado ? 'APROBADO: todas las pruebas en ok' : 'NO APROBADO todavía: hay pruebas en falla, pendiente o no ejecutado'}`,
     '',
     '| Prueba | Estado | Detalle |',

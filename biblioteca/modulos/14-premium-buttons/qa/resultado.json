@@ -3,14 +3,15 @@
   "version": "0.2.0",
   "estadoDeclarado": "En revisión visual",
   "estadoMaximo": "En revisión visual",
-  "fecha": "2026-12-03T00:35:45.393Z",
+  "fecha": "2026-12-03T00:59:22.996Z",
   "entorno": "Playwright 1.63.0, Chromium 158.0.8127.36, Node v22.23.5",
   "aprobado": false,
   "resumen": {
     "ok": 16,
     "falla": 0,
     "pendiente": 1,
-    "noEjecutado": 1
+    "noEjecutado": 1,
+    "noAplica": 0
   },
   "pruebas": [
     {
@@ -318,32 +319,32 @@
     {
       "nombre": "Rendimiento",
       "estado": "ok",
-      "detalle": "Interacción de 3 s. CPU 1×: 60.0 fps / p95 16.8 ms / 0 long tasks. CPU 4× (gama baja simulada), 3 corridas: 59.4 fps / p95 16.7 ms / 0 long tasks · 60.0 fps / p95 16.8 ms / 0 long tasks · 59.7 fps / p95 16.7 ms / 0 long tasks. Criterio: mediana ≥55 fps y long tasks en ≤1 de 3 corridas.",
+      "detalle": "Interacción de 3 s. CPU 1×: 60.0 fps / p95 16.8 ms / 0 long tasks. CPU 4× (gama baja simulada), 3 corridas: 60.0 fps / p95 16.8 ms / 0 long tasks · 59.4 fps / p95 16.7 ms / 0 long tasks · 59.4 fps / p95 16.8 ms / 0 long tasks. Criterio: mediana ≥55 fps y long tasks en ≤1 de 3 corridas.",
       "datos": {
         "normal": {
-          "fps": 60.005134129123334,
-          "p95": 16.799999999999727,
+          "fps": 60.00387121749788,
+          "p95": 16.799999999999272,
           "largos": 0,
-          "frames": 187
+          "frames": 186
         },
         "lentos": [
           {
-            "fps": 59.37421462679065,
-            "p95": 16.700000000000273,
-            "largos": 0,
-            "frames": 189
-          },
-          {
-            "fps": 60.00190482237531,
+            "fps": 60.003847865799656,
             "p95": 16.799999999999727,
             "largos": 0,
             "frames": 189
           },
           {
-            "fps": 59.68633410325547,
-            "p95": 16.700000000000273,
+            "fps": 59.378711169448096,
+            "p95": 16.700000000000728,
             "largos": 0,
-            "frames": 189
+            "frames": 190
+          },
+          {
+            "fps": 59.37685552673522,
+            "p95": 16.800000000000182,
+            "largos": 0,
+            "frames": 190
           }
         ]
       }
@@ -351,7 +352,7 @@
     {
       "nombre": "Paridad HTML / React",
       "estado": "ok",
-      "detalle": "30 botones: 0 con marcado distinto; diferencia de píxeles a 1280 px por intento: 0.000 %"
+      "detalle": "30 elementos: 0 con marcado distinto; diferencia de píxeles a 1280 px por intento: 0.000 %"
     },
     {
       "nombre": "Peso",
@@ -369,7 +370,7 @@
     {
       "nombre": "Archivo único (artefacto)",
       "estado": "ok",
-      "detalle": "24.3 KB, sin archivos locales; 30 botones renderizados; consola limpia y estilos aplicados"
+      "detalle": "24.5 KB, sin archivos locales; 30 elementos renderizados; consola limpia y estilos aplicados"
     },
     {
       "nombre": "Contrato público",

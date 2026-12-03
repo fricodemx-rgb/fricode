@@ -1,0 +1,188 @@
+/* fc-fondo — núcleo visual compartido por todos los adaptadores.
+   Solo lee variables semánticas --fc-* (glow, luz, ink): el mismo fondo adopta cualquier estilo
+   de la biblioteca vía [data-estilo] en un ancestro.
+
+   Rendimiento: todo el movimiento es transform u opacity sobre capas que ya vienen difuminadas
+   (degradados radiales, sin filter: blur animado). El grano es una textura SVG estática.
+   Las animaciones se pausan fuera de pantalla (data-visible, lo pone el núcleo JS) y
+   desaparecen con prefers-reduced-motion. */
+
+fc-fondo { display: contents; }
+
+/* El contenedor del fondo: posición y contexto de apilamiento propios, así el fondo (z-index: -1)
+   queda detrás del contenido sin salirse de la sección. */
+.fc-fondo-contenedor {
+  position: relative;
+  isolation: isolate;
+}
+
+.fc-fondo {
+  --fc-fondo-k: 1;
+  --fc-fondo-celda: 72px;
+  --fc-fondo-paso: 24px;
+  --fc-fondo-trazo: color-mix(in srgb, var(--fc-ink) calc(7% * var(--fc-fondo-k)), transparent);
+
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  contain: layout paint style;
+}
+.fc-fondo--sutil { --fc-fondo-k: 0.6; }
+.fc-fondo--alta { --fc-fondo-k: 1.5; }
+
+@media (max-width: 640px) {
+  .fc-fondo { --fc-fondo-celda: 48px; --fc-fondo-paso: 20px; }
+}
+
+.fc-fondo__capa {
+  position: absolute;
+  inset: 0;
+}
+
+/* ── Rejilla técnica y malla de puntos ─────────────────────────────
+   La máscara va en la capa (fija) y el dibujo en ::before (que se desliza una celda en bucle):
+   así el desvanecido no viaja con el patrón. */
+.fc-fondo--mascara-radial :is(.fc-fondo__capa--rejilla, .fc-fondo__capa--puntos) {
+  -webkit-mask-image: radial-gradient(ellipse 70% 62% at 50% 42%, #000 18%, transparent 76%);
+  mask-image: radial-gradient(ellipse 70% 62% at 50% 42%, #000 18%, transparent 76%);
+}
+.fc-fondo--mascara-superior :is(.fc-fondo__capa--rejilla, .fc-fondo__capa--puntos) {
+  -webkit-mask-image: linear-gradient(to bottom, #000 10%, transparent 88%);
+  mask-image: linear-gradient(to bottom, #000 10%, transparent 88%);
+}
+:is(.fc-fondo__capa--rejilla, .fc-fondo__capa--puntos)::before {
+  content: '';
+  position: absolute;
+  inset: calc(var(--fc-fondo-celda) * -1) 0 0;
+  animation: fc-fondo-deriva 34s linear infinite;
+}
+.fc-fondo__capa--rejilla::before {
+  background-image:
+    linear-gradient(var(--fc-fondo-trazo) 1px, transparent 1px),
+    linear-gradient(90deg, var(--fc-fondo-trazo) 1px, transparent 1px);
+  background-size: var(--fc-fondo-celda) var(--fc-fondo-celda);
+}
+.fc-fondo__capa--puntos::before {
+  inset: calc(var(--fc-fondo-paso) * -1) 0 0;
+  background-image: radial-gradient(circle, color-mix(in srgb, var(--fc-ink) calc(16% * var(--fc-fondo-k)), transparent) 1px, transparent 1.6px);
+  background-size: var(--fc-fondo-paso) var(--fc-fondo-paso);
+  animation-name: fc-fondo-deriva-puntos;
+}
+@keyframes fc-fondo-deriva { to { transform: translate3d(0, var(--fc-fondo-celda), 0); } }
+@keyframes fc-fondo-deriva-puntos { to { transform: translate3d(0, var(--fc-fondo-paso), 0); } }
+
+/* ── Aurora: dos manchas de luz del color --fc-glow, abajo, lejos del texto ──
+   Caída suavizada en 5 paradas (no lineal): una caída lineal deja un borde visible (banda de Mach)
+   y hace que la mancha se lea como una cúpula. Las manchas son anchas y bajas para no subir al texto. */
+.fc-fondo__mancha {
+  --fc-fondo-a: calc(34% * var(--fc-fondo-k));
+  position: absolute;
+  width: 84%;
+  height: 76%;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--fc-glow) var(--fc-fondo-a), transparent) 0%,
+    color-mix(in srgb, var(--fc-glow) calc(var(--fc-fondo-a) * 0.62), transparent) 32%,
+    color-mix(in srgb, var(--fc-glow) calc(var(--fc-fondo-a) * 0.28), transparent) 58%,
+    color-mix(in srgb, var(--fc-glow) calc(var(--fc-fondo-a) * 0.08), transparent) 80%,
+    transparent 100%
+  );
+  will-change: transform;
+}
+.fc-fondo__mancha:first-child {
+  left: -24%;
+  bottom: -46%;
+  animation: fc-fondo-mancha-a 24s ease-in-out infinite alternate;
+}
+.fc-fondo__mancha:last-child {
+  right: -26%;
+  bottom: -50%;
+  width: 76%;
+  animation: fc-fondo-mancha-b 31s ease-in-out infinite alternate;
+}
+@keyframes fc-fondo-mancha-a {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(16%, -3%, 0) scale(1.08); }
+}
+@keyframes fc-fondo-mancha-b {
+  from { transform: translate3d(0, 0, 0) scale(1.06); }
+  to { transform: translate3d(-20%, -2%, 0) scale(0.96); }
+}
+
+/* ── Halo: luz base que respira, con una línea de horizonte ── */
+.fc-fondo__capa--halo::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: min(1080px, 90%);
+  aspect-ratio: 2.4 / 1;
+  translate: -50% 50%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--fc-luz) calc(16% * var(--fc-fondo-k)), transparent), transparent);
+  animation: fc-fondo-respira 14s ease-in-out infinite alternate;
+}
+.fc-fondo__linea {
+  position: absolute;
+  left: 50%;
+  bottom: 18%;
+  width: min(680px, 72%);
+  height: 1px;
+  translate: -50% 0;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--fc-luz) calc(42% * var(--fc-fondo-k)), transparent), transparent);
+  animation: fc-fondo-linea 14s ease-in-out infinite alternate;
+}
+@keyframes fc-fondo-respira {
+  from { opacity: 0.72; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1.04); }
+}
+@keyframes fc-fondo-linea {
+  from { opacity: 0.5; transform: scaleX(0.82); }
+  to { opacity: 1; transform: scaleX(1); }
+}
+
+/* ── Haz diagonal: una franja de luz que cruza y descansa ── */
+.fc-fondo__capa--haz::before {
+  content: '';
+  position: absolute;
+  top: -70%;
+  left: -28%;
+  width: 20%;
+  height: 240%;
+  rotate: 28deg;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--fc-luz) calc(9% * var(--fc-fondo-k)), transparent), transparent);
+  /* Se desvanece también a lo largo: los extremos del haz nunca se ven como un corte. */
+  -webkit-mask-image: linear-gradient(transparent 8%, #000 34%, #000 66%, transparent 92%);
+  mask-image: linear-gradient(transparent 8%, #000 34%, #000 66%, transparent 92%);
+  animation: fc-fondo-haz 13s cubic-bezier(0.5, 0, 0.2, 1) infinite;
+}
+@keyframes fc-fondo-haz {
+  0% { transform: translate3d(0, 0, 0); }
+  62%, 100% { transform: translate3d(780%, 0, 0); }
+}
+
+/* ── Grano: textura SVG estática (feTurbulence), sin animación ── */
+.fc-fondo__capa--grano {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+  opacity: calc(0.05 * var(--fc-fondo-k));
+}
+
+/* ── Movimiento: apagado, fuera de pantalla o reducido ── */
+.fc-fondo[data-animado='false'] *,
+.fc-fondo[data-animado='false'] *::before {
+  animation: none !important;
+}
+.fc-fondo[data-visible='false'] *,
+.fc-fondo[data-visible='false'] *::before {
+  animation-play-state: paused !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fc-fondo *,
+  .fc-fondo *::before {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,82 @@
+/* Estilos solo de la página de demostración (no forman parte del componente). */
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #F4F4F2;
+  color: #16181D;
+  font: 400 1rem/1.6 "Inter Tight", system-ui, sans-serif;
+}
+.demo-cabecera {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: clamp(2rem, 6vw, 4.5rem) clamp(1rem, 4vw, 3rem) 2rem;
+}
+.demo-eyebrow {
+  margin: 0 0 0.75rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #5A5F6A;
+}
+.demo-cabecera h1 {
+  margin: 0;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.demo-intro { max-width: 60ch; margin: 1rem 0 0; color: #4A4F59; }
+.demo-intro code { font-size: 0.875em; }
+.demo-volver { display: inline-block; margin-top: 1rem; color: #16181D; }
+
+.demo-rejilla {
+  display: grid;
+  gap: 1px;
+  max-width: 1440px;
+  margin: 0 auto clamp(2rem, 6vw, 4.5rem);
+  padding: 0 clamp(1rem, 4vw, 3rem);
+}
+
+/* Cada panel es un hero real: el fondo detrás, el contenido delante. */
+.demo-hero {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  min-height: clamp(420px, 62vh, 560px);
+  padding: clamp(3rem, 8vw, 6rem) clamp(1.25rem, 5vw, 4rem);
+  text-align: center;
+  background: var(--fc-ground);
+  color: var(--fc-ink);
+  font-family: var(--fc-font-text);
+}
+.demo-hero__estilo {
+  margin: 0 0 1.25rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--fc-muted);
+}
+.demo-hero__titulo {
+  max-width: 16ch;
+  margin: 0;
+  font-family: var(--fc-font-display);
+  font-size: clamp(2.25rem, 5.5vw, 4.25rem);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+.demo-hero__texto {
+  max-width: 44ch;
+  margin: 1.25rem 0 0;
+  font-size: clamp(1rem, 1.6vw, 1.15rem);
+  color: var(--fc-muted);
+}
+.demo-hero__porque {
+  max-width: 52ch;
+  margin: 2.25rem 0 0;
+  font-size: 0.8125rem;
+  color: var(--fc-muted);
+}
+[data-estilo='fricode'] .demo-hero__titulo { font-weight: 800; letter-spacing: -0.06em; line-height: 0.95; }
+[data-estilo='cinematico-surreal'] .demo-hero__titulo { font-weight: 300; }
+[data-estilo='lujo-editorial'] .demo-hero__titulo { font-weight: 400; }

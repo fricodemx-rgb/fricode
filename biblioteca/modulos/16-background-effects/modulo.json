@@ -1,0 +1,19 @@
+{
+  "id": "16",
+  "nombre": "Background Effects",
+  "version": "0.1.0",
+  "estado": "En revisión visual",
+  "descripcion": "Fondos premium de CSS y SVG con seis capas combinables (aurora, halo, rejilla técnica, malla de puntos, haz diagonal y grano), tres intensidades y una combinación firma por estilo. Movimiento ambiental solo con transform/opacity, pausado fuera de pantalla. Un núcleo; adaptadores HTML (<fc-fondo>) y React (<Fondo>).",
+  "produccion": [],
+  "qa": {
+    "selector": ".fc-fondo",
+    "paginas": { "html": "demo.html", "react": "demo-react.html", "revision": "revision.html" },
+    "revisionPropia": true,
+    "presupuestoKb": { "js": 3, "css": 2 },
+    "noAplica": {
+      "Clic en deshabilitado": "El fondo es decorativo (aria-hidden, pointer-events: none): no tiene controles ni estado deshabilitado.",
+      "Objetivos táctiles": "El fondo no recibe toques: pointer-events: none. No hay objetivos que medir.",
+      "Estados interactivos": "El fondo no tiene hover, foco ni presión. Lo sustituyen las pruebas propias del módulo: contraste del texto sobre cada cuadro de la animación y pausa fuera de pantalla."
+    }
+  }
+}

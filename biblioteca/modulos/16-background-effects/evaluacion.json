@@ -1,0 +1,61 @@
+{
+  "modulo": "16-background-effects",
+  "version": "0.1.0",
+  "rubrica": "1.0.0",
+  "director": {
+    "fecha": "2026-12-03",
+    "metodo": "Revisión de las 5 hojas de revisión (qa/revision/: cada capa sola y la firma, en 4 cuadros congelados del ciclo y en movimiento reducido) y de las capturas del hero a 390, 768, 1280 y 1920 px, contrastadas con las mediciones automáticas (contraste por cuadro, pausa fuera de pantalla, solo compositor, fps).",
+    "evidencia": [
+      "revision/corporativo-azul.png",
+      "revision/lujo-editorial.png",
+      "revision/aventura-bento.png",
+      "revision/cinematico-surreal.png",
+      "revision/fricode.png",
+      "referencia/390.png",
+      "referencia/1280.png"
+    ],
+    "criterios": {
+      "fidelidad": {
+        "puntaje": 4,
+        "nota": "Cada firma sale de la ficha de su estilo: rejilla de plano y luz acero en Corporativo, luz dorada y grano de papel en Lujo, puntos y luz azul en Bento, horizonte + haz + grano sin rejillas en Cinemático, y la firma del sitio en Fricode (rejilla de 72 px, halo, línea de luz, haz y aurora morada). No llega a 5: la firma de Fricode aún no se ha comparado contra una captura real de fricode.com.mx (el sitio no es accesible desde este entorno)."
+      },
+      "iluminacion": {
+        "puntaje": 4,
+        "nota": "Corregido en esta revisión: halo y haz usaban luz blanca y eran invisibles en los estilos claros; ahora la luz es un tono del estilo en fondos claros (token --fc-luz) y la más clara en oscuros. La aurora tenía caída lineal y se leía como dos cúpulas con borde; ahora cae en 5 paradas, sin banda visible. No llega a 5: en Fricode la aurora morada a intensidad media apenas se percibe a 1280 px."
+      },
+      "profundidad": {
+        "puntaje": 4,
+        "nota": "Orden de capas fijo (aurora al fondo, grano al frente) y máscaras que desvanecen la rejilla hacia los bordes: el texto queda en un plano limpio y el fondo se aleja. El haz y el halo dan una fuente de luz con dirección. Sin paralaje con el puntero (a propósito: el fondo no compite con el contenido)."
+      },
+      "reflejos": {
+        "na": "Un fondo no tiene material especular. Los reflejos se evaluarán en Liquid Glass (módulo 01) y Glassmorphism (módulo 02)."
+      },
+      "refraccion": {
+        "na": "El fondo no es un material translúcido que distorsione lo de detrás. La refracción se evaluará en Liquid Glass (módulo 01)."
+      },
+      "suavidad": {
+        "puntaje": 4,
+        "nota": "Solo transform y opacity (prueba 'Solo compositor'); 60 fps a CPU 1× y 59.7–60 fps a CPU 4×, 0 long tasks. Ritmos largos y distintos (24 s, 31 s, 34 s, 14 s, 13 s): nunca se repite igual. Corregido: los extremos del haz eran un corte duro; ahora se desvanecen a lo largo. No llega a 5: el haz es invisible en 3 de los 4 cuadros fijos (descansa fuera del lienzo el 38 % del ciclo, por diseño), así que su curva solo tiene un cuadro de evidencia."
+      },
+      "tipografia": {
+        "puntaje": 4,
+        "nota": "El fondo no tiene texto propio; se evalúa cómo deja el texto que lleva encima. En los 5 heros de la demo (390 a 1920 px) los titulares y el texto secundario se leen nítidos: ninguna línea de la rejilla ni borde de mancha cruza un trazo a un tamaño que confunda la forma de las letras, y el contraste medido se mantiene en AA. No llega a 5: con intensidad alta, el texto secundario de Corporativo y Lujo queda cerca del límite (4.61 y 4.71:1) y el README lo restringe a titulares."
+      },
+      "composicion": {
+        "puntaje": 4,
+        "nota": "La luz vive abajo y en los bordes; la zona central del texto queda limpia en los 5 estilos. Rejilla y puntos centrados con máscara radial a 42 % de alto (el centro óptico del hero, no el geométrico). La línea de horizonte del halo cae entre el texto y el borde inferior."
+      },
+      "responsive": {
+        "puntaje": 4,
+        "nota": "A ≤ 640 px la celda baja de 72 a 48 px y el paso de puntos de 24 a 20 px, para no ver una rejilla de solo 5 columnas. Sin scroll horizontal a 390/768/1280/1920 px. Probado solo en emulación Chromium."
+      },
+      "ux": {
+        "puntaje": 4,
+        "nota": "Decorativo de verdad: aria-hidden, pointer-events: none, sin foco. Contraste medido en 40 casos × 5 cuadros: ink y muted mantienen AA en la zona de texto en las intensidades sutil y media; en alta solo se garantiza ink (titulares). Fuera de pantalla se pausa (verificado) y con movimiento reducido queda estático. No llega a 5: el contraste se mide en la zona central (12–88 % × 20–75 %); un texto colocado sobre la franja inferior de la aurora no está cubierto por la prueba."
+      }
+    },
+    "veredicto": "Apto para revisión visual del usuario: todos los criterios aplicables ≥ 4 (dos N/A justificados). Para Verificado faltan tu aprobación de v0.1.0 y ejecutar Firefox y WebKit (no instalados en este entorno)."
+  },
+  "usuario": null,
+  "historial": []
+}

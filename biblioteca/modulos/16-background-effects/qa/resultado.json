@@ -1,0 +1,370 @@
+{
+  "modulo": "16-background-effects",
+  "version": "0.1.0",
+  "estadoDeclarado": "En revisión visual",
+  "estadoMaximo": "En revisión visual",
+  "fecha": "2026-12-03T00:55:30.024Z",
+  "entorno": "Playwright 1.63.0, Chromium 158.0.8127.36, Node v22.23.5",
+  "aprobado": false,
+  "resumen": {
+    "ok": 17,
+    "falla": 0,
+    "pendiente": 1,
+    "noEjecutado": 1,
+    "noAplica": 3
+  },
+  "pruebas": [
+    {
+      "nombre": "Consola limpia",
+      "estado": "ok",
+      "detalle": "html: 0 errores, 0 warnings, 0 peticiones fallidas · react: 0 errores, 0 warnings, 0 peticiones fallidas · revision: 0 errores, 0 warnings, 0 peticiones fallidas"
+    },
+    {
+      "nombre": "Registro de errores",
+      "estado": "ok",
+      "detalle": "Error provocado: registrado · promesa rechazada: registrada · panel de alerta: visible"
+    },
+    {
+      "nombre": "Visual (4 anchos)",
+      "estado": "ok",
+      "detalle": "Coincide con la referencia de regresión: 390px 0.000 %, 768px 0.000 %, 1280px 0.000 %, 1920px 0.000 %"
+    },
+    {
+      "nombre": "Sin scroll horizontal",
+      "estado": "ok",
+      "detalle": "html y react: sin desbordamiento en 390, 768, 1280, 1920 px"
+    },
+    {
+      "nombre": "Accesibilidad (axe)",
+      "estado": "ok",
+      "detalle": "WCAG 2.2 A/AA + buenas prácticas. html: 0 violaciones · react: 0 violaciones",
+      "datos": []
+    },
+    {
+      "nombre": "Teclado y foco visible",
+      "estado": "ok",
+      "detalle": "1/1 elementos alcanzables con Tab, todos con foco visible; los deshabilitados no reciben foco"
+    },
+    {
+      "nombre": "Clic en deshabilitado",
+      "estado": "no aplica",
+      "detalle": "El fondo es decorativo (aria-hidden, pointer-events: none): no tiene controles ni estado deshabilitado."
+    },
+    {
+      "nombre": "Objetivos táctiles",
+      "estado": "no aplica",
+      "detalle": "El fondo no recibe toques: pointer-events: none. No hay objetivos que medir."
+    },
+    {
+      "nombre": "Estados interactivos",
+      "estado": "no aplica",
+      "detalle": "El fondo no tiene hover, foco ni presión. Lo sustituyen las pruebas propias del módulo: contraste del texto sobre cada cuadro de la animación y pausa fuera de pantalla."
+    },
+    {
+      "nombre": "Contraste del texto sobre el fondo",
+      "estado": "ok",
+      "detalle": "40 casos (5 estilos × 6 capas, firma y firma alta) en 4 cuadros de la animación + movimiento reducido: ink y muted mantienen AA (4.5:1) en la zona de texto, o no empeoran más de un 5 % donde el estilo ya fallaba sin fondo. En intensidad alta solo se exige ink.",
+      "datos": {
+        "tabla": {
+          "corporativo-azul": {
+            "aurora": {
+              "ink": 11.418234938925712,
+              "muted": 4.863096366597952
+            },
+            "halo": {
+              "ink": 11.294604851657292,
+              "muted": 4.81044155336166
+            },
+            "rejilla": {
+              "ink": 11.145541086071889,
+              "muted": 4.746954380371506
+            },
+            "puntos": {
+              "ink": 11.455241598999082,
+              "muted": 4.878857730338087
+            },
+            "haz": {
+              "ink": 10.975059735042203,
+              "muted": 4.674345326240135
+            },
+            "grano": {
+              "ink": 11.53907347317633,
+              "muted": 4.91456224026428
+            },
+            "firma": {
+              "ink": 11.411059407331917,
+              "muted": 4.860040263635556
+            },
+            "firma-alta": {
+              "ink": 10.81784856380386,
+              "muted": 4.607388123158647
+            }
+          },
+          "lujo-editorial": {
+            "aurora": {
+              "ink": 13.490465480110624,
+              "muted": 4.9503924115606806
+            },
+            "halo": {
+              "ink": 13.396448849255805,
+              "muted": 4.9158925481845515
+            },
+            "rejilla": {
+              "ink": 12.907987002463775,
+              "muted": 4.736649080028377
+            },
+            "puntos": {
+              "ink": 13.263093972539924,
+              "muted": 4.866957322731271
+            },
+            "haz": {
+              "ink": 13.226267111374538,
+              "muted": 4.853443525574049
+            },
+            "grano": {
+              "ink": 13.421256829819875,
+              "muted": 4.924995958212292
+            },
+            "firma": {
+              "ink": 13.076211354902323,
+              "muted": 4.798379830459433
+            },
+            "firma-alta": {
+              "ink": 12.835301232057374,
+              "muted": 4.709976680415569
+            }
+          },
+          "aventura-bento": {
+            "aurora": {
+              "ink": 18.384013999275197,
+              "muted": 5.546512107775062
+            },
+            "halo": {
+              "ink": 18.13101606569184,
+              "muted": 5.470181873152879
+            },
+            "rejilla": {
+              "ink": 17.80189456713679,
+              "muted": 5.3708849308889866
+            },
+            "puntos": {
+              "ink": 18.335226350101692,
+              "muted": 5.531792727836525
+            },
+            "haz": {
+              "ink": 17.455881448249308,
+              "muted": 5.266491736158275
+            },
+            "grano": {
+              "ink": 18.486191768178866,
+              "muted": 5.577339446809508
+            },
+            "firma": {
+              "ink": 18.639517432909503,
+              "muted": 5.62359825926987
+            },
+            "firma-alta": {
+              "ink": 18.058647497060907,
+              "muted": 5.448348059158306
+            }
+          },
+          "cinematico-surreal": {
+            "aurora": {
+              "ink": 13.021459047200018,
+              "muted": 7.47407921497788
+            },
+            "halo": {
+              "ink": 12.374212500323347,
+              "muted": 7.1025715409574826
+            },
+            "rejilla": {
+              "ink": 12.485990920687273,
+              "muted": 7.166730308826489
+            },
+            "puntos": {
+              "ink": 12.996398248430921,
+              "muted": 7.4596947750689635
+            },
+            "haz": {
+              "ink": 11.28058871159719,
+              "muted": 6.474851498319008
+            },
+            "grano": {
+              "ink": 12.296144167728453,
+              "muted": 7.057761746611053
+            },
+            "firma": {
+              "ink": 10.255518304937155,
+              "muted": 5.886479842536386
+            },
+            "firma-alta": {
+              "ink": 8.751085752531992,
+              "muted": 5.022963086886382
+            }
+          },
+          "fricode": {
+            "aurora": {
+              "ink": 20.6509657091757,
+              "muted": 7.893952256077932
+            },
+            "halo": {
+              "ink": 19.682627652657427,
+              "muted": 7.523799378311923
+            },
+            "rejilla": {
+              "ink": 19.7556176165863,
+              "muted": 7.551700218327911
+            },
+            "puntos": {
+              "ink": 20.144005124323062,
+              "muted": 7.7001636115710115
+            },
+            "haz": {
+              "ink": 18.628522368147863,
+              "muted": 7.120861476715355
+            },
+            "grano": {
+              "ink": 19.55389803986719,
+              "muted": 7.474591731966454
+            },
+            "firma": {
+              "ink": 18.511642697459326,
+              "muted": 7.07618353994887
+            },
+            "firma-alta": {
+              "ink": 17.01912101701335,
+              "muted": 6.505658410396852
+            }
+          }
+        },
+        "avisos": []
+      }
+    },
+    {
+      "nombre": "Pausa fuera de pantalla",
+      "estado": "ok",
+      "detalle": "Al cargar: 2 fondo(s) animando y 3 pausado(s) fuera de la vista (12 animaciones detenidas). Al bajar, el primero se pausa (0 de 3 corriendo) y el último arranca (6)."
+    },
+    {
+      "nombre": "Solo compositor",
+      "estado": "ok",
+      "detalle": "Las animaciones solo tocan: transform, opacity (compositor, sin layout ni repintado por cuadro)"
+    },
+    {
+      "nombre": "Hojas de revisión",
+      "estado": "ok",
+      "detalle": "Generadas: revision/corporativo-azul.png, revision/lujo-editorial.png, revision/aventura-bento.png, revision/cinematico-surreal.png, revision/fricode.png",
+      "datos": {
+        "hojas": [
+          "revision/corporativo-azul.png",
+          "revision/lujo-editorial.png",
+          "revision/aventura-bento.png",
+          "revision/cinematico-surreal.png",
+          "revision/fricode.png"
+        ]
+      }
+    },
+    {
+      "nombre": "Movimiento reducido",
+      "estado": "ok",
+      "detalle": "5 elementos: 0 se desplazaron con el puntero; duración máxima de transición/animación 0.00 ms (límite 200 ms)"
+    },
+    {
+      "nombre": "Rendimiento",
+      "estado": "ok",
+      "detalle": "Interacción de 3 s. CPU 1×: 60.0 fps / p95 16.7 ms / 0 long tasks. CPU 4× (gama baja simulada), 3 corridas: 60.0 fps / p95 16.7 ms / 0 long tasks · 59.1 fps / p95 16.8 ms / 0 long tasks · 59.4 fps / p95 16.7 ms / 0 long tasks. Criterio: mediana ≥55 fps y long tasks en ≤1 de 3 corridas.",
+      "datos": {
+        "normal": {
+          "fps": 60.00326104679602,
+          "p95": 16.700000000000273,
+          "largos": 0,
+          "frames": 184
+        },
+        "lentos": [
+          {
+            "fps": 60.002553300140434,
+            "p95": 16.700000000000273,
+            "largos": 0,
+            "frames": 188
+          },
+          {
+            "fps": 59.05821003361292,
+            "p95": 16.799999999999955,
+            "largos": 0,
+            "frames": 188
+          },
+          {
+            "fps": 59.37685552673522,
+            "p95": 16.700000000000728,
+            "largos": 0,
+            "frames": 190
+          }
+        ]
+      }
+    },
+    {
+      "nombre": "Paridad HTML / React",
+      "estado": "ok",
+      "detalle": "5 elementos: 0 con marcado distinto; diferencia de píxeles a 1280 px por intento: 0.000 %"
+    },
+    {
+      "nombre": "Peso",
+      "estado": "ok",
+      "detalle": "JS por entrada (incluye el núcleo que importa): core 1.67 KB · html 1.95 KB · react 2.21 KB — máx. 2.21 / 3 KB · CSS 1.44 / 2 KB (gzip; React no incluido, es dependencia externa)",
+      "datos": {
+        "rutas": {
+          "core": 1.6689453125,
+          "html": 1.951171875,
+          "react": 2.2099609375
+        },
+        "css": 1.4365234375
+      }
+    },
+    {
+      "nombre": "Archivo único (artefacto)",
+      "estado": "ok",
+      "detalle": "19.0 KB, sin archivos locales; 5 elementos renderizados; consola limpia y estilos aplicados"
+    },
+    {
+      "nombre": "Contrato público",
+      "estado": "ok",
+      "detalle": "api.json coincide con el paquete construido (v0.1.0); CHANGELOG con entrada para 0.1.0"
+    },
+    {
+      "nombre": "Navegadores",
+      "estado": "no ejecutado",
+      "detalle": "Chromium: ejecutado (todas las pruebas anteriores) · Firefox: no ejecutado (navegador no instalado en este entorno) · WebKit: no ejecutado (navegador no instalado en este entorno)"
+    },
+    {
+      "nombre": "Evaluación visual",
+      "estado": "pendiente",
+      "detalle": "Director: media 4.00/5 (Fidelidad visual 4, Iluminación 4, Profundidad 4, Suavidad de animaciones 4, Consistencia tipográfica 4, Composición 4, Responsive 4, UX 4). Falta la aprobación visual del usuario.",
+      "datos": {
+        "registrada": true,
+        "media": 4,
+        "puntajes": {
+          "Fidelidad visual": 4,
+          "Iluminación": 4,
+          "Profundidad": 4,
+          "Suavidad de animaciones": 4,
+          "Consistencia tipográfica": 4,
+          "Composición": 4,
+          "Responsive": 4,
+          "UX": 4
+        },
+        "usuario": null
+      }
+    },
+    {
+      "nombre": "Estado declarado",
+      "estado": "ok",
+      "detalle": "\"En revisión visual\" respaldado por la evidencia (máximo alcanzable hoy: \"En revisión visual\")",
+      "datos": {
+        "declarado": "En revisión visual",
+        "valido": true,
+        "faltantes": [],
+        "maximo": "En revisión visual"
+      }
+    }
+  ]
+}

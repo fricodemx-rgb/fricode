@@ -14,6 +14,9 @@
 
 export const ESTADOS = ['Pendiente', 'Borrador', 'En revisión visual', 'Verificado', 'En producción', 'Deprecado'];
 
+// "no aplica" cuenta como ok: la QA solo lo emite cuando modulo.json → qa.noAplica declara la razón.
+const cumple = (x) => x.estado === 'ok' || x.estado === 'no aplica';
+
 const TECNICAS_TOLERADAS_EN_REVISION = new Set(['Navegadores', 'Visual (4 anchos)', 'Evaluación visual']);
 
 /** Requisitos de un estado, evaluados contra la evidencia. Devuelve la lista de requisitos incumplidos. */
@@ -32,14 +35,14 @@ function faltantesPara(estado, { meta, pruebas, tieneCodigo }) {
   for (const x of pruebas) {
     if (x.nombre === 'Estado declarado') continue;
     if (x.estado === 'falla') f.push(`"${x.nombre}" sin fallas`);
-    else if (x.estado !== 'ok' && !TECNICAS_TOLERADAS_EN_REVISION.has(x.nombre)) f.push(`"${x.nombre}" en ok (está: ${x.estado})`);
+    else if (!cumple(x) && !TECNICAS_TOLERADAS_EN_REVISION.has(x.nombre)) f.push(`"${x.nombre}" en ok (está: ${x.estado})`);
   }
   if (p('Contrato público')?.estado !== 'ok') f.push('contrato público al día');
   const ev = p('Evaluación visual');
   if (!ev || !ev.datos?.registrada) f.push('evaluación visual del director registrada para esta versión');
   if (estado === 'En revisión visual') return f;
 
-  for (const x of pruebas) if (x.nombre !== 'Estado declarado' && x.estado !== 'ok') f.push(`"${x.nombre}" en ok (está: ${x.estado})`);
+  for (const x of pruebas) if (x.nombre !== 'Estado declarado' && !cumple(x)) f.push(`"${x.nombre}" en ok (está: ${x.estado})`);
   if (estado === 'Verificado') return [...new Set(f)];
 
   if (!meta.produccion?.length) f.push('modulo.json → produccion: al menos un proyecto real');
