@@ -1,0 +1,62 @@
+/* Estilos solo de la página de demostración (no forman parte del componente).
+   El módulo pone los campos; aquí se arma la página: presentación a la izquierda y el formulario en una tarjeta. */
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #F4F4F2;
+  color: #16181D;
+  font: 400 1rem/1.6 "Inter Tight", system-ui, sans-serif;
+}
+.demo-cabecera {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: clamp(2rem, 6vw, 4.5rem) clamp(1rem, 4vw, 3rem) 2rem;
+}
+.demo-cabecera .demo-eyebrow { color: #5A5F6A; }
+.demo-cabecera h1 { margin: 0; font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 500; line-height: 1; letter-spacing: -0.03em; }
+.demo-intro { max-width: 62ch; margin: 1rem 0 0; color: #4A4F59; }
+.demo-volver { display: inline-block; margin-top: 1rem; color: #16181D; }
+
+/* Cada estilo: una sección a todo lo ancho con su fondo y su ritmo (tokens del módulo 15). */
+.demo-estilo {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+  padding: var(--fc-seccion) max(var(--fc-margen), (100% - var(--fc-ancho)) / 2);
+  background: var(--fc-ground);
+  color: var(--fc-ink);
+  font-family: var(--fc-font-text);
+}
+.demo-estilo + .demo-estilo { border-top: 1px solid var(--fc-line); }
+@media (max-width: 900px) { .demo-estilo { grid-template-columns: minmax(0, 1fr); } }
+
+.demo-presentacion { position: sticky; top: 2rem; }
+@media (max-width: 900px) { .demo-presentacion { position: static; } }
+.demo-eyebrow { margin: 0 0 1.25rem; font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--fc-muted); }
+.demo-titulo {
+  margin: 0;
+  max-width: 14ch;
+  font-family: var(--fc-font-display);
+  font-size: clamp(2.25rem, 4.6vw, 3.75rem);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.demo-texto { max-width: 40ch; margin: 1.25rem 0 0; font-size: clamp(1rem, 1.5vw, 1.125rem); color: var(--fc-muted); }
+
+.demo-tarjeta {
+  container-type: inline-size;
+  padding: clamp(1.25rem, 3.5vw, 2.5rem);
+  background: var(--fc-surface);
+  border: 1px solid var(--fc-line);
+  border-radius: var(--fc-radius-card);
+}
+/* Los campos en dos columnas cuando la tarjeta tiene espacio; los marcados como completos ocupan la fila. */
+.demo-formulario .fc-formulario__campos { grid-template-columns: minmax(0, 1fr); column-gap: 1.25rem; }
+@container (min-width: 34rem) {
+  .demo-formulario .fc-formulario__campos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .demo-formulario .demo-completo { grid-column: 1 / -1; }
+}
+.demo-acciones { padding-top: 0.5rem; }

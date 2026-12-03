@@ -43,6 +43,10 @@
   --fc-margen: clamp(16px, 4vw, 48px);
   --fc-seccion: clamp(56px, 7vw, 104px);
   --fc-hueco: 16px;
+  --fc-campo: var(--cloud);
+  --fc-radius-campo: var(--radius-md);
+  --fc-error: #C0261B;
+  --fc-foco: var(--accent);
   color-scheme: light;
 }
 
@@ -85,6 +89,10 @@
   --fc-margen: clamp(20px, 6vw, 96px);
   --fc-seccion: clamp(80px, 12vw, 176px);
   --fc-hueco: 32px;
+  --fc-campo: rgba(245, 245, 242, 0.04);
+  --fc-radius-campo: var(--radius-none);
+  --fc-error: #FFA592;
+  --fc-foco: var(--peach);
   color-scheme: dark;
 }
 
@@ -133,6 +141,10 @@
   --fc-margen: clamp(16px, 4vw, 40px);
   --fc-seccion: clamp(64px, 8vw, 112px);
   --fc-hueco: 24px;
+  --fc-campo: var(--card);
+  --fc-radius-campo: var(--radius-md);
+  --fc-error: #B42318;
+  --fc-foco: var(--steel-strong);
   color-scheme: light;
 }
 
@@ -193,6 +205,10 @@
   --fc-margen: clamp(16px, 2.5vw + 6px, 24px);
   --fc-seccion: clamp(100px, 6.5vw + 75px, 150px);
   --fc-hueco: 20px;
+  --fc-campo: rgba(255, 255, 255, 0.04);
+  --fc-radius-campo: var(--radius-field);
+  --fc-error: #FF8A80;
+  --fc-foco: var(--focus-ring);
   color-scheme: dark;
 }
 
@@ -241,5 +257,9 @@
   --fc-margen: clamp(16px, 5vw, 64px);
   --fc-seccion: clamp(72px, 10vw, 144px);
   --fc-hueco: 20px;
+  --fc-campo: rgba(255, 255, 255, 0.72);
+  --fc-radius-campo: 14px;
+  --fc-error: #A1341C;
+  --fc-foco: var(--bronze);
   color-scheme: light;
 }

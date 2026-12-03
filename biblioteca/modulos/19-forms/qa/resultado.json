@@ -1,0 +1,962 @@
+{
+  "modulo": "19-forms",
+  "version": "0.1.0",
+  "estadoDeclarado": "En revisión visual",
+  "estadoMaximo": "En revisión visual",
+  "fecha": "2026-12-03T04:38:30.641Z",
+  "entorno": "Playwright 1.63.0, Chromium 158.0.8127.36, Node v22.23.5",
+  "aprobado": false,
+  "resumen": {
+    "ok": 22,
+    "falla": 0,
+    "pendiente": 1,
+    "noEjecutado": 1,
+    "noAplica": 3
+  },
+  "pruebas": [
+    {
+      "nombre": "Consola limpia",
+      "estado": "ok",
+      "detalle": "html: 0 errores, 0 warnings, 0 peticiones fallidas · react: 0 errores, 0 warnings, 0 peticiones fallidas · revision: 0 errores, 0 warnings, 0 peticiones fallidas"
+    },
+    {
+      "nombre": "Registro de errores",
+      "estado": "ok",
+      "detalle": "Error provocado: registrado · promesa rechazada: registrada · panel de alerta: visible"
+    },
+    {
+      "nombre": "Visual (4 anchos)",
+      "estado": "ok",
+      "detalle": "Coincide con la referencia de regresión: 390px 0.000 %, 768px 0.000 %, 1280px 0.000 %, 1920px 0.000 %"
+    },
+    {
+      "nombre": "Sin scroll horizontal",
+      "estado": "ok",
+      "detalle": "html y react: sin desbordamiento en 390, 768, 1280, 1920 px"
+    },
+    {
+      "nombre": "Accesibilidad (axe)",
+      "estado": "ok",
+      "detalle": "WCAG 2.2 A/AA + buenas prácticas. html: 0 violaciones · react: 0 violaciones",
+      "datos": []
+    },
+    {
+      "nombre": "Teclado y foco visible",
+      "estado": "ok",
+      "detalle": "39/39 elementos alcanzables con Tab, todos con foco visible; los deshabilitados no reciben foco"
+    },
+    {
+      "nombre": "Clic en deshabilitado",
+      "estado": "no aplica",
+      "detalle": "La prueba general busca botones .fc-boton deshabilitados. La sustituye la prueba propia «Deshabilitado»: los controles deshabilitados no reciben foco, no cambian con clic ni teclado, no responden al hover y no viajan en FormData."
+    },
+    {
+      "nombre": "Objetivos táctiles",
+      "estado": "no aplica",
+      "detalle": "La prueba general mide el elemento del selector (.fc-campo, que incluye etiqueta y ayuda). La sustituye la prueba propia «Objetivos táctiles de los controles»: cajas, listas, píldoras e interruptores a 390 px con pointer: coarse."
+    },
+    {
+      "nombre": "Estados interactivos",
+      "estado": "no aplica",
+      "detalle": "La prueba general está hecha para botones. La sustituye la prueba propia «Estados de los campos»: hover, foco, lleno, error y deshabilitado de cada pieza en los 5 estilos, con medición de píxeles y hojas de revisión."
+    },
+    {
+      "nombre": "Estados de los campos",
+      "estado": "ok",
+      "detalle": "35 combinaciones estilo × pieza (contorno, subrayado, flotante, lista, area, pildoras, interruptor): hover y foco con teclado cambian ≥ 2 % del área de su objetivo, el foco activa :focus-visible, lleno y error se ven distintos del reposo y el deshabilitado no responde al hover (0 píxeles). Hojas: revision/corporativo-azul.png, revision/lujo-editorial.png, revision/aventura-bento.png, revision/cinematico-surreal.png, revision/fricode.png",
+      "datos": {
+        "hojas": [
+          "revision/corporativo-azul.png",
+          "revision/lujo-editorial.png",
+          "revision/aventura-bento.png",
+          "revision/cinematico-surreal.png",
+          "revision/fricode.png"
+        ],
+        "medidas": [
+          {
+            "estilo": "corporativo-azul",
+            "fila": "contorno",
+            "estado": "hover",
+            "cambio": 4.79
+          },
+          {
+            "estilo": "corporativo-azul",
+            "fila": "contorno",
+            "estado": "foco",
+            "cambio": 19.63
+          },
+          {
+            "estilo": "corporativo-azul",
+            "fila": "contorno",
+            "estado": "deshabilitado-hover",
+            "cambio": 0
+          },
+          {
+            "estilo": "corporativo-azul",
+            "fila": "subrayado",
+            "estado": "hover",
+            "cambio": 2.08
+          },
+          {
+            "estilo": "corporativo-azul",
+            "fila": "subrayado",
+            "estado": "foco",
+            "cambio": 4.17
+          },
+          {
+            "estilo": "corporativo-azul",
+            "fila": "subrayado",
+            "estado": "deshabilitado-hover",
+            "cambio": 0
+          },
+          {
+            "estilo": "corporativo-azul",
+            "fila": "flotante",
+            "estado": "hover",
+            "cambio": 4.11
+          },
+          {
+            "estilo": "corporativo-azul",
+            "fila": "flotante",
+            "estado": "foco",
+            "cambio": 17.7
+          },
+          {
+            "estilo": "corporativo-azul",
+            "fila": "flotante",
+            "estado": "deshabilitado-hover",
+            "cambio": 0
+          },
+          {
+            "estilo": "corporativo-azul",
+            "fila": "lista",
+            "estado": "hover",
+            "cambio": 4.79
+          },
+          {
+            "estilo": "corporativo-azul",
+            "fila": "lista",
+            "estado": "foco",
+            "cambio": 19.63
+          },
+          {
+            "estilo": "corporativo-azul",
+            "fila": "lista",
+            "estado": "deshabilitado-hover",
+            "cambio": 0
+          },
+          {
+            "estilo": "corporativo-azul",
+            "fila": "area",
+            "estado": "hover",
+            "cambio": 2.44
+          },
+          {
+            "estilo": "corporativo-azul",
+            "fila": "area",
+            "estado": "foco",
+            "cambio": 9.97
+          },
+          {
+            "estilo": "corporativo-azul",
+            "fila": "area",
+            "estado": "deshabilitado-hover",
+            "cambio": 0
+          },
+          {
+            "estilo": "corporativo-azul",
+            "fila": "pildoras",
+            "estado": "hover",
+            "cambio": 6.26
+          },
+          {
+            "estilo": "corporativo-azul",
+            "fila": "pildoras",
+            "estado": "foco",
+            "cambio": 13.37
+          },
+          {
+            "estilo": "corporativo-azul",
+            "fila": "pildoras",
+            "estado": "deshabilitado-hover",
+            "cambio": 0
+          },
+          {
+            "estilo": "corporativo-azul",
+            "fila": "interruptor",
+            "estado": "hover",
+            "cambio": 10.64
+          },
+          {
+            "estilo": "corporativo-azul",
+            "fila": "interruptor",
+            "estado": "foco",
+            "cambio": 24.2
+          },
+          {
+            "estilo": "corporativo-azul",
+            "fila": "interruptor",
+            "estado": "deshabilitado-hover",
+            "cambio": 0
+          },
+          {
+            "estilo": "lujo-editorial",
+            "fila": "contorno",
+            "estado": "hover",
+            "cambio": 4.31
+          },
+          {
+            "estilo": "lujo-editorial",
+            "fila": "contorno",
+            "estado": "foco",
+            "cambio": 18.35
+          },
+          {
+            "estilo": "lujo-editorial",
+            "fila": "contorno",
+            "estado": "deshabilitado-hover",
+            "cambio": 0
+          },
+          {
+            "estilo": "lujo-editorial",
+            "fila": "subrayado",
+            "estado": "hover",
+            "cambio": 2.08
+          },
+          {
+            "estilo": "lujo-editorial",
+            "fila": "subrayado",
+            "estado": "foco",
+            "cambio": 4.17
+          },
+          {
+            "estilo": "lujo-editorial",
+            "fila": "subrayado",
+            "estado": "deshabilitado-hover",
+            "cambio": 0
+          },
+          {
+            "estilo": "lujo-editorial",
+            "fila": "flotante",
+            "estado": "hover",
+            "cambio": 3.72
+          },
+          {
+            "estilo": "lujo-editorial",
+            "fila": "flotante",
+            "estado": "foco",
+            "cambio": 16.78
+          },
+          {
+            "estilo": "lujo-editorial",
+            "fila": "flotante",
+            "estado": "deshabilitado-hover",
+            "cambio": 0
+          },
+          {
+            "estilo": "lujo-editorial",
+            "fila": "lista",
+            "estado": "hover",
+            "cambio": 4.33
+          },
+          {
+            "estilo": "lujo-editorial",
+            "fila": "lista",
+            "estado": "foco",
+            "cambio": 18.42
+          },
+          {
+            "estilo": "lujo-editorial",
+            "fila": "lista",
+            "estado": "deshabilitado-hover",
+            "cambio": 0
+          },
+          {
+            "estilo": "lujo-editorial",
+            "fila": "area",
+            "estado": "hover",
+            "cambio": 2.25
+          },
+          {
+            "estilo": "lujo-editorial",
+            "fila": "area",
+            "estado": "foco",
+            "cambio": 9.45
+          },
+          {
+            "estilo": "lujo-editorial",
+            "fila": "area",
+            "estado": "deshabilitado-hover",
+            "cambio": 0
+          },
+          {
+            "estilo": "lujo-editorial",
+            "fila": "pildoras",
+            "estado": "hover",
+            "cambio": 3.96
+          },
+          {
+            "estilo": "lujo-editorial",
+            "fila": "pildoras",
+            "estado": "foco",
+            "cambio": 10.2
+          },
+          {
+            "estilo": "lujo-editorial",
+            "fila": "pildoras",
+            "estado": "deshabilitado-hover",
+            "cambio": 0
+          },
+          {
+            "estilo": "lujo-editorial",
+            "fila": "interruptor",
+            "estado": "hover",
+            "cambio": 5.57
+          },
+          {
+            "estilo": "lujo-editorial",
+            "fila": "interruptor",
+            "estado": "foco",
+            "cambio": 17.27
+          },
+          {
+            "estilo": "lujo-editorial",
+            "fila": "interruptor",
+            "estado": "deshabilitado-hover",
+            "cambio": 0
+          },
+          {
+            "estilo": "aventura-bento",
+            "fila": "contorno",
+            "estado": "hover",
+            "cambio": 4.25
+          },
+          {
+            "estilo": "aventura-bento",
+            "fila": "contorno",
+            "estado": "foco",
+            "cambio": 18.1
+          },
+          {
+            "estilo": "aventura-bento",
+            "fila": "contorno",
+            "estado": "deshabilitado-hover",
+            "cambio": 0
+          },
+          {
+            "estilo": "aventura-bento",
+            "fila": "subrayado",
+            "estado": "hover",
+            "cambio": 2.08
+          },
+          {
+            "estilo": "aventura-bento",
+            "fila": "subrayado",
+            "estado": "foco",
+            "cambio": 4.17
+          },
+          {
+            "estilo": "aventura-bento",
+            "fila": "subrayado",
+            "estado": "deshabilitado-hover",
+            "cambio": 0
+          },
+          {
+            "estilo": "aventura-bento",
+            "fila": "flotante",
+            "estado": "hover",
+            "cambio": 3.67
+          },
+          {
+            "estilo": "aventura-bento",
+            "fila": "flotante",
+            "estado": "foco",
+            "cambio": 16.73
+          },
+          {
+            "estilo": "aventura-bento",
+            "fila": "flotante",
+            "estado": "deshabilitado-hover",
+            "cambio": 0
+          },
+          {
+            "estilo": "aventura-bento",
+            "fila": "lista",
+            "estado": "hover",
+            "cambio": 4.25
+          },
+          {
+            "estilo": "aventura-bento",
+            "fila": "lista",
+            "estado": "foco",
+            "cambio": 18.1
+          },
+          {
+            "estilo": "aventura-bento",
+            "fila": "lista",
+            "estado": "deshabilitado-hover",
+            "cambio": 0
+          },
+          {
+            "estilo": "aventura-bento",
+            "fila": "area",
+            "estado": "hover",
+            "cambio": 2.23
+          },
+          {
+            "estilo": "aventura-bento",
+            "fila": "area",
+            "estado": "foco",
+            "cambio": 9.34
+          },
+          {
+            "estilo": "aventura-bento",
+            "fila": "area",
+            "estado": "deshabilitado-hover",
+            "cambio": 0
+          },
+          {
+            "estilo": "aventura-bento",
+            "fila": "pildoras",
+            "estado": "hover",
+            "cambio": 3.91
+          },
+          {
+            "estilo": "aventura-bento",
+            "fila": "pildoras",
+            "estado": "foco",
+            "cambio": 10.28
+          },
+          {
+            "estilo": "aventura-bento",
+            "fila": "pildoras",
+            "estado": "deshabilitado-hover",
+            "cambio": 0
+          },
+          {
+            "estilo": "aventura-bento",
+            "fila": "interruptor",
+            "estado": "hover",
+            "cambio": 5.53
+          },
+          {
+            "estilo": "aventura-bento",
+            "fila": "interruptor",
+            "estado": "foco",
+            "cambio": 17.29
+          },
+          {
+            "estilo": "aventura-bento",
+            "fila": "interruptor",
+            "estado": "deshabilitado-hover",
+            "cambio": 0
+          },
+          {
+            "estilo": "cinematico-surreal",
+            "fila": "contorno",
+            "estado": "hover",
+            "cambio": 4.95
+          },
+          {
+            "estilo": "cinematico-surreal",
+            "fila": "contorno",
+            "estado": "foco",
+            "cambio": 20.21
+          },
+          {
+            "estilo": "cinematico-surreal",
+            "fila": "contorno",
+            "estado": "deshabilitado-hover",
+            "cambio": 0
+          },
+          {
+            "estilo": "cinematico-surreal",
+            "fila": "subrayado",
+            "estado": "hover",
+            "cambio": 2.08
+          },
+          {
+            "estilo": "cinematico-surreal",
+            "fila": "subrayado",
+            "estado": "foco",
+            "cambio": 4.17
+          },
+          {
+            "estilo": "cinematico-surreal",
+            "fila": "subrayado",
+            "estado": "deshabilitado-hover",
+            "cambio": 0
+          },
+          {
+            "estilo": "cinematico-surreal",
+            "fila": "flotante",
+            "estado": "hover",
+            "cambio": 4.24
+          },
+          {
+            "estilo": "cinematico-surreal",
+            "fila": "flotante",
+            "estado": "foco",
+            "cambio": 18.49
+          },
+          {
+            "estilo": "cinematico-surreal",
+            "fila": "flotante",
+            "estado": "deshabilitado-hover",
+            "cambio": 0
+          },
+          {
+            "estilo": "cinematico-surreal",
+            "fila": "lista",
+            "estado": "hover",
+            "cambio": 4.95
+          },
+          {
+            "estilo": "cinematico-surreal",
+            "fila": "lista",
+            "estado": "foco",
+            "cambio": 20.21
+          },
+          {
+            "estilo": "cinematico-surreal",
+            "fila": "lista",
+            "estado": "deshabilitado-hover",
+            "cambio": 0
+          },
+          {
+            "estilo": "cinematico-surreal",
+            "fila": "area",
+            "estado": "hover",
+            "cambio": 2.51
+          },
+          {
+            "estilo": "cinematico-surreal",
+            "fila": "area",
+            "estado": "foco",
+            "cambio": 10.2
+          },
+          {
+            "estilo": "cinematico-surreal",
+            "fila": "area",
+            "estado": "deshabilitado-hover",
+            "cambio": 0
+          },
+          {
+            "estilo": "cinematico-surreal",
+            "fila": "pildoras",
+            "estado": "hover",
+            "cambio": 6.39
+          },
+          {
+            "estilo": "cinematico-surreal",
+            "fila": "pildoras",
+            "estado": "foco",
+            "cambio": 14
+          },
+          {
+            "estilo": "cinematico-surreal",
+            "fila": "pildoras",
+            "estado": "deshabilitado-hover",
+            "cambio": 0
+          },
+          {
+            "estilo": "cinematico-surreal",
+            "fila": "interruptor",
+            "estado": "hover",
+            "cambio": 11.18
+          },
+          {
+            "estilo": "cinematico-surreal",
+            "fila": "interruptor",
+            "estado": "foco",
+            "cambio": 26.71
+          },
+          {
+            "estilo": "cinematico-surreal",
+            "fila": "interruptor",
+            "estado": "deshabilitado-hover",
+            "cambio": 0
+          },
+          {
+            "estilo": "fricode",
+            "fila": "contorno",
+            "estado": "hover",
+            "cambio": 4.44
+          },
+          {
+            "estilo": "fricode",
+            "fila": "contorno",
+            "estado": "foco",
+            "cambio": 18.67
+          },
+          {
+            "estilo": "fricode",
+            "fila": "contorno",
+            "estado": "deshabilitado-hover",
+            "cambio": 0
+          },
+          {
+            "estilo": "fricode",
+            "fila": "subrayado",
+            "estado": "hover",
+            "cambio": 2.08
+          },
+          {
+            "estilo": "fricode",
+            "fila": "subrayado",
+            "estado": "foco",
+            "cambio": 4.17
+          },
+          {
+            "estilo": "fricode",
+            "fila": "subrayado",
+            "estado": "deshabilitado-hover",
+            "cambio": 0
+          },
+          {
+            "estilo": "fricode",
+            "fila": "flotante",
+            "estado": "hover",
+            "cambio": 3.82
+          },
+          {
+            "estilo": "fricode",
+            "fila": "flotante",
+            "estado": "foco",
+            "cambio": 17.29
+          },
+          {
+            "estilo": "fricode",
+            "fila": "flotante",
+            "estado": "deshabilitado-hover",
+            "cambio": 0
+          },
+          {
+            "estilo": "fricode",
+            "fila": "lista",
+            "estado": "hover",
+            "cambio": 4.44
+          },
+          {
+            "estilo": "fricode",
+            "fila": "lista",
+            "estado": "foco",
+            "cambio": 18.67
+          },
+          {
+            "estilo": "fricode",
+            "fila": "lista",
+            "estado": "deshabilitado-hover",
+            "cambio": 0
+          },
+          {
+            "estilo": "fricode",
+            "fila": "area",
+            "estado": "hover",
+            "cambio": 2.3
+          },
+          {
+            "estilo": "fricode",
+            "fila": "area",
+            "estado": "foco",
+            "cambio": 9.55
+          },
+          {
+            "estilo": "fricode",
+            "fila": "area",
+            "estado": "deshabilitado-hover",
+            "cambio": 0
+          },
+          {
+            "estilo": "fricode",
+            "fila": "pildoras",
+            "estado": "hover",
+            "cambio": 3.94
+          },
+          {
+            "estilo": "fricode",
+            "fila": "pildoras",
+            "estado": "foco",
+            "cambio": 10.17
+          },
+          {
+            "estilo": "fricode",
+            "fila": "pildoras",
+            "estado": "deshabilitado-hover",
+            "cambio": 0
+          },
+          {
+            "estilo": "fricode",
+            "fila": "interruptor",
+            "estado": "hover",
+            "cambio": 5.57
+          },
+          {
+            "estilo": "fricode",
+            "fila": "interruptor",
+            "estado": "foco",
+            "cambio": 17.22
+          },
+          {
+            "estilo": "fricode",
+            "fila": "interruptor",
+            "estado": "deshabilitado-hover",
+            "cambio": 0
+          }
+        ]
+      }
+    },
+    {
+      "nombre": "Hojas de revisión",
+      "estado": "ok",
+      "detalle": "Generadas: revision/corporativo-azul.png, revision/lujo-editorial.png, revision/aventura-bento.png, revision/cinematico-surreal.png, revision/fricode.png",
+      "datos": {
+        "hojas": [
+          "revision/corporativo-azul.png",
+          "revision/lujo-editorial.png",
+          "revision/aventura-bento.png",
+          "revision/cinematico-surreal.png",
+          "revision/fricode.png"
+        ]
+      }
+    },
+    {
+      "nombre": "Contraste de error y foco",
+      "estado": "ok",
+      "detalle": "corporativo-azul: error 5.84 / 6.57 · foco 4.77 / 5.37 · lujo-editorial: error 6.02 / 6.95 · foco 5.08 / 5.86 · aventura-bento: error 5.94 / 5.35 · foco 5.17 / 4.66 · cinematico-surreal: error 7.89 / 5.57 · foco 9.09 / 6.42 · fricode: error 9.09 / 7.78 · foco 4.79 / 4.1 (contra ground / surface; mínimos 4.5 y 3)",
+      "datos": {
+        "filas": [
+          {
+            "estilo": "corporativo-azul",
+            "error": [
+              5.84,
+              6.57
+            ],
+            "foco": [
+              4.77,
+              5.37
+            ],
+            "opaco": true
+          },
+          {
+            "estilo": "lujo-editorial",
+            "error": [
+              6.02,
+              6.95
+            ],
+            "foco": [
+              5.08,
+              5.86
+            ],
+            "opaco": true
+          },
+          {
+            "estilo": "aventura-bento",
+            "error": [
+              5.94,
+              5.35
+            ],
+            "foco": [
+              5.17,
+              4.66
+            ],
+            "opaco": true
+          },
+          {
+            "estilo": "cinematico-surreal",
+            "error": [
+              7.89,
+              5.57
+            ],
+            "foco": [
+              9.09,
+              6.42
+            ],
+            "opaco": true
+          },
+          {
+            "estilo": "fricode",
+            "error": [
+              9.09,
+              7.78
+            ],
+            "foco": [
+              4.79,
+              4.1
+            ],
+            "opaco": true
+          }
+        ]
+      }
+    },
+    {
+      "nombre": "Flujo de validación (HTML)",
+      "estado": "ok",
+      "detalle": "✓ Sin error mientras escribe · ✓ Error al salir del campo editado (Escribe un correo completo, como nombre@dominio.com.) · ✓ El error se va en vivo al corregir (sin salir) · ✓ Pasar por un obligatorio vacío no lo marca · ✓ Enviar con errores no envía (envíos 0) · ✓ El foco va al primer error (aventura-bento-nombre) · ✓ Línea de estado con cuántos y cuáles (Revisa 3 campos: Nombre, Actividades y Tu nivel.) · ✓ Corregir quita su aviso en vivo · ✓ Elegir una píldora quita el error del grupo múltiple · ✓ Flechas recorren las opciones únicas (intermedio) · ✓ Espacio marca una píldora múltiple · ✓ Enviar válido envía una vez (envíos 1) · ✓ FormData con los valores esperados ({\"nombre\":\"Ana\",\"correo\":\"ana@dominio.com\",\"actividades\":[\"kayak\",\"rappel\"],\"nivel\":\"intermedio\",\"personas\":\"2\",\"fecha\":\"\"}) · ✓ Espacio enciende el interruptor (viaja \"si\") (si) · ✓ Reset limpia avisos y resumen (antes 1, después 0)",
+      "datos": {
+        "pasos": [
+          "✓ Sin error mientras escribe",
+          "✓ Error al salir del campo editado (Escribe un correo completo, como nombre@dominio.com.)",
+          "✓ El error se va en vivo al corregir (sin salir)",
+          "✓ Pasar por un obligatorio vacío no lo marca",
+          "✓ Enviar con errores no envía (envíos 0)",
+          "✓ El foco va al primer error (aventura-bento-nombre)",
+          "✓ Línea de estado con cuántos y cuáles (Revisa 3 campos: Nombre, Actividades y Tu nivel.)",
+          "✓ Corregir quita su aviso en vivo",
+          "✓ Elegir una píldora quita el error del grupo múltiple",
+          "✓ Flechas recorren las opciones únicas (intermedio)",
+          "✓ Espacio marca una píldora múltiple",
+          "✓ Enviar válido envía una vez (envíos 1)",
+          "✓ FormData con los valores esperados ({\"nombre\":\"Ana\",\"correo\":\"ana@dominio.com\",\"actividades\":[\"kayak\",\"rappel\"],\"nivel\":\"intermedio\",\"personas\":\"2\",\"fecha\":\"\"})",
+          "✓ Espacio enciende el interruptor (viaja \"si\") (si)",
+          "✓ Reset limpia avisos y resumen (antes 1, después 0)"
+        ]
+      }
+    },
+    {
+      "nombre": "Flujo de validación (React)",
+      "estado": "ok",
+      "detalle": "✓ Sin error mientras escribe · ✓ Error al salir del campo editado (Escribe un correo completo, como nombre@dominio.com.) · ✓ El error se va en vivo al corregir (sin salir) · ✓ Pasar por un obligatorio vacío no lo marca · ✓ Enviar con errores no envía (envíos 0) · ✓ El foco va al primer error (aventura-bento-nombre) · ✓ Línea de estado con cuántos y cuáles (Revisa 3 campos: Nombre, Actividades y Tu nivel.) · ✓ Corregir quita su aviso en vivo · ✓ Elegir una píldora quita el error del grupo múltiple · ✓ Flechas recorren las opciones únicas (intermedio) · ✓ Espacio marca una píldora múltiple · ✓ Enviar válido envía una vez (envíos 1) · ✓ FormData con los valores esperados ({\"nombre\":\"Ana\",\"correo\":\"ana@dominio.com\",\"actividades\":[\"kayak\",\"rappel\"],\"nivel\":\"intermedio\",\"personas\":\"2\",\"fecha\":\"\"}) · ✓ Espacio enciende el interruptor (viaja \"si\") (si) · ✓ Reset limpia avisos y resumen (antes 1, después 0)",
+      "datos": {
+        "pasos": [
+          "✓ Sin error mientras escribe",
+          "✓ Error al salir del campo editado (Escribe un correo completo, como nombre@dominio.com.)",
+          "✓ El error se va en vivo al corregir (sin salir)",
+          "✓ Pasar por un obligatorio vacío no lo marca",
+          "✓ Enviar con errores no envía (envíos 0)",
+          "✓ El foco va al primer error (aventura-bento-nombre)",
+          "✓ Línea de estado con cuántos y cuáles (Revisa 3 campos: Nombre, Actividades y Tu nivel.)",
+          "✓ Corregir quita su aviso en vivo",
+          "✓ Elegir una píldora quita el error del grupo múltiple",
+          "✓ Flechas recorren las opciones únicas (intermedio)",
+          "✓ Espacio marca una píldora múltiple",
+          "✓ Enviar válido envía una vez (envíos 1)",
+          "✓ FormData con los valores esperados ({\"nombre\":\"Ana\",\"correo\":\"ana@dominio.com\",\"actividades\":[\"kayak\",\"rappel\"],\"nivel\":\"intermedio\",\"personas\":\"2\",\"fecha\":\"\"})",
+          "✓ Espacio enciende el interruptor (viaja \"si\") (si)",
+          "✓ Reset limpia avisos y resumen (antes 1, después 0)"
+        ]
+      }
+    },
+    {
+      "nombre": "Deshabilitado",
+      "estado": "ok",
+      "detalle": "45 controles deshabilitados en los 5 estilos (45 clicados): 0 reciben foco, 0 cambiaron con el clic; un campo y un interruptor deshabilitados con valor envían 0 datos en FormData. El hover sin respuesta se mide en «Estados de los campos»."
+    },
+    {
+      "nombre": "Objetivos táctiles de los controles",
+      "estado": "ok",
+      "detalle": "390 px, pointer: coarse: 41 objetivos (cajas, listas, píldoras y filas de interruptor), todos ≥ 44 × 44 px"
+    },
+    {
+      "nombre": "Movimiento reducido (campos)",
+      "estado": "ok",
+      "detalle": "Normal: etiqueta flotante al enfocar translate 0.32s, scale 0.32s. Reducido: movimiento 0s (subrayado, etiqueta flotante, interruptor y aviso cambian sin desplazarse), color 0.12s; etiqueta flotante al enfocar: translate 0s, scale 0s"
+    },
+    {
+      "nombre": "Expansión del adaptador HTML",
+      "estado": "ok",
+      "detalle": "Elementos <fc-…> que quedan tras cargar: 0; 5 formularios nativos con novalidate. Un <fc-campo tipo=\"lista\"> añadido después se expande a <select> con sus opciones (+ la vacía) y respeta selected."
+    },
+    {
+      "nombre": "Movimiento reducido",
+      "estado": "ok",
+      "detalle": "30 elementos: 0 se desplazaron con el puntero; duración máxima de transición/animación 120.00 ms (límite 200 ms)"
+    },
+    {
+      "nombre": "Rendimiento",
+      "estado": "ok",
+      "detalle": "Interacción de 3 s. CPU 1×: 60.0 fps / p95 16.7 ms / 0 long tasks. CPU 4× (gama baja simulada), 3 corridas: 60.0 fps / p95 16.7 ms / 0 long tasks · 59.4 fps / p95 16.8 ms / 0 long tasks · 60.0 fps / p95 16.7 ms / 0 long tasks. Criterio: mediana ≥55 fps y long tasks en ≤1 de 3 corridas.",
+      "datos": {
+        "normal": {
+          "fps": 60.002825939544245,
+          "p95": 16.700000000000273,
+          "largos": 0,
+          "frames": 186
+        },
+        "lentos": [
+          {
+            "fps": 60.004511333941124,
+            "p95": 16.700000000000273,
+            "largos": 0,
+            "frames": 191
+          },
+          {
+            "fps": 59.371695870382744,
+            "p95": 16.799999999999727,
+            "largos": 0,
+            "frames": 188
+          },
+          {
+            "fps": 60.00190482237531,
+            "p95": 16.700000000000273,
+            "largos": 0,
+            "frames": 189
+          }
+        ]
+      }
+    },
+    {
+      "nombre": "Paridad HTML / React",
+      "estado": "ok",
+      "detalle": "30 elementos: 0 con marcado distinto; diferencia de píxeles a 1280 px por intento: 0.000 %"
+    },
+    {
+      "nombre": "Peso",
+      "estado": "ok",
+      "detalle": "JS por entrada (incluye el núcleo que importa): core 5.17 KB · html 5.57 KB · react 6.14 KB — máx. 6.14 / 6.5 KB · CSS 2.25 / 3 KB (gzip; React no incluido, es dependencia externa)",
+      "datos": {
+        "rutas": {
+          "core": 5.1669921875,
+          "html": 5.568359375,
+          "react": 6.1376953125
+        },
+        "css": 2.2490234375
+      }
+    },
+    {
+      "nombre": "Archivo único (artefacto)",
+      "estado": "ok",
+      "detalle": "51.4 KB, sin archivos locales; 30 elementos renderizados; consola limpia y estilos aplicados"
+    },
+    {
+      "nombre": "Contrato público",
+      "estado": "ok",
+      "detalle": "api.json coincide con el paquete construido (v0.1.0); CHANGELOG con entrada para 0.1.0"
+    },
+    {
+      "nombre": "Navegadores",
+      "estado": "no ejecutado",
+      "detalle": "Chromium: ejecutado (todas las pruebas anteriores) · Firefox: no ejecutado (navegador no instalado en este entorno) · WebKit: no ejecutado (navegador no instalado en este entorno)"
+    },
+    {
+      "nombre": "Evaluación visual",
+      "estado": "pendiente",
+      "detalle": "Director: media 4.00/5 (Fidelidad visual 4, Profundidad 4, Suavidad de animaciones 4, Consistencia tipográfica 4, Composición 4, Responsive 4, UX 4). Falta la aprobación visual del usuario.",
+      "datos": {
+        "registrada": true,
+        "media": 4,
+        "puntajes": {
+          "Fidelidad visual": 4,
+          "Profundidad": 4,
+          "Suavidad de animaciones": 4,
+          "Consistencia tipográfica": 4,
+          "Composición": 4,
+          "Responsive": 4,
+          "UX": 4
+        },
+        "usuario": null
+      }
+    },
+    {
+      "nombre": "Estado declarado",
+      "estado": "ok",
+      "detalle": "\"En revisión visual\" respaldado por la evidencia (máximo alcanzable hoy: \"En revisión visual\")",
+      "datos": {
+        "declarado": "En revisión visual",
+        "valido": true,
+        "faltantes": [],
+        "maximo": "En revisión visual"
+      }
+    }
+  ]
+}

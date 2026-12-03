@@ -179,7 +179,7 @@ El alias `@fricode/biblioteca` todavía no existe como paquete npm: hoy se impor
 | Safari / WebKit | **No probado** | Según las tablas: container queries desde Safari 16; `svh` desde 15.4 (con `100vh` como respaldo). Sin container queries, Bento queda en 1 columna y Dividido apilado: legible, no roto. Hay que verificarlo |
 
 ## 10. Rendimiento (medido en Chromium headless, QA del 2026-12-03, v0.1.0)
-- **Peso gzip:** JS core 2.42 KB · html 2.71 KB · react 2.92 KB (incluyen el núcleo; sin React) · CSS 0.96 KB. Presupuesto: 3 KB JS y 2 KB CSS. React está a 0.08 KB del límite: el siguiente cambio de este módulo debe revisar su peso.
+- **Peso gzip:** JS core 2.42 KB · html 2.71 KB · react 2.95 KB (incluyen el núcleo; sin React) · CSS 0.96 KB. Presupuesto: 3 KB JS y 2 KB CSS. React está a 0.05 KB del límite (subió 0.03 KB el 2026-12-03 por el parámetro de ajuste que añadió el módulo 19 a `aReact`): el siguiente cambio de este módulo debe revisar su peso.
 - **Fluidez:** 60 fps a CPU 1×; 59.4–60 fps a CPU 4× en 3 corridas; 0 long tasks.
 - **Sin JS en marcha:** tras cargar no queda ningún `<fc-…>` en la página (prueba *Expansión del adaptador HTML*).
 - **Archivo único:** 26.8 KB con todo en línea.

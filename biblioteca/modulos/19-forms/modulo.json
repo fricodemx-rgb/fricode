@@ -1,0 +1,26 @@
+{
+  "id": "19",
+  "nombre": "Forms",
+  "version": "0.1.0",
+  "estado": "En revisión visual",
+  "descripcion": "Formularios que conversan en voz baja: Formulario (form con validación y línea de estado), Campo (texto, correo, teléfono, número, fecha, url, contraseña, área y lista; variantes contorno, subrayado y etiqueta flotante), Opciones en píldoras (única o múltiple) e Interruptor. Controles nativos, validación del navegador con mensajes propios en español que aparecen al terminar de escribir y se van al corregir. Un núcleo; adaptadores HTML (<fc-formulario>, <fc-campo>, <fc-opciones>, <fc-interruptor>, que se expanden a HTML nativo) y React.",
+  "produccion": [],
+  "qa": {
+    "selector": ".fc-campo",
+    "paginas": {
+      "html": "demo.html",
+      "react": "demo-react.html",
+      "revision": "revision.html"
+    },
+    "revisionPropia": true,
+    "presupuestoKb": {
+      "js": 6.5,
+      "css": 3
+    },
+    "noAplica": {
+      "Clic en deshabilitado": "La prueba general busca botones .fc-boton deshabilitados. La sustituye la prueba propia «Deshabilitado»: los controles deshabilitados no reciben foco, no cambian con clic ni teclado, no responden al hover y no viajan en FormData.",
+      "Objetivos táctiles": "La prueba general mide el elemento del selector (.fc-campo, que incluye etiqueta y ayuda). La sustituye la prueba propia «Objetivos táctiles de los controles»: cajas, listas, píldoras e interruptores a 390 px con pointer: coarse.",
+      "Estados interactivos": "La prueba general está hecha para botones. La sustituye la prueba propia «Estados de los campos»: hover, foco, lleno, error y deshabilitado de cada pieza en los 5 estilos, con medición de píxeles y hojas de revisión."
+    }
+  }
+}

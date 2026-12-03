@@ -212,16 +212,29 @@ async function pruebaClicDeshabilitado(paginas) {
 
 async function pruebaTeclado(url) {
   const { ctx, page } = await abrir(url);
-  const SEL = 'a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])';
-  const total = await page.evaluate((s) => document.querySelectorAll(s).length, SEL);
+  const SEL = 'a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])';
+  // Un grupo de radios (mismo name en el mismo form) es UNA parada de Tab: se entra con Tab y se recorre con flechas.
+  // Se cuenta una parada por grupo (la del radio marcado o, si no hay, la del primero), no un radio por parada.
+  const total = await page.evaluate((s) => {
+    const paradas = new Set();
+    for (const el of document.querySelectorAll(s)) {
+      if (el.matches('input[type="radio"]')) paradas.add(`radio:${el.form ? [...document.forms].indexOf(el.form) : -1}:${el.name}`);
+      else paradas.add(el);
+    }
+    return paradas.size;
+  }, SEL);
   const sinFoco = [];
   const visitados = new Set();
-  for (let i = 0; i < total + 2; i++) {
+  // Algunos controles tienen paradas internas (un <input type="date"> recorre día, mes y año con Tab):
+  // se presiona Tab hasta visitar todo o hasta 3 veces el total, no exactamente una vez por elemento.
+  for (let i = 0; i < total * 3 + 2 && visitados.size < total; i++) {
     await page.keyboard.press('Tab');
     const info = await page.evaluate((s) => {
       const el = document.activeElement;
       if (!el || el === document.body) return null;
-      const indice = Array.from(document.querySelectorAll(s)).indexOf(el);
+      const indice = el.matches('input[type="radio"]')
+        ? `radio:${el.form ? [...document.forms].indexOf(el.form) : -1}:${el.name}`
+        : Array.from(document.querySelectorAll(s)).indexOf(el);
       const cs = getComputedStyle(el);
       const visible = (cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) > 0) || cs.boxShadow !== 'none';
       return { indice, nombre: (el.textContent || el.getAttribute('aria-label') || el.tagName).trim().slice(0, 40), visible };

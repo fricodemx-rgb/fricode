@@ -3,13 +3,13 @@
   "version": "0.1.0",
   "estadoDeclarado": "En revisión visual",
   "estadoMaximo": "En revisión visual",
-  "fecha": "2026-12-03T03:15:00.108Z",
+  "fecha": "2026-12-03T04:32:17.684Z",
   "entorno": "Playwright 1.63.0, Chromium 158.0.8127.36, Node v22.23.5",
   "aprobado": false,
   "resumen": {
-    "ok": 19,
+    "ok": 20,
     "falla": 0,
-    "pendiente": 1,
+    "pendiente": 0,
     "noEjecutado": 1,
     "noAplica": 3
   },
@@ -845,30 +845,30 @@
     {
       "nombre": "Rendimiento",
       "estado": "ok",
-      "detalle": "Interacción de 3 s. CPU 1×: 60.0 fps / p95 16.7 ms / 0 long tasks. CPU 4× (gama baja simulada), 3 corridas: 60.0 fps / p95 16.7 ms / 0 long tasks · 59.7 fps / p95 16.8 ms / 0 long tasks · 60.0 fps / p95 16.8 ms / 0 long tasks. Criterio: mediana ≥55 fps y long tasks en ≤1 de 3 corridas.",
+      "detalle": "Interacción de 3 s. CPU 1×: 60.0 fps / p95 16.7 ms / 0 long tasks. CPU 4× (gama baja simulada), 3 corridas: 59.1 fps / p95 16.7 ms / 0 long tasks · 60.0 fps / p95 16.7 ms / 0 long tasks · 59.7 fps / p95 16.8 ms / 0 long tasks. Criterio: mediana ≥55 fps y long tasks en ≤1 de 3 corridas.",
       "datos": {
         "normal": {
-          "fps": 60.00394864694321,
+          "fps": 60.00410350643334,
           "p95": 16.700000000000273,
           "largos": 0,
           "frames": 186
         },
         "lentos": [
           {
-            "fps": 60.00453367587773,
+            "fps": 59.06685618064332,
             "p95": 16.700000000000273,
             "largos": 0,
             "frames": 189
           },
           {
-            "fps": 59.68866392894662,
-            "p95": 16.799999999999727,
+            "fps": 60.002553300140434,
+            "p95": 16.700000000000273,
             "largos": 0,
-            "frames": 190
+            "frames": 188
           },
           {
-            "fps": 60.00194292005645,
-            "p95": 16.800000000000182,
+            "fps": 59.68735196589294,
+            "p95": 16.799999999999727,
             "largos": 0,
             "frames": 189
           }
@@ -883,12 +883,12 @@
     {
       "nombre": "Peso",
       "estado": "ok",
-      "detalle": "JS por entrada (incluye el núcleo que importa): core 2.42 KB · html 2.71 KB · react 2.92 KB — máx. 2.92 / 3 KB · CSS 0.96 / 2 KB (gzip; React no incluido, es dependencia externa)",
+      "detalle": "JS por entrada (incluye el núcleo que importa): core 2.42 KB · html 2.71 KB · react 2.95 KB — máx. 2.95 / 3 KB · CSS 0.96 / 2 KB (gzip; React no incluido, es dependencia externa)",
       "datos": {
         "rutas": {
           "core": 2.4228515625,
           "html": 2.7080078125,
-          "react": 2.923828125
+          "react": 2.947265625
         },
         "css": 0.955078125
       }
@@ -896,7 +896,7 @@
     {
       "nombre": "Archivo único (artefacto)",
       "estado": "ok",
-      "detalle": "26.8 KB, sin archivos locales; 15 elementos renderizados; consola limpia y estilos aplicados"
+      "detalle": "27.3 KB, sin archivos locales; 15 elementos renderizados; consola limpia y estilos aplicados"
     },
     {
       "nombre": "Contrato público",
@@ -910,8 +910,8 @@
     },
     {
       "nombre": "Evaluación visual",
-      "estado": "pendiente",
-      "detalle": "Director: media 4.00/5 (Fidelidad visual 4, Profundidad 4, Suavidad de animaciones 4, Consistencia tipográfica 4, Composición 4, Responsive 4, UX 4). Falta la aprobación visual del usuario.",
+      "estado": "ok",
+      "detalle": "Director: media 4.00/5. Aprobado por el usuario el 2026-12-03.",
       "datos": {
         "registrada": true,
         "media": 4,
@@ -924,7 +924,13 @@
           "Responsive": 4,
           "UX": 4
         },
-        "usuario": null
+        "usuario": {
+          "aprobado": true,
+          "fecha": "2026-12-03",
+          "como": "Por chat. Tras recibir la landing Celeste · CDMX, la pregunta fue: \"Siguen pendientes tus aprobaciones del módulo 15 v0.1.0 y del botón 14 v0.2.0. No empiezo el módulo 19 (formularios) hasta que me digas.\" Respondió: \"no ya continua\".",
+          "puntajes": null,
+          "nota": "Aprobación general leída de \"continua\", sin calificación por criterio ni ajustes pedidos; si no era una aprobación, se revierte. No sube a Verificado: faltan Firefox y WebKit (no instalados en este entorno)."
+        }
       }
     },
     {

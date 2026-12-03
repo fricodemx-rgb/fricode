@@ -3,13 +3,13 @@
   "version": "0.2.0",
   "estadoDeclarado": "En revisión visual",
   "estadoMaximo": "En revisión visual",
-  "fecha": "2026-12-03T03:11:21.215Z",
+  "fecha": "2026-12-03T04:42:13.821Z",
   "entorno": "Playwright 1.63.0, Chromium 158.0.8127.36, Node v22.23.5",
   "aprobado": false,
   "resumen": {
-    "ok": 16,
+    "ok": 17,
     "falla": 0,
-    "pendiente": 1,
+    "pendiente": 0,
     "noEjecutado": 1,
     "noAplica": 0
   },
@@ -319,32 +319,32 @@
     {
       "nombre": "Rendimiento",
       "estado": "ok",
-      "detalle": "Interacción de 3 s. CPU 1×: 60.0 fps / p95 16.8 ms / 0 long tasks. CPU 4× (gama baja simulada), 3 corridas: 59.7 fps / p95 16.8 ms / 0 long tasks · 60.0 fps / p95 16.8 ms / 0 long tasks · 60.0 fps / p95 16.8 ms / 0 long tasks. Criterio: mediana ≥55 fps y long tasks en ≤1 de 3 corridas.",
+      "detalle": "Interacción de 3 s. CPU 1×: 60.0 fps / p95 16.7 ms / 0 long tasks. CPU 4× (gama baja simulada), 3 corridas: 56.8 fps / p95 33.3 ms / 0 long tasks · 59.4 fps / p95 16.8 ms / 0 long tasks · 57.8 fps / p95 16.8 ms / 0 long tasks. Criterio: mediana ≥55 fps y long tasks en ≤1 de 3 corridas.",
       "datos": {
         "normal": {
-          "fps": 60.00201297075773,
-          "p95": 16.799999999999955,
+          "fps": 60.003208727739455,
+          "p95": 16.700000000000273,
           "largos": 0,
-          "frames": 186
+          "frames": 187
         },
         "lentos": [
           {
-            "fps": 59.69158106209975,
+            "fps": 56.794553883592336,
+            "p95": 33.29999999999973,
+            "largos": 0,
+            "frames": 177
+          },
+          {
+            "fps": 59.383892119262654,
             "p95": 16.799999999999727,
             "largos": 0,
             "frames": 192
           },
           {
-            "fps": 60.0044684178609,
-            "p95": 16.799999999999955,
+            "fps": 57.79251539554713,
+            "p95": 16.800000000000182,
             "largos": 0,
-            "frames": 188
-          },
-          {
-            "fps": 60.001263184488096,
-            "p95": 16.799999999999727,
-            "largos": 0,
-            "frames": 190
+            "frames": 183
           }
         ]
       }
@@ -357,12 +357,12 @@
     {
       "nombre": "Peso",
       "estado": "ok",
-      "detalle": "JS por entrada (incluye el núcleo que importa): core 2.99 KB · html 3.42 KB · react 3.66 KB — máx. 3.66 / 4 KB · CSS 1.39 / 2 KB (gzip; React no incluido, es dependencia externa)",
+      "detalle": "JS por entrada (incluye el núcleo que importa): core 2.99 KB · html 3.42 KB · react 3.67 KB — máx. 3.67 / 4 KB · CSS 1.39 / 2 KB (gzip; React no incluido, es dependencia externa)",
       "datos": {
         "rutas": {
           "core": 2.9921875,
           "html": 3.419921875,
-          "react": 3.6552734375
+          "react": 3.673828125
         },
         "css": 1.39453125
       }
@@ -370,7 +370,7 @@
     {
       "nombre": "Archivo único (artefacto)",
       "estado": "ok",
-      "detalle": "25.1 KB, sin archivos locales; 30 elementos renderizados; consola limpia y estilos aplicados"
+      "detalle": "25.5 KB, sin archivos locales; 30 elementos renderizados; consola limpia y estilos aplicados"
     },
     {
       "nombre": "Contrato público",
@@ -384,8 +384,8 @@
     },
     {
       "nombre": "Evaluación visual",
-      "estado": "pendiente",
-      "detalle": "Director: media 4.00/5 (Fidelidad visual 4, Iluminación 4, Profundidad 4, Suavidad de animaciones 4, Consistencia tipográfica 4, Composición 4, Responsive 4, UX 4). Falta la aprobación visual del usuario.",
+      "estado": "ok",
+      "detalle": "Director: media 4.00/5. Aprobado por el usuario el 2026-12-03.",
       "datos": {
         "registrada": true,
         "media": 4,
@@ -399,7 +399,13 @@
           "Responsive": 4,
           "UX": 4
         },
-        "usuario": null
+        "usuario": {
+          "aprobado": true,
+          "fecha": "2026-12-03",
+          "como": "Por chat. Tras recibir la landing Celeste · CDMX, la pregunta fue: \"Siguen pendientes tus aprobaciones del módulo 15 v0.1.0 y del botón 14 v0.2.0. No empiezo el módulo 19 (formularios) hasta que me digas.\" Respondió: \"no ya continua\".",
+          "puntajes": null,
+          "nota": "Aprobación general leída de \"continua\", sin calificación por criterio ni ajustes pedidos; si no era una aprobación, se revierte. No sube a Verificado: faltan Firefox y WebKit (no instalados en este entorno)."
+        }
       }
     },
     {

@@ -1,0 +1,60 @@
+{
+  "modulo": "19-forms",
+  "version": "0.1.0",
+  "rubrica": "1.0.0",
+  "director": {
+    "fecha": "2026-12-03",
+    "metodo": "Revisión de las 5 hojas de revisión (qa/revision/: 7 piezas × 7 estados con capturas reales tras ratón y teclado, DPR 2) y de la demo de cada estilo a 390 y 1280 px, contrastadas con las mediciones automáticas (cambio de píxeles por estado, contraste de error y foco, flujo de validación en las dos demos, objetivos táctiles).",
+    "evidencia": [
+      "revision/corporativo-azul.png",
+      "revision/lujo-editorial.png",
+      "revision/aventura-bento.png",
+      "revision/cinematico-surreal.png",
+      "revision/fricode.png",
+      "capturas/390.png",
+      "capturas/1280.png"
+    ],
+    "criterios": {
+      "fidelidad": {
+        "puntaje": 4,
+        "nota": "Cada estilo se reconoce en sus campos: Corporativo con radios de 4 px y foco acero; Lujo con subrayado bronce y cajas de 14 px; Aventura con píldoras redondas y foco azul; Cinemático con esquinas rectas e interruptor cuadrado en durazno; Fricode con campos de 12 px (su radius-field) y su focus-ring corregido. No llega a 5: el relleno, el radio de campo y los colores de error de los cuatro estilos que no son Fricode son propuesta del estudio, no datos de un sitio real."
+      },
+      "iluminacion": {
+        "na": "Los campos no tienen luz ni sombras propias: son planos sobre el fondo del estilo. El único 'brillo' es el anillo de foco, que se evalúa en UX y contraste."
+      },
+      "profundidad": {
+        "puntaje": 4,
+        "nota": "La jerarquía es de planos tonales, no de sombras: tarjeta (surface) > campo (relleno) > texto. La píldora elegida usa el relleno sólido de máximo contraste (strong) y salta al frente; el interruptor encendido igual. No llega a 5: en Aventura el relleno de campo (cloud) es igual al de la tarjeta y la caja se define solo por su borde."
+      },
+      "reflejos": {
+        "na": "Los campos no tienen material especular. Los reflejos se evaluarán en Liquid Glass (módulo 01) y Glassmorphism (módulo 02)."
+      },
+      "refraccion": {
+        "na": "Los campos no son un material translúcido. La refracción se evaluará en Liquid Glass (módulo 01)."
+      },
+      "suavidad": {
+        "puntaje": 4,
+        "nota": "Movimiento corto y con propósito: el subrayado se dibuja desde el centro, la etiqueta flotante sube y se reduce, el aviso se despliega (filas de rejilla 0fr → 1fr) y el interruptor se desliza, todo en ≤ 0.32 s con la curva de cada estilo. El anillo de foco aparece al instante a propósito. Con movimiento reducido nada se desliza (0 s medidos) y los colores cambian en 0.12 s. 60 fps a CPU 1× y 58–59 fps a CPU 4×. No llega a 5: la aparición del aviso empuja el contenido de abajo (no hay espacio reservado); es una decisión para no dejar huecos vacíos, pero se nota en formularios largos."
+      },
+      "tipografia": {
+        "puntaje": 4,
+        "nota": "Usa la familia de texto de cada estilo; el valor escrito va a 16 px (iOS no hace zoom al enfocar), la etiqueta a 14 px con peso 500 y la ayuda a 14 px en el gris secundario. La etiqueta flotante elevada mide 12 px, nunca menos. No llega a 5: en la variante subrayado queda un espacio vertical amplio entre la etiqueta y el texto (el relleno de la caja se conserva sin caja), visible en las hojas."
+      },
+      "composicion": {
+        "puntaje": 4,
+        "nota": "Ritmo vertical constante (24 px entre campos, 8 px entre etiqueta, control y ayuda); en la demo, dos columnas por container query cuando la tarjeta mide ≥ 34 rem y los campos largos ocupan la fila. Píldoras con ancho estable al marcarse (el «+» se vuelve «✓» sin mover nada). No llega a 5: el interruptor de Corporativo, con radio de 2 px, se lee más como casilla que como interruptor; es fiel al estilo, pero menos reconocible."
+      },
+      "responsive": {
+        "puntaje": 4,
+        "nota": "Sin scroll horizontal a 390/768/1280/1920 px; a 390 px táctil los 41 objetivos (cajas, listas, píldoras y filas de interruptor) miden ≥ 44 × 44 px; las píldoras pasan a la siguiente línea sin cortarse. Probado solo en emulación Chromium. No llega a 5: el formato del campo de fecha depende del idioma del navegador (la QA corre en inglés y muestra mm/dd/yyyy; en un navegador en español se espera dd/mm/aaaa, no comprobado aquí)."
+      },
+      "ux": {
+        "puntaje": 4,
+        "nota": "El flujo de validación pasa los 15 pasos en HTML y en React: sin error mientras escribes, aviso al salir con texto e icono, el aviso se va en vivo al corregir, pasar por un obligatorio vacío no lo marca, enviar vacío no envía, enfoca el primer error y resume «Revisa 3 campos: Nombre, Actividades y Tu nivel.». Etiquetas visibles siempre, opcionales marcados con palabra, aria-invalid + aria-describedby + aria-live, axe sin violaciones. No llega a 5: no está probado con lectores de pantalla reales (NVDA/VoiceOver), solo con el árbol de accesibilidad y axe."
+      }
+    },
+    "veredicto": "Apto para revisión visual del usuario: los 7 criterios aplicables en 4 (Iluminación, Reflejos y Refracción N/A, justificados). Para Verificado faltan tu aprobación de v0.1.0 y ejecutar Firefox y WebKit (no instalados en este entorno)."
+  },
+  "usuario": null,
+  "historial": []
+}

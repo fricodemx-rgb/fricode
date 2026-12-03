@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "estadoDeclarado": "En revisión visual",
   "estadoMaximo": "En revisión visual",
-  "fecha": "2026-12-03T03:12:31.955Z",
+  "fecha": "2026-12-03T04:43:25.775Z",
   "entorno": "Playwright 1.63.0, Chromium 158.0.8127.36, Node v22.23.5",
   "aprobado": false,
   "resumen": {
@@ -272,32 +272,32 @@
     {
       "nombre": "Rendimiento",
       "estado": "ok",
-      "detalle": "Interacción de 3 s. CPU 1×: 60.0 fps / p95 16.8 ms / 0 long tasks. CPU 4× (gama baja simulada), 3 corridas: 59.1 fps / p95 16.8 ms / 0 long tasks · 59.7 fps / p95 16.8 ms / 0 long tasks · 59.4 fps / p95 16.8 ms / 0 long tasks. Criterio: mediana ≥55 fps y long tasks en ≤1 de 3 corridas.",
+      "detalle": "Interacción de 3 s. CPU 1×: 60.0 fps / p95 16.8 ms / 0 long tasks. CPU 4× (gama baja simulada), 3 corridas: 60.0 fps / p95 16.8 ms / 0 long tasks · 58.7 fps / p95 16.8 ms / 0 long tasks · 59.7 fps / p95 16.8 ms / 0 long tasks. Criterio: mediana ≥55 fps y long tasks en ≤1 de 3 corridas.",
       "datos": {
         "normal": {
-          "fps": 60.002594706798135,
-          "p95": 16.799999999999727,
+          "fps": 60.00064865566114,
+          "p95": 16.799999999999955,
           "largos": 0,
           "frames": 185
         },
         "lentos": [
           {
-            "fps": 59.05573977577766,
-            "p95": 16.799999999999955,
+            "fps": 60.003208727739455,
+            "p95": 16.799999999999727,
             "largos": 0,
             "frames": 187
           },
           {
-            "fps": 59.68632929074861,
-            "p95": 16.799999999999955,
-            "largos": 0,
-            "frames": 188
-          },
-          {
-            "fps": 59.381315094046336,
+            "fps": 58.74776161603468,
             "p95": 16.799999999999727,
             "largos": 0,
-            "frames": 191
+            "frames": 187
+          },
+          {
+            "fps": 59.68546706246447,
+            "p95": 16.799999999999955,
+            "largos": 0,
+            "frames": 189
           }
         ]
       }
@@ -310,12 +310,12 @@
     {
       "nombre": "Peso",
       "estado": "ok",
-      "detalle": "JS por entrada (incluye el núcleo que importa): core 1.67 KB · html 1.95 KB · react 2.25 KB — máx. 2.25 / 3 KB · CSS 1.44 / 2 KB (gzip; React no incluido, es dependencia externa)",
+      "detalle": "JS por entrada (incluye el núcleo que importa): core 1.67 KB · html 1.95 KB · react 2.27 KB — máx. 2.27 / 3 KB · CSS 1.44 / 2 KB (gzip; React no incluido, es dependencia externa)",
       "datos": {
         "rutas": {
           "core": 1.6689453125,
           "html": 1.951171875,
-          "react": 2.248046875
+          "react": 2.2666015625
         },
         "css": 1.4365234375
       }
@@ -323,7 +323,7 @@
     {
       "nombre": "Archivo único (artefacto)",
       "estado": "ok",
-      "detalle": "19.6 KB, sin archivos locales; 5 elementos renderizados; consola limpia y estilos aplicados"
+      "detalle": "20.0 KB, sin archivos locales; 5 elementos renderizados; consola limpia y estilos aplicados"
     },
     {
       "nombre": "Contrato público",

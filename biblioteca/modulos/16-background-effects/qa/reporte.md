@@ -1,6 +1,6 @@
 # Reporte de QA · 16 Background Effects v0.1.0
 
-- **Fecha:** 2026-12-03T03:12:31.955Z
+- **Fecha:** 2026-12-03T04:43:25.775Z
 - **Entorno:** Playwright 1.63.0, Chromium 158.0.8127.36, Node v22.23.5
 - **Estado declarado:** En revisión visual · **máximo respaldado por la evidencia:** En revisión visual
 - **Resumen:** 18 ok · 0 falla · 0 pendiente · 1 no ejecutado · 3 no aplica (con razón declarada)
@@ -22,10 +22,10 @@
 | Solo compositor | ok | Las animaciones solo tocan: transform, opacity (compositor, sin layout ni repintado por cuadro) |
 | Hojas de revisión | ok | Generadas: revision/corporativo-azul.png, revision/lujo-editorial.png, revision/aventura-bento.png, revision/cinematico-surreal.png, revision/fricode.png |
 | Movimiento reducido | ok | 5 elementos: 0 se desplazaron con el puntero; duración máxima de transición/animación 0.00 ms (límite 200 ms) |
-| Rendimiento | ok | Interacción de 3 s. CPU 1×: 60.0 fps / p95 16.8 ms / 0 long tasks. CPU 4× (gama baja simulada), 3 corridas: 59.1 fps / p95 16.8 ms / 0 long tasks · 59.7 fps / p95 16.8 ms / 0 long tasks · 59.4 fps / p95 16.8 ms / 0 long tasks. Criterio: mediana ≥55 fps y long tasks en ≤1 de 3 corridas. |
+| Rendimiento | ok | Interacción de 3 s. CPU 1×: 60.0 fps / p95 16.8 ms / 0 long tasks. CPU 4× (gama baja simulada), 3 corridas: 60.0 fps / p95 16.8 ms / 0 long tasks · 58.7 fps / p95 16.8 ms / 0 long tasks · 59.7 fps / p95 16.8 ms / 0 long tasks. Criterio: mediana ≥55 fps y long tasks en ≤1 de 3 corridas. |
 | Paridad HTML / React | ok | 5 elementos: 0 con marcado distinto; diferencia de píxeles a 1280 px por intento: 0.000 % |
-| Peso | ok | JS por entrada (incluye el núcleo que importa): core 1.67 KB · html 1.95 KB · react 2.25 KB — máx. 2.25 / 3 KB · CSS 1.44 / 2 KB (gzip; React no incluido, es dependencia externa) |
-| Archivo único (artefacto) | ok | 19.6 KB, sin archivos locales; 5 elementos renderizados; consola limpia y estilos aplicados |
+| Peso | ok | JS por entrada (incluye el núcleo que importa): core 1.67 KB · html 1.95 KB · react 2.27 KB — máx. 2.27 / 3 KB · CSS 1.44 / 2 KB (gzip; React no incluido, es dependencia externa) |
+| Archivo único (artefacto) | ok | 20.0 KB, sin archivos locales; 5 elementos renderizados; consola limpia y estilos aplicados |
 | Contrato público | ok | api.json coincide con el paquete construido (v0.1.0); CHANGELOG con entrada para 0.1.0 |
 | Navegadores | no ejecutado | Chromium: ejecutado (todas las pruebas anteriores) · Firefox: no ejecutado (navegador no instalado en este entorno) · WebKit: no ejecutado (navegador no instalado en este entorno) |
 | Evaluación visual | ok | Director: media 4.00/5. Aprobado por el usuario el 2026-12-03. |

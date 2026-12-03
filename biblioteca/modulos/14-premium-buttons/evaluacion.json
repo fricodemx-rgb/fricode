@@ -56,7 +56,13 @@
     },
     "veredicto": "Apto para revisión visual del usuario: todos los criterios ≥ 4 (dos N/A justificados). Para Verificado faltan tu aprobación de v0.2.0 y ejecutar Firefox y WebKit (no instalados en este entorno)."
   },
-  "usuario": null,
+  "usuario": {
+    "aprobado": true,
+    "fecha": "2026-12-03",
+    "como": "Por chat. Tras recibir la landing Celeste · CDMX, la pregunta fue: \"Siguen pendientes tus aprobaciones del módulo 15 v0.1.0 y del botón 14 v0.2.0. No empiezo el módulo 19 (formularios) hasta que me digas.\" Respondió: \"no ya continua\".",
+    "puntajes": null,
+    "nota": "Aprobación general leída de \"continua\", sin calificación por criterio ni ajustes pedidos; si no era una aprobación, se revierte. No sube a Verificado: faltan Firefox y WebKit (no instalados en este entorno)."
+  },
   "historial": [
     {
       "version": "0.1.0",

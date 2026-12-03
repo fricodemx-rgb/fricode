@@ -24,7 +24,11 @@
     "ancho": "Ancho máximo del contenido de una sección.",
     "margen": "Margen lateral mínimo entre el contenido y el borde de la pantalla.",
     "seccion": "Espacio vertical arriba y abajo de cada sección (ritmo de la página).",
-    "hueco": "Separación entre columnas y celdas de rejillas y bentos."
+    "hueco": "Separación entre columnas y celdas de rejillas y bentos.",
+    "campo": "Relleno de los campos de formulario (cajas de texto, listas, píldoras sin elegir, pista del interruptor apagado).",
+    "radius-campo": "Radio de las cajas de texto y áreas. Separado de radius-control porque una píldora (999px) sirve a un botón pero no a un área de texto de varias líneas.",
+    "error": "Texto, icono y borde de un campo con error: contraste ≥4.5:1 con ground y con surface (se lee como texto).",
+    "foco": "Indicador de foco de los campos: contraste ≥3:1 con ground y con surface (WCAG 2.4.11 / 1.4.11)."
   },
   "fuentesGoogle": "https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;1,400&family=Manrope:wght@400;500;600&family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500&family=Inter:wght@400;500;600;700;800&display=swap",
   "estilos": {
@@ -52,7 +56,11 @@
       "ancho": "1200px",
       "margen": "clamp(16px, 4vw, 40px)",
       "seccion": "clamp(64px, 8vw, 112px)",
-      "hueco": "24px"
+      "hueco": "24px",
+      "campo": "{card}",
+      "radius-campo": "{radius-md}",
+      "error": "#B42318",
+      "foco": "{steel-strong}"
     },
     "lujo-editorial": {
       "ground": "{sand}",
@@ -78,7 +86,11 @@
       "ancho": "1280px",
       "margen": "clamp(16px, 5vw, 64px)",
       "seccion": "clamp(72px, 10vw, 144px)",
-      "hueco": "20px"
+      "hueco": "20px",
+      "campo": "rgba(255, 255, 255, 0.72)",
+      "radius-campo": "14px",
+      "error": "#A1341C",
+      "foco": "{bronze}"
     },
     "aventura-bento": {
       "ground": "{paper}",
@@ -104,7 +116,11 @@
       "ancho": "1240px",
       "margen": "clamp(16px, 4vw, 48px)",
       "seccion": "clamp(56px, 7vw, 104px)",
-      "hueco": "16px"
+      "hueco": "16px",
+      "campo": "{cloud}",
+      "radius-campo": "{radius-md}",
+      "error": "#C0261B",
+      "foco": "{accent}"
     },
     "cinematico-surreal": {
       "ground": "{dusk}",
@@ -130,7 +146,11 @@
       "ancho": "1440px",
       "margen": "clamp(20px, 6vw, 96px)",
       "seccion": "clamp(80px, 12vw, 176px)",
-      "hueco": "32px"
+      "hueco": "32px",
+      "campo": "rgba(245, 245, 242, 0.04)",
+      "radius-campo": "{radius-none}",
+      "error": "#FFA592",
+      "foco": "{peach}"
     },
     "fricode": {
       "ground": "{void}",
@@ -156,7 +176,11 @@
       "ancho": "1220px",
       "margen": "clamp(16px, 2.5vw + 6px, 24px)",
       "seccion": "clamp(100px, 6.5vw + 75px, 150px)",
-      "hueco": "20px"
+      "hueco": "20px",
+      "campo": "rgba(255, 255, 255, 0.04)",
+      "radius-campo": "{radius-field}",
+      "error": "#FF8A80",
+      "foco": "{focus-ring}"
     }
   },
   "esquemaOscuro": [

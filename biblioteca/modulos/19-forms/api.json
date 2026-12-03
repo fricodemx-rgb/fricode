@@ -1,0 +1,397 @@
+{
+  "modulo": "19-forms",
+  "version": "0.1.0",
+  "contrato": {
+    "clasesCss": [
+      "fc-campo",
+      "fc-campo--contorno",
+      "fc-campo--fecha",
+      "fc-campo--flotante",
+      "fc-campo--interruptor",
+      "fc-campo--lista",
+      "fc-campo--multiple",
+      "fc-campo--opciones",
+      "fc-campo--subrayado",
+      "fc-campo__aviso",
+      "fc-campo__ayuda",
+      "fc-campo__caja",
+      "fc-campo__control",
+      "fc-campo__error",
+      "fc-campo__etiqueta",
+      "fc-campo__opcional",
+      "fc-formulario",
+      "fc-formulario__campos",
+      "fc-formulario__resumen",
+      "fc-interruptor",
+      "fc-interruptor__control",
+      "fc-opcion",
+      "fc-opcion__control",
+      "fc-opcion__texto",
+      "fc-opciones"
+    ],
+    "elementosHtml": {
+      "fc-campo": {
+        "atributos": []
+      },
+      "fc-formulario": {
+        "atributos": []
+      },
+      "fc-interruptor": {
+        "atributos": []
+      },
+      "fc-opciones": {
+        "atributos": []
+      }
+    },
+    "exportaciones": {
+      "core": [
+        "DESCRIPTORES",
+        "METODOS",
+        "PROPIEDADES",
+        "RANURA",
+        "TIPOS_CAMPO",
+        "TIPOS_OPCIONES",
+        "VARIANTES",
+        "conectarFormulario",
+        "describirCampo",
+        "describirFormulario",
+        "describirInterruptor",
+        "describirOpciones",
+        "mensajeDe",
+        "normalizarCampo",
+        "normalizarFormulario",
+        "normalizarInterruptor",
+        "normalizarOpciones",
+        "propsDesdeAtributos",
+        "validarCampo"
+      ],
+      "html": [
+        "FcCampo",
+        "FcFormulario",
+        "FcInterruptor",
+        "FcOpciones",
+        "conectarFormulario",
+        "expandir",
+        "registrarFcFormularios"
+      ],
+      "react": [
+        "Campo",
+        "Formulario",
+        "Interruptor",
+        "Opciones"
+      ]
+    },
+    "propiedades": {
+      "campo": {
+        "autocompletar": {
+          "atributo": "autocompletar",
+          "descripcion": "autocomplete (por defecto: email, tel o url según el tipo).",
+          "tipo": "string"
+        },
+        "ayuda": {
+          "atributo": "ayuda",
+          "descripcion": "Texto de ayuda bajo el control.",
+          "tipo": "string"
+        },
+        "clase": {
+          "atributo": "clase",
+          "descripcion": "Clases extra del proyecto.",
+          "tipo": "string"
+        },
+        "deshabilitado": {
+          "atributo": "deshabilitado",
+          "defecto": false,
+          "descripcion": "Deshabilitado.",
+          "tipo": "boolean"
+        },
+        "etiqueta": {
+          "atributo": "etiqueta",
+          "descripcion": "Texto de la etiqueta, siempre visible.",
+          "requerido": true,
+          "tipo": "string"
+        },
+        "filas": {
+          "atributo": "filas",
+          "defecto": 4,
+          "descripcion": "Filas del área de texto.",
+          "max": 20,
+          "min": 2,
+          "tipo": "number"
+        },
+        "id": {
+          "atributo": "id",
+          "descripcion": "id del control (por defecto fc-<nombre>).",
+          "tipo": "string"
+        },
+        "largoMax": {
+          "atributo": "largo-max",
+          "descripcion": "maxlength.",
+          "max": 100000,
+          "min": 1,
+          "tipo": "number"
+        },
+        "largoMin": {
+          "atributo": "largo-min",
+          "descripcion": "minlength.",
+          "max": 10000,
+          "min": 0,
+          "tipo": "number"
+        },
+        "marcador": {
+          "atributo": "marcador",
+          "descripcion": "placeholder (un ejemplo, no la etiqueta).",
+          "tipo": "string"
+        },
+        "max": {
+          "atributo": "max",
+          "descripcion": "Máximo de número o fecha (AAAA-MM-DD).",
+          "tipo": "string"
+        },
+        "mensaje": {
+          "atributo": "mensaje",
+          "descripcion": "Mensaje de error propio (reemplaza los de por defecto).",
+          "tipo": "string"
+        },
+        "min": {
+          "atributo": "min",
+          "descripcion": "Mínimo de número o fecha (AAAA-MM-DD).",
+          "tipo": "string"
+        },
+        "nombre": {
+          "atributo": "nombre",
+          "descripcion": "name del control.",
+          "requerido": true,
+          "tipo": "string"
+        },
+        "opciones": {
+          "atributo": "(hijos <option>)",
+          "defecto": [],
+          "descripcion": "Opciones de la lista.",
+          "tipo": "Opcion[]"
+        },
+        "patron": {
+          "atributo": "patron",
+          "descripcion": "pattern (expresión regular).",
+          "tipo": "string"
+        },
+        "requerido": {
+          "atributo": "requerido",
+          "defecto": false,
+          "descripcion": "Obligatorio. Los opcionales se marcan con \"opcional\".",
+          "tipo": "boolean"
+        },
+        "tipo": {
+          "atributo": "tipo",
+          "defecto": "texto",
+          "descripcion": "Tipo de dato: define el control, el teclado móvil y el mensaje de error.",
+          "tipo": "enum",
+          "valores": [
+            "texto",
+            "correo",
+            "telefono",
+            "numero",
+            "fecha",
+            "url",
+            "contrasena",
+            "area",
+            "lista"
+          ]
+        },
+        "valor": {
+          "atributo": "valor",
+          "descripcion": "Valor inicial.",
+          "tipo": "string"
+        },
+        "variante": {
+          "atributo": "variante",
+          "defecto": "contorno",
+          "descripcion": "contorno · subrayado · flotante.",
+          "tipo": "enum",
+          "valores": [
+            "contorno",
+            "subrayado",
+            "flotante"
+          ]
+        }
+      },
+      "formulario": {
+        "accion": {
+          "atributo": "accion",
+          "descripcion": "action del form.",
+          "tipo": "string"
+        },
+        "clase": {
+          "atributo": "clase",
+          "descripcion": "Clases extra del proyecto.",
+          "tipo": "string"
+        },
+        "etiquetaAccesible": {
+          "atributo": "etiqueta-accesible",
+          "descripcion": "aria-label.",
+          "tipo": "string"
+        },
+        "id": {
+          "atributo": "id",
+          "descripcion": "id del form.",
+          "tipo": "string"
+        },
+        "metodo": {
+          "atributo": "metodo",
+          "defecto": "post",
+          "descripcion": "method del form.",
+          "tipo": "enum",
+          "valores": [
+            "get",
+            "post"
+          ]
+        },
+        "tituladoPor": {
+          "atributo": "titulado-por",
+          "descripcion": "aria-labelledby (id del titular).",
+          "tipo": "string"
+        }
+      },
+      "interruptor": {
+        "activo": {
+          "atributo": "activo",
+          "defecto": false,
+          "descripcion": "Encendido al cargar.",
+          "tipo": "boolean"
+        },
+        "ayuda": {
+          "atributo": "ayuda",
+          "descripcion": "Texto de ayuda bajo el control.",
+          "tipo": "string"
+        },
+        "clase": {
+          "atributo": "clase",
+          "descripcion": "Clases extra del proyecto.",
+          "tipo": "string"
+        },
+        "deshabilitado": {
+          "atributo": "deshabilitado",
+          "defecto": false,
+          "descripcion": "Deshabilitado.",
+          "tipo": "boolean"
+        },
+        "etiqueta": {
+          "atributo": "etiqueta",
+          "descripcion": "Texto de la etiqueta, siempre visible.",
+          "requerido": true,
+          "tipo": "string"
+        },
+        "id": {
+          "atributo": "id",
+          "descripcion": "id del control (por defecto fc-<nombre>).",
+          "tipo": "string"
+        },
+        "mensaje": {
+          "atributo": "mensaje",
+          "descripcion": "Mensaje de error propio (reemplaza los de por defecto).",
+          "tipo": "string"
+        },
+        "nombre": {
+          "atributo": "nombre",
+          "descripcion": "name del control.",
+          "requerido": true,
+          "tipo": "string"
+        },
+        "requerido": {
+          "atributo": "requerido",
+          "defecto": false,
+          "descripcion": "Obligatorio. Los opcionales se marcan con \"opcional\".",
+          "tipo": "boolean"
+        },
+        "valor": {
+          "atributo": "valor",
+          "defecto": "si",
+          "descripcion": "value que se envía encendido.",
+          "tipo": "string"
+        }
+      },
+      "opciones": {
+        "ayuda": {
+          "atributo": "ayuda",
+          "descripcion": "Texto de ayuda bajo el control.",
+          "tipo": "string"
+        },
+        "clase": {
+          "atributo": "clase",
+          "descripcion": "Clases extra del proyecto.",
+          "tipo": "string"
+        },
+        "deshabilitado": {
+          "atributo": "deshabilitado",
+          "defecto": false,
+          "descripcion": "Deshabilitado.",
+          "tipo": "boolean"
+        },
+        "etiqueta": {
+          "atributo": "etiqueta",
+          "descripcion": "Texto de la etiqueta, siempre visible.",
+          "requerido": true,
+          "tipo": "string"
+        },
+        "id": {
+          "atributo": "id",
+          "descripcion": "id del control (por defecto fc-<nombre>).",
+          "tipo": "string"
+        },
+        "mensaje": {
+          "atributo": "mensaje",
+          "descripcion": "Mensaje de error propio (reemplaza los de por defecto).",
+          "tipo": "string"
+        },
+        "nombre": {
+          "atributo": "nombre",
+          "descripcion": "name del control.",
+          "requerido": true,
+          "tipo": "string"
+        },
+        "opciones": {
+          "atributo": "(hijos <option>)",
+          "descripcion": "Las píldoras.",
+          "requerido": true,
+          "tipo": "Opcion[]"
+        },
+        "requerido": {
+          "atributo": "requerido",
+          "defecto": false,
+          "descripcion": "Obligatorio. Los opcionales se marcan con \"opcional\".",
+          "tipo": "boolean"
+        },
+        "tipo": {
+          "atributo": "tipo",
+          "defecto": "unica",
+          "descripcion": "unica (radio) · multiple (checkbox).",
+          "tipo": "enum",
+          "valores": [
+            "unica",
+            "multiple"
+          ]
+        }
+      }
+    },
+    "variablesConsumidas": [
+      "--fc-campo",
+      "--fc-dur",
+      "--fc-ease",
+      "--fc-error",
+      "--fc-foco",
+      "--fc-font-text",
+      "--fc-ink",
+      "--fc-line-control",
+      "--fc-muted",
+      "--fc-on-strong",
+      "--fc-radius-campo",
+      "--fc-radius-control",
+      "--fc-strong"
+    ],
+    "variablesPersonalizables": [
+      "--fc-campo-alto",
+      "--fc-campo-linea",
+      "--fc-campo-m",
+      "--fc-campo-t"
+    ]
+  }
+}
