@@ -1,0 +1,157 @@
+{
+  "modulo": "02-glassmorphism",
+  "version": "0.1.0",
+  "contrato": {
+    "clasesCss": [
+      "fc-vidrio",
+      "fc-vidrio--claro",
+      "fc-vidrio--control",
+      "fc-vidrio--grano",
+      "fc-vidrio--oscuro",
+      "fc-vidrio--pildora",
+      "fc-vidrio--recta",
+      "fc-vidrio--relleno-amplio",
+      "fc-vidrio--relleno-compacto",
+      "fc-vidrio--relleno-ninguno",
+      "fc-vidrio--relleno-normal",
+      "fc-vidrio--sombra",
+      "fc-vidrio--tarjeta"
+    ],
+    "elementosHtml": {
+      "fc-vidrio": {
+        "atributos": []
+      }
+    },
+    "exportaciones": {
+      "core": [
+        "ETIQUETAS",
+        "FORMAS",
+        "PROPIEDADES",
+        "RANURA",
+        "RELLENOS",
+        "TONOS",
+        "describirVidrio",
+        "normalizarVidrio",
+        "propsDesdeAtributos"
+      ],
+      "html": [
+        "FcVidrio",
+        "expandir",
+        "registrarFcVidrio"
+      ],
+      "react": [
+        "Vidrio"
+      ]
+    },
+    "propiedades": {
+      "clase": {
+        "atributo": "clase",
+        "descripcion": "Clases extra del proyecto.",
+        "tipo": "string"
+      },
+      "etiqueta": {
+        "atributo": "etiqueta",
+        "defecto": "div",
+        "descripcion": "Elemento HTML.",
+        "tipo": "enum",
+        "valores": [
+          "div",
+          "section",
+          "nav",
+          "header",
+          "aside",
+          "article",
+          "form",
+          "figure"
+        ]
+      },
+      "etiquetaAccesible": {
+        "atributo": "etiqueta-accesible",
+        "descripcion": "aria-label.",
+        "tipo": "string"
+      },
+      "forma": {
+        "atributo": "forma",
+        "defecto": "tarjeta",
+        "descripcion": "Radio de las esquinas.",
+        "tipo": "enum",
+        "valores": [
+          "tarjeta",
+          "pildora",
+          "control",
+          "recta"
+        ]
+      },
+      "grano": {
+        "atributo": "grano",
+        "defecto": false,
+        "descripcion": "Textura de grano SVG.",
+        "tipo": "boolean"
+      },
+      "id": {
+        "atributo": "id",
+        "descripcion": "id del elemento.",
+        "tipo": "string"
+      },
+      "relleno": {
+        "atributo": "relleno",
+        "defecto": "normal",
+        "descripcion": "Espacio interior.",
+        "tipo": "enum",
+        "valores": [
+          "ninguno",
+          "compacto",
+          "normal",
+          "amplio"
+        ]
+      },
+      "sombra": {
+        "atributo": "sombra",
+        "defecto": false,
+        "descripcion": "Sombra de elevación.",
+        "tipo": "boolean"
+      },
+      "tituladoPor": {
+        "atributo": "titulado-por",
+        "descripcion": "aria-labelledby (id del titular).",
+        "tipo": "string"
+      },
+      "tono": {
+        "atributo": "tono",
+        "defecto": "claro",
+        "descripcion": "claro (texto oscuro) · oscuro (texto claro).",
+        "tipo": "enum",
+        "valores": [
+          "claro",
+          "oscuro"
+        ]
+      }
+    },
+    "variablesConsumidas": [
+      "--fc-radius-card",
+      "--fc-radius-control",
+      "--fc-vidrio-claro",
+      "--fc-vidrio-claro-tinta",
+      "--fc-vidrio-filtro",
+      "--fc-vidrio-oscuro",
+      "--fc-vidrio-oscuro-tinta"
+    ],
+    "variablesPersonalizables": [
+      "--fc-accent",
+      "--fc-campo",
+      "--fc-error",
+      "--fc-foco",
+      "--fc-ink",
+      "--fc-line",
+      "--fc-line-control",
+      "--fc-muted",
+      "--fc-on-accent",
+      "--fc-on-strong",
+      "--fc-strong",
+      "--fc-vidrio-borde",
+      "--fc-vidrio-filo",
+      "--fc-vidrio-fondo",
+      "--fc-vidrio-tinta"
+    ]
+  }
+}

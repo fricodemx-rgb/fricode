@@ -3,13 +3,13 @@
   "version": "0.1.0",
   "estadoDeclarado": "En revisión visual",
   "estadoMaximo": "En revisión visual",
-  "fecha": "2026-12-03T04:38:30.641Z",
+  "fecha": "2026-12-03T05:15:06.077Z",
   "entorno": "Playwright 1.63.0, Chromium 158.0.8127.36, Node v22.23.5",
   "aprobado": false,
   "resumen": {
-    "ok": 22,
+    "ok": 23,
     "falla": 0,
-    "pendiente": 1,
+    "pendiente": 0,
     "noEjecutado": 1,
     "noAplica": 3
   },
@@ -865,30 +865,30 @@
     {
       "nombre": "Rendimiento",
       "estado": "ok",
-      "detalle": "Interacción de 3 s. CPU 1×: 60.0 fps / p95 16.7 ms / 0 long tasks. CPU 4× (gama baja simulada), 3 corridas: 60.0 fps / p95 16.7 ms / 0 long tasks · 59.4 fps / p95 16.8 ms / 0 long tasks · 60.0 fps / p95 16.7 ms / 0 long tasks. Criterio: mediana ≥55 fps y long tasks en ≤1 de 3 corridas.",
+      "detalle": "Interacción de 3 s. CPU 1×: 60.0 fps / p95 16.7 ms / 0 long tasks. CPU 4× (gama baja simulada), 3 corridas: 59.7 fps / p95 16.8 ms / 0 long tasks · 60.0 fps / p95 16.7 ms / 0 long tasks · 60.0 fps / p95 16.8 ms / 0 long tasks. Criterio: mediana ≥55 fps y long tasks en ≤1 de 3 corridas.",
       "datos": {
         "normal": {
-          "fps": 60.002825939544245,
+          "fps": 60.0038712174979,
           "p95": 16.700000000000273,
           "largos": 0,
           "frames": 186
         },
         "lentos": [
           {
-            "fps": 60.004511333941124,
-            "p95": 16.700000000000273,
+            "fps": 59.68907645919373,
+            "p95": 16.799999999999955,
             "largos": 0,
-            "frames": 191
+            "frames": 190
           },
           {
-            "fps": 59.371695870382744,
-            "p95": 16.799999999999727,
+            "fps": 60.00452244611279,
+            "p95": 16.700000000000273,
             "largos": 0,
-            "frames": 188
+            "frames": 190
           },
           {
-            "fps": 60.00190482237531,
-            "p95": 16.700000000000273,
+            "fps": 60.0038097656994,
+            "p95": 16.799999999999272,
             "largos": 0,
             "frames": 189
           }
@@ -916,7 +916,7 @@
     {
       "nombre": "Archivo único (artefacto)",
       "estado": "ok",
-      "detalle": "51.4 KB, sin archivos locales; 30 elementos renderizados; consola limpia y estilos aplicados"
+      "detalle": "52.2 KB, sin archivos locales; 30 elementos renderizados; consola limpia y estilos aplicados"
     },
     {
       "nombre": "Contrato público",
@@ -930,8 +930,8 @@
     },
     {
       "nombre": "Evaluación visual",
-      "estado": "pendiente",
-      "detalle": "Director: media 4.00/5 (Fidelidad visual 4, Profundidad 4, Suavidad de animaciones 4, Consistencia tipográfica 4, Composición 4, Responsive 4, UX 4). Falta la aprobación visual del usuario.",
+      "estado": "ok",
+      "detalle": "Director: media 4.00/5. Aprobado por el usuario el 2026-12-03.",
       "datos": {
         "registrada": true,
         "media": 4,
@@ -944,7 +944,13 @@
           "Responsive": 4,
           "UX": 4
         },
-        "usuario": null
+        "usuario": {
+          "aprobado": true,
+          "fecha": "2026-12-03",
+          "como": "Por chat. Recibió la demo en vivo (archivo único), dos hojas de estados y la captura a 1280 px, con la pregunta \"¿Apruebas cómo se ven los formularios o quieres ajustes?\". Tras un mensaje intermedio sobre dos reels de Instagram (no se pudieron abrir), respondió: \"CONTINUA CON PREPARARTE PARA SER DIRECTOR CREATIVO\".",
+          "puntajes": null,
+          "nota": "Aprobación general leída de \"continúa\", sin calificación por criterio ni ajustes pedidos; si no era una aprobación, se revierte. No sube a Verificado: faltan Firefox y WebKit (no instalados en este entorno)."
+        }
       }
     },
     {

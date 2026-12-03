@@ -388,8 +388,14 @@ async function pruebaParidad(urlHtml, urlReact, dirQa, selector) {
   // exactamente el mismo marcado y los mismos píxeles: prueba de que no hay dos implementaciones.
   const capturar = async (url) => {
     const { ctx, page } = await abrir(url, { movimiento: 'reduce' });
+    // Un <fc-…> que queda en la página como envoltura (display: contents, p. ej. <fc-boton> del módulo 14)
+    // es del adaptador HTML de OTRO módulo anidado en la demo: se compara su contenido, no la etiqueta anfitriona.
     const marcado = await page.evaluate((s) =>
-      [...document.querySelectorAll(`#demo ${s}`)].map((el) => el.outerHTML.replace(/>\s+</g, '><').trim()),
+      [...document.querySelectorAll(`#demo ${s}`)].map((el) => {
+        const copia = el.cloneNode(true);
+        for (const env of [...copia.querySelectorAll('*')].filter((n) => n.localName.startsWith('fc-')).reverse()) env.replaceWith(...env.childNodes);
+        return copia.outerHTML.replace(/>\s+</g, '><').trim();
+      }),
     selector);
     const png = await page.screenshot({ fullPage: true, animations: 'disabled', caret: 'hide' });
     await ctx.close();

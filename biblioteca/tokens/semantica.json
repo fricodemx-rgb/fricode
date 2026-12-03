@@ -28,7 +28,12 @@
     "campo": "Relleno de los campos de formulario (cajas de texto, listas, píldoras sin elegir, pista del interruptor apagado).",
     "radius-campo": "Radio de las cajas de texto y áreas. Separado de radius-control porque una píldora (999px) sirve a un botón pero no a un área de texto de varias líneas.",
     "error": "Texto, icono y borde de un campo con error: contraste ≥4.5:1 con ground y con surface (se lee como texto).",
-    "foco": "Indicador de foco de los campos: contraste ≥3:1 con ground y con surface (WCAG 2.4.11 / 1.4.11)."
+    "foco": "Indicador de foco de los campos: contraste ≥3:1 con ground y con surface (WCAG 2.4.11 / 1.4.11).",
+    "vidrio-claro": "Tinte del vidrio claro (módulo 02). Opacidad mínima calculada para que vidrio-claro-tinta y su versión secundaria (80 %) den ≥4.5:1 aunque detrás haya negro puro.",
+    "vidrio-claro-tinta": "Texto sobre el vidrio claro; dentro del vidrio redefine ink, strong, accent y foco.",
+    "vidrio-oscuro": "Tinte del vidrio oscuro. Opacidad mínima calculada para ≥4.5:1 del texto y del secundario aunque detrás haya blanco puro.",
+    "vidrio-oscuro-tinta": "Texto sobre el vidrio oscuro.",
+    "vidrio-filtro": "backdrop-filter del estilo: desenfoque y saturación (carácter del material, no legibilidad)."
   },
   "fuentesGoogle": "https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;1,400&family=Manrope:wght@400;500;600&family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500&family=Inter:wght@400;500;600;700;800&display=swap",
   "estilos": {
@@ -60,7 +65,12 @@
       "campo": "{card}",
       "radius-campo": "{radius-md}",
       "error": "#B42318",
-      "foco": "{steel-strong}"
+      "foco": "{steel-strong}",
+      "vidrio-claro": "rgba(255, 255, 255, 0.74)",
+      "vidrio-claro-tinta": "#1E2A47",
+      "vidrio-oscuro": "rgba(30, 42, 71, 0.78)",
+      "vidrio-oscuro-tinta": "#FFFFFF",
+      "vidrio-filtro": "blur(14px) saturate(120%)"
     },
     "lujo-editorial": {
       "ground": "{sand}",
@@ -90,7 +100,12 @@
       "campo": "rgba(255, 255, 255, 0.72)",
       "radius-campo": "14px",
       "error": "#A1341C",
-      "foco": "{bronze}"
+      "foco": "{bronze}",
+      "vidrio-claro": "rgba(255, 255, 255, 0.74)",
+      "vidrio-claro-tinta": "{ink}",
+      "vidrio-oscuro": "rgba(28, 35, 38, 0.78)",
+      "vidrio-oscuro-tinta": "{sand}",
+      "vidrio-filtro": "blur(16px) saturate(110%)"
     },
     "aventura-bento": {
       "ground": "{paper}",
@@ -120,7 +135,12 @@
       "campo": "{cloud}",
       "radius-campo": "{radius-md}",
       "error": "#C0261B",
-      "foco": "{accent}"
+      "foco": "{accent}",
+      "vidrio-claro": "rgba(255, 255, 255, 0.72)",
+      "vidrio-claro-tinta": "{ink}",
+      "vidrio-oscuro": "rgba(14, 23, 38, 0.72)",
+      "vidrio-oscuro-tinta": "#FFFFFF",
+      "vidrio-filtro": "blur(12px) saturate(140%)"
     },
     "cinematico-surreal": {
       "ground": "{dusk}",
@@ -150,7 +170,12 @@
       "campo": "rgba(245, 245, 242, 0.04)",
       "radius-campo": "{radius-none}",
       "error": "#FFA592",
-      "foco": "{peach}"
+      "foco": "{peach}",
+      "vidrio-claro": "rgba(245, 245, 242, 0.76)",
+      "vidrio-claro-tinta": "#23272E",
+      "vidrio-oscuro": "rgba(35, 39, 46, 0.78)",
+      "vidrio-oscuro-tinta": "#F5F5F2",
+      "vidrio-filtro": "blur(24px) saturate(110%)"
     },
     "fricode": {
       "ground": "{void}",
@@ -180,12 +205,18 @@
       "campo": "rgba(255, 255, 255, 0.04)",
       "radius-campo": "{radius-field}",
       "error": "#FF8A80",
-      "foco": "{focus-ring}"
+      "foco": "{focus-ring}",
+      "vidrio-claro": "rgba(255, 255, 255, 0.74)",
+      "vidrio-claro-tinta": "#020202",
+      "vidrio-oscuro": "rgba(8, 8, 8, 0.72)",
+      "vidrio-oscuro-tinta": "#FFFFFF",
+      "vidrio-filtro": "blur(6px) saturate(150%)"
     }
   },
   "esquemaOscuro": [
     "cinematico-surreal",
     "fricode"
   ],
-  "_ritmo": "Origen de ancho, margen, seccion y hueco. Fricode: datos medidos de su CSS (nav máx. 1220px; secciones 150px en escritorio, 120px a ≤700px y 100px a ≤480px; margen 24/20/16px); el clamp pasa por esos tres puntos e ignora el 52px de tableta del sitio, que rompe el ritmo. Su hueco (20px) es propuesta. Corporativo, Lujo, Bento y Cinemático: PROPUESTA del estudio derivada de su ficha (densidad, radios y carácter), sin medición de un sitio real."
+  "_ritmo": "Origen de ancho, margen, seccion y hueco. Fricode: datos medidos de su CSS (nav máx. 1220px; secciones 150px en escritorio, 120px a ≤700px y 100px a ≤480px; margen 24/20/16px); el clamp pasa por esos tres puntos e ignora el 52px de tableta del sitio, que rompe el ritmo. Su hueco (20px) es propuesta. Corporativo, Lujo, Bento y Cinemático: PROPUESTA del estudio derivada de su ficha (densidad, radios y carácter), sin medición de un sitio real.",
+  "_vidrio": "Origen de los tokens vidrio-*: el tinte y la tinta salen de los colores de cada estilo; la OPACIDAD es cálculo del estudio para el peor fondo (negro detrás del claro, blanco detrás del oscuro) con el texto secundario a 80 % de la tinta. Fricode: su sitio usa rgba(8,8,8,.32) con blur(6px) saturate(150%); se conserva el filtro y se corrige la opacidad a .72 porque .32 no llega a AA sobre fondos claros."
 }

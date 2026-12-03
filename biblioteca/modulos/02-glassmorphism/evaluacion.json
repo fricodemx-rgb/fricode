@@ -1,0 +1,61 @@
+{
+  "modulo": "02-glassmorphism",
+  "version": "0.1.0",
+  "rubrica": "1.0.0",
+  "director": {
+    "fecha": "2026-12-03",
+    "metodo": "Revisión de las 5 hojas de revisión (qa/revision/: 4 variantes × 5 fondos difíciles por estilo, DPR 2) y de la demo de cada estilo a 390 y 1280 px, contrastadas con las mediciones automáticas (contraste por píxel en 200 textos del banco y 91 de la demo, tokens redefinidos, respaldos emulados, objetivos táctiles, 60 fps a CPU 4×).",
+    "evidencia": [
+      "revision/corporativo-azul.png",
+      "revision/lujo-editorial.png",
+      "revision/aventura-bento.png",
+      "revision/cinematico-surreal.png",
+      "revision/fricode.png",
+      "capturas/390.png",
+      "capturas/1280.png"
+    ],
+    "criterios": {
+      "fidelidad": {
+        "puntaje": 4,
+        "nota": "Cada estilo se reconoce en su vidrio: Cinemático muy difuso (24 px) y de esquinas rectas; Fricode casi nítido (6 px, saturado 150 %, dato de su sitio) en negro profundo; Lujo con tinta y arena propias y la serif en la marca; Aventura saturado (140 %) y redondo; Corporativo sobrio y de radio corto. No llega a 5: la opacidad de los 5 estilos y los tintes de Corporativo, Aventura y Cinemático son propuesta del estudio (cálculo de contraste), no datos de un sitio real; la de Fricode corrige a propósito la de su sitio (.32 → .72)."
+      },
+      "iluminacion": {
+        "puntaje": 4,
+        "nota": "Un filo de luz de 1 px arriba (blanco al 70 % en claro, al 12 % en oscuro) y un borde tenue dan la sensación de canto de vidrio iluminado desde arriba, coherente en todos los estilos. No llega a 5: la luz es fija (no responde al puntero ni a la escena); eso queda para Liquid Glass (01)."
+      },
+      "profundidad": {
+        "puntaje": 4,
+        "nota": "Tres planos claros: escena > vidrio (desenfoque + tinte) > contenido. La sombra larga opcional separa la tarjeta del hero sin ensuciar la navegación. En la demo, la navegación y las etiquetas sin sombra quedan más cerca del fondo que la tarjeta. No llega a 5: sobre fondo blanco liso el vidrio claro casi desaparece (su borde es blanco); está documentado como 'cuándo no usarlo'."
+      },
+      "reflejos": {
+        "na": "El glassmorphism es vidrio esmerilado: difunde, no refleja. El único brillo es el filo superior, que se evalúa como iluminación. Los reflejos especulares se evaluarán en Liquid Glass (módulo 01)."
+      },
+      "refraccion": {
+        "na": "El vidrio esmerilado desenfoca pero no desvía la imagen. La refracción (distorsión del fondo en los bordes) es propia de Liquid Glass (módulo 01)."
+      },
+      "suavidad": {
+        "puntaje": 4,
+        "nota": "El módulo no anima nada a propósito (backdrop-filter animado es caro): la suavidad es la del material y del desplazamiento. El desenfoque no muestra bandas en las escenas; el grano opcional rompe las que podrían verse en degradados amplios. 60 fps a CPU 1× y a CPU 4× con 26 vidrios. No llega a 5: no se midió en un dispositivo real de gama baja, donde backdrop-filter es lo primero que pesa."
+      },
+      "tipografia": {
+        "puntaje": 4,
+        "nota": "El vidrio no impone tipografía: usa la del estilo y redefine el color. El secundario a la tinta al 80 % se lee bien incluso en el peor fondo (≥ 4.55:1 medido) sin parecer apagado. Titulares sin cursiva, como pidió el usuario. No llega a 5: en Lujo y Cinemático el antetítulo en mayúsculas de 12 px queda en el límite de comodidad sobre el vidrio con grano, aunque cumple AA."
+      },
+      "composicion": {
+        "puntaje": 4,
+        "nota": "En la demo: navegación en píldora centrada arriba, tarjeta abajo a la izquierda y etiquetas a la derecha, dejando ver la escena. En Lujo, el buscador en una fila con botón alineado al control (medido). En móvil: etiquetas arriba, tarjeta y buscador apilados. No llega a 5: en Cinemático la tarjeta tapa casi todo el arco, el elemento más interesante de la escena, y en móvil las escenas se ven poco detrás del contenido."
+      },
+      "responsive": {
+        "puntaje": 4,
+        "nota": "Sin scroll horizontal a 390/768/1280/1920 px; a 390 px táctil los 19 objetivos dentro del vidrio miden ≥ 44 × 44 px; los enlaces de la navegación se ocultan en móvil y quedan marca y botón. La escena usa alto por ancho (64vw), no por alto de ventana. Probado solo en emulación Chromium. No llega a 5: la navegación de móvil no tiene menú; en un sitio real necesita el módulo de navegación (pendiente)."
+      },
+      "ux": {
+        "puntaje": 4,
+        "nota": "La garantía es medible: ningún texto sobre el vidrio baja de 4.5:1 en 291 mediciones por píxel; los componentes de la biblioteca se adaptan solos dentro (11 botones sólidos ≥ 4.5:1 sin tocar el módulo 14; el buscador de Lujo usa el formulario del módulo 19 con su validación). Respaldos para transparencia reducida, contraste alto y colores forzados, emulados y medidos. axe sin violaciones. No llega a 5: el respaldo sin backdrop-filter y los lectores de pantalla reales no están probados."
+      }
+    },
+    "veredicto": "Apto para revisión visual del usuario: los 8 criterios aplicables en 4 (Reflejos y Refracción N/A, justificados). Para Verificado faltan tu aprobación de v0.1.0 y ejecutar Firefox y WebKit (no instalados en este entorno)."
+  },
+  "usuario": null,
+  "historial": []
+}

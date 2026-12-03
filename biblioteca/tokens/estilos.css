@@ -47,6 +47,11 @@
   --fc-radius-campo: var(--radius-md);
   --fc-error: #C0261B;
   --fc-foco: var(--accent);
+  --fc-vidrio-claro: rgba(255, 255, 255, 0.72);
+  --fc-vidrio-claro-tinta: var(--ink);
+  --fc-vidrio-oscuro: rgba(14, 23, 38, 0.72);
+  --fc-vidrio-oscuro-tinta: #FFFFFF;
+  --fc-vidrio-filtro: blur(12px) saturate(140%);
   color-scheme: light;
 }
 
@@ -93,6 +98,11 @@
   --fc-radius-campo: var(--radius-none);
   --fc-error: #FFA592;
   --fc-foco: var(--peach);
+  --fc-vidrio-claro: rgba(245, 245, 242, 0.76);
+  --fc-vidrio-claro-tinta: #23272E;
+  --fc-vidrio-oscuro: rgba(35, 39, 46, 0.78);
+  --fc-vidrio-oscuro-tinta: #F5F5F2;
+  --fc-vidrio-filtro: blur(24px) saturate(110%);
   color-scheme: dark;
 }
 
@@ -145,6 +155,11 @@
   --fc-radius-campo: var(--radius-md);
   --fc-error: #B42318;
   --fc-foco: var(--steel-strong);
+  --fc-vidrio-claro: rgba(255, 255, 255, 0.74);
+  --fc-vidrio-claro-tinta: #1E2A47;
+  --fc-vidrio-oscuro: rgba(30, 42, 71, 0.78);
+  --fc-vidrio-oscuro-tinta: #FFFFFF;
+  --fc-vidrio-filtro: blur(14px) saturate(120%);
   color-scheme: light;
 }
 
@@ -209,6 +224,11 @@
   --fc-radius-campo: var(--radius-field);
   --fc-error: #FF8A80;
   --fc-foco: var(--focus-ring);
+  --fc-vidrio-claro: rgba(255, 255, 255, 0.74);
+  --fc-vidrio-claro-tinta: #020202;
+  --fc-vidrio-oscuro: rgba(8, 8, 8, 0.72);
+  --fc-vidrio-oscuro-tinta: #FFFFFF;
+  --fc-vidrio-filtro: blur(6px) saturate(150%);
   color-scheme: dark;
 }
 
@@ -261,5 +281,10 @@
   --fc-radius-campo: 14px;
   --fc-error: #A1341C;
   --fc-foco: var(--bronze);
+  --fc-vidrio-claro: rgba(255, 255, 255, 0.74);
+  --fc-vidrio-claro-tinta: var(--ink);
+  --fc-vidrio-oscuro: rgba(28, 35, 38, 0.78);
+  --fc-vidrio-oscuro-tinta: var(--sand);
+  --fc-vidrio-filtro: blur(16px) saturate(110%);
   color-scheme: light;
 }

@@ -2,7 +2,7 @@
 
 Componentes reutilizables y verificados para los proyectos de Fricode. Se construye por etapas, con código real y pruebas reales.
 
-> **Estado actual: Etapa 1 en curso.** La Etapa 0 (cimientos) quedó aprobada por chat el 2026-12-03. Hay **cuatro** componentes, los cuatro en estado **En revisión visual**: `14 Premium Buttons v0.2.0`, `15 Responsive Layouts v0.1.0`, `16 Background Effects v0.1.0` (la parte CSS; la de WebGL es de la Etapa 5) y `19 Forms v0.1.0`. La apariencia de 14 v0.2.0, 15 v0.1.0 y 16 v0.1.0 ya tiene tu aprobación por chat; les faltan Firefox y WebKit. 19 espera tu revisión. No hay ningún componente `Verificado` todavía. El estado real de cada módulo vive en su `modulo.json` y lo comprueba la QA.
+> **Estado actual: Etapa 1 en curso.** La Etapa 0 (cimientos) quedó aprobada por chat el 2026-12-03. Hay **cinco** componentes, los cinco en estado **En revisión visual**: `02 Glassmorphism v0.1.0`, `14 Premium Buttons v0.2.0`, `15 Responsive Layouts v0.1.0`, `16 Background Effects v0.1.0` (la parte CSS; la de WebGL es de la Etapa 5) y `19 Forms v0.1.0`. La apariencia de 14 v0.2.0, 15, 16 y 19 v0.1.0 ya tiene tu aprobación por chat; les faltan Firefox y WebKit. 02 espera tu revisión. No hay ningún componente `Verificado` todavía. El estado real de cada módulo vive en su `modulo.json` y lo comprueba la QA.
 
 ---
 
@@ -52,6 +52,7 @@ biblioteca/
 │   ├── semantica.json        ← roles --fc-* y su valor en cada estilo
 │   └── estilos.css           ← GENERADO: un bloque [data-estilo="…"] por estilo
 ├── modulos/
+│   ├── 02-glassmorphism/
 │   ├── 15-responsive-layouts/
 │   ├── 16-background-effects/
 │   ├── 19-forms/
@@ -158,7 +159,7 @@ La QA técnica no aprueba un componente por sí sola. Son tres capas:
 | # | Módulo | Etapa | Estado |
 |---|---|---|---|
 | 01 | Liquid Glass Effects | 3 | Pendiente |
-| 02 | Glassmorphism Components | 1 | Pendiente |
+| 02 | [Glassmorphism](modulos/02-glassmorphism/README.md) (vidrio claro y oscuro con contraste garantizado sobre cualquier fondo; tokens redefinidos por dentro) | 1 | **En revisión visual · v0.1.0** |
 | 03 | Neumorphism Components | 1 | Pendiente |
 | 04 | GSAP Animations (núcleo de timelines) | 2 | Pendiente |
 | 05 | Scroll Interactions | 2 | Pendiente |

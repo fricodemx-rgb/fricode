@@ -1,9 +1,9 @@
 # Reporte de QA · 19 Forms v0.1.0
 
-- **Fecha:** 2026-12-03T04:38:30.641Z
+- **Fecha:** 2026-12-03T05:15:06.077Z
 - **Entorno:** Playwright 1.63.0, Chromium 158.0.8127.36, Node v22.23.5
 - **Estado declarado:** En revisión visual · **máximo respaldado por la evidencia:** En revisión visual
-- **Resumen:** 22 ok · 0 falla · 1 pendiente · 1 no ejecutado · 3 no aplica (con razón declarada)
+- **Resumen:** 23 ok · 0 falla · 0 pendiente · 1 no ejecutado · 3 no aplica (con razón declarada)
 - **Resultado:** NO APROBADO todavía: hay pruebas en falla, pendiente o no ejecutado
 
 | Prueba | Estado | Detalle |
@@ -27,13 +27,13 @@
 | Movimiento reducido (campos) | ok | Normal: etiqueta flotante al enfocar translate 0.32s, scale 0.32s. Reducido: movimiento 0s (subrayado, etiqueta flotante, interruptor y aviso cambian sin desplazarse), color 0.12s; etiqueta flotante al enfocar: translate 0s, scale 0s |
 | Expansión del adaptador HTML | ok | Elementos <fc-…> que quedan tras cargar: 0; 5 formularios nativos con novalidate. Un <fc-campo tipo="lista"> añadido después se expande a <select> con sus opciones (+ la vacía) y respeta selected. |
 | Movimiento reducido | ok | 30 elementos: 0 se desplazaron con el puntero; duración máxima de transición/animación 120.00 ms (límite 200 ms) |
-| Rendimiento | ok | Interacción de 3 s. CPU 1×: 60.0 fps / p95 16.7 ms / 0 long tasks. CPU 4× (gama baja simulada), 3 corridas: 60.0 fps / p95 16.7 ms / 0 long tasks · 59.4 fps / p95 16.8 ms / 0 long tasks · 60.0 fps / p95 16.7 ms / 0 long tasks. Criterio: mediana ≥55 fps y long tasks en ≤1 de 3 corridas. |
+| Rendimiento | ok | Interacción de 3 s. CPU 1×: 60.0 fps / p95 16.7 ms / 0 long tasks. CPU 4× (gama baja simulada), 3 corridas: 59.7 fps / p95 16.8 ms / 0 long tasks · 60.0 fps / p95 16.7 ms / 0 long tasks · 60.0 fps / p95 16.8 ms / 0 long tasks. Criterio: mediana ≥55 fps y long tasks en ≤1 de 3 corridas. |
 | Paridad HTML / React | ok | 30 elementos: 0 con marcado distinto; diferencia de píxeles a 1280 px por intento: 0.000 % |
 | Peso | ok | JS por entrada (incluye el núcleo que importa): core 5.17 KB · html 5.57 KB · react 6.14 KB — máx. 6.14 / 6.5 KB · CSS 2.25 / 3 KB (gzip; React no incluido, es dependencia externa) |
-| Archivo único (artefacto) | ok | 51.4 KB, sin archivos locales; 30 elementos renderizados; consola limpia y estilos aplicados |
+| Archivo único (artefacto) | ok | 52.2 KB, sin archivos locales; 30 elementos renderizados; consola limpia y estilos aplicados |
 | Contrato público | ok | api.json coincide con el paquete construido (v0.1.0); CHANGELOG con entrada para 0.1.0 |
 | Navegadores | no ejecutado | Chromium: ejecutado (todas las pruebas anteriores) · Firefox: no ejecutado (navegador no instalado en este entorno) · WebKit: no ejecutado (navegador no instalado en este entorno) |
-| Evaluación visual | pendiente | Director: media 4.00/5 (Fidelidad visual 4, Profundidad 4, Suavidad de animaciones 4, Consistencia tipográfica 4, Composición 4, Responsive 4, UX 4). Falta la aprobación visual del usuario. |
+| Evaluación visual | ok | Director: media 4.00/5. Aprobado por el usuario el 2026-12-03. |
 | Estado declarado | ok | "En revisión visual" respaldado por la evidencia (máximo alcanzable hoy: "En revisión visual") |
 
 Capturas a 4 anchos en `capturas/`; referencia de regresión en `referencia/`; hojas de revisión visual en `revision/`; historial en `historial.jsonl`.

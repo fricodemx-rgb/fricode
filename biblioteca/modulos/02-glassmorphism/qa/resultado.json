@@ -1,0 +1,752 @@
+{
+  "modulo": "02-glassmorphism",
+  "version": "0.1.0",
+  "estadoDeclarado": "En revisión visual",
+  "estadoMaximo": "En revisión visual",
+  "fecha": "2026-12-03T05:06:11.581Z",
+  "entorno": "Playwright 1.63.0, Chromium 158.0.8127.36, Node v22.23.5",
+  "aprobado": false,
+  "resumen": {
+    "ok": 20,
+    "falla": 0,
+    "pendiente": 1,
+    "noEjecutado": 1,
+    "noAplica": 3
+  },
+  "pruebas": [
+    {
+      "nombre": "Consola limpia",
+      "estado": "ok",
+      "detalle": "html: 0 errores, 0 warnings, 0 peticiones fallidas · react: 0 errores, 0 warnings, 0 peticiones fallidas · revision: 0 errores, 0 warnings, 0 peticiones fallidas"
+    },
+    {
+      "nombre": "Registro de errores",
+      "estado": "ok",
+      "detalle": "Error provocado: registrado · promesa rechazada: registrada · panel de alerta: visible"
+    },
+    {
+      "nombre": "Visual (4 anchos)",
+      "estado": "ok",
+      "detalle": "Coincide con la referencia de regresión: 390px 0.000 %, 768px 0.000 %, 1280px 0.000 %, 1920px 0.000 %"
+    },
+    {
+      "nombre": "Sin scroll horizontal",
+      "estado": "ok",
+      "detalle": "html y react: sin desbordamiento en 390, 768, 1280, 1920 px"
+    },
+    {
+      "nombre": "Accesibilidad (axe)",
+      "estado": "ok",
+      "detalle": "WCAG 2.2 A/AA + buenas prácticas. html: 0 violaciones · react: 0 violaciones",
+      "datos": []
+    },
+    {
+      "nombre": "Teclado y foco visible",
+      "estado": "ok",
+      "detalle": "35/35 elementos alcanzables con Tab, todos con foco visible; los deshabilitados no reciben foco"
+    },
+    {
+      "nombre": "Clic en deshabilitado",
+      "estado": "no aplica",
+      "detalle": "El vidrio es un contenedor: no tiene estado deshabilitado. Los botones y campos que lleva dentro tienen su propia QA (módulos 14 y 19)."
+    },
+    {
+      "nombre": "Objetivos táctiles",
+      "estado": "no aplica",
+      "detalle": "El vidrio no es interactivo; los objetivos táctiles son del contenido (botones, enlaces y campos), medidos en sus módulos. La prueba propia «Objetivos táctiles del contenido» mide los de la demo dentro del vidrio."
+    },
+    {
+      "nombre": "Estados interactivos",
+      "estado": "no aplica",
+      "detalle": "El vidrio no tiene hover, foco ni presión. Lo sustituyen las pruebas propias: contraste medido con píxeles sobre fondos difíciles, tokens redefinidos dentro del vidrio y respaldos de accesibilidad."
+    },
+    {
+      "nombre": "Contraste medido sobre fondos difíciles",
+      "estado": "ok",
+      "detalle": "200 textos (5 estilos × 4 variantes × 5 fondos × principal y secundario), peor píxel detrás de cada línea compuesto con el color real del texto. Peor principal / secundario (fondo del peor secundario): corporativo-azul · claro: 7.57 / 4.90 (negro) · corporativo-azul · claro + grano: 7.48 / 4.87 (negro) · corporativo-azul · oscuro: 7.02 / 5.20 (blanco) · corporativo-azul · oscuro + grano: 6.30 / 4.74 (blanco) · lujo-editorial · claro: 8.48 / 5.45 (negro) · lujo-editorial · claro + grano: 8.39 / 5.41 (negro) · lujo-editorial · oscuro: 6.75 / 5.01 (blanco) · lujo-editorial · oscuro + grano: 5.96 / 4.55 (blanco) · aventura-bento · claro: 9.65 / 6.58 (negro) · aventura-bento · claro + grano: 9.65 / 6.58 (negro) · aventura-bento · oscuro: 7.19 / 5.31 (blanco) · aventura-bento · oscuro + grano: 6.44 / 4.84 (blanco) · cinematico-surreal · claro: 7.71 / 5.00 (negro) · cinematico-surreal · claro + grano: 7.71 / 5.00 (negro) · cinematico-surreal · oscuro: 6.74 / 5.01 (blanco) · cinematico-surreal · oscuro + grano: 6.05 / 4.56 (blanco) · fricode · claro: 11.04 / 7.91 (negro) · fricode · claro + grano: 10.93 / 7.85 (negro) · fricode · oscuro: 8.45 / 6.13 (blanco) · fricode · oscuro + grano: 7.46 / 5.49 (blanco)",
+      "datos": {
+        "tabla": {
+          "corporativo-azul · claro": {
+            "principal": 7.57,
+            "secundario": 4.9,
+            "peorFondo": {
+              "principal": "negro",
+              "secundario": "negro"
+            }
+          },
+          "corporativo-azul · claro + grano": {
+            "principal": 7.48,
+            "secundario": 4.87,
+            "peorFondo": {
+              "principal": "negro",
+              "secundario": "negro"
+            }
+          },
+          "corporativo-azul · oscuro": {
+            "principal": 7.02,
+            "secundario": 5.2,
+            "peorFondo": {
+              "principal": "blanco",
+              "secundario": "blanco"
+            }
+          },
+          "corporativo-azul · oscuro + grano": {
+            "principal": 6.3,
+            "secundario": 4.74,
+            "peorFondo": {
+              "principal": "blanco",
+              "secundario": "blanco"
+            }
+          },
+          "lujo-editorial · claro": {
+            "principal": 8.48,
+            "secundario": 5.45,
+            "peorFondo": {
+              "principal": "negro",
+              "secundario": "negro"
+            }
+          },
+          "lujo-editorial · claro + grano": {
+            "principal": 8.39,
+            "secundario": 5.41,
+            "peorFondo": {
+              "principal": "negro",
+              "secundario": "negro"
+            }
+          },
+          "lujo-editorial · oscuro": {
+            "principal": 6.75,
+            "secundario": 5.01,
+            "peorFondo": {
+              "principal": "blanco",
+              "secundario": "blanco"
+            }
+          },
+          "lujo-editorial · oscuro + grano": {
+            "principal": 5.96,
+            "secundario": 4.55,
+            "peorFondo": {
+              "principal": "blanco",
+              "secundario": "blanco"
+            }
+          },
+          "aventura-bento · claro": {
+            "principal": 9.65,
+            "secundario": 6.58,
+            "peorFondo": {
+              "principal": "negro",
+              "secundario": "negro"
+            }
+          },
+          "aventura-bento · claro + grano": {
+            "principal": 9.65,
+            "secundario": 6.58,
+            "peorFondo": {
+              "principal": "negro",
+              "secundario": "negro"
+            }
+          },
+          "aventura-bento · oscuro": {
+            "principal": 7.19,
+            "secundario": 5.31,
+            "peorFondo": {
+              "principal": "blanco",
+              "secundario": "blanco"
+            }
+          },
+          "aventura-bento · oscuro + grano": {
+            "principal": 6.44,
+            "secundario": 4.84,
+            "peorFondo": {
+              "principal": "blanco",
+              "secundario": "blanco"
+            }
+          },
+          "cinematico-surreal · claro": {
+            "principal": 7.71,
+            "secundario": 5,
+            "peorFondo": {
+              "principal": "negro",
+              "secundario": "negro"
+            }
+          },
+          "cinematico-surreal · claro + grano": {
+            "principal": 7.71,
+            "secundario": 5,
+            "peorFondo": {
+              "principal": "negro",
+              "secundario": "negro"
+            }
+          },
+          "cinematico-surreal · oscuro": {
+            "principal": 6.74,
+            "secundario": 5.01,
+            "peorFondo": {
+              "principal": "blanco",
+              "secundario": "blanco"
+            }
+          },
+          "cinematico-surreal · oscuro + grano": {
+            "principal": 6.05,
+            "secundario": 4.56,
+            "peorFondo": {
+              "principal": "blanco",
+              "secundario": "blanco"
+            }
+          },
+          "fricode · claro": {
+            "principal": 11.04,
+            "secundario": 7.91,
+            "peorFondo": {
+              "principal": "negro",
+              "secundario": "negro"
+            }
+          },
+          "fricode · claro + grano": {
+            "principal": 10.93,
+            "secundario": 7.85,
+            "peorFondo": {
+              "principal": "negro",
+              "secundario": "negro"
+            }
+          },
+          "fricode · oscuro": {
+            "principal": 8.45,
+            "secundario": 6.13,
+            "peorFondo": {
+              "principal": "blanco",
+              "secundario": "blanco"
+            }
+          },
+          "fricode · oscuro + grano": {
+            "principal": 7.46,
+            "secundario": 5.49,
+            "peorFondo": {
+              "principal": "blanco",
+              "secundario": "blanco"
+            }
+          }
+        }
+      }
+    },
+    {
+      "nombre": "Contraste en las escenas de la demo",
+      "estado": "ok",
+      "detalle": "91 textos sobre vidrio (titular, texto, antetítulo, marca, enlaces, etiquetas y rótulos de campos) a 1280 y 390 px, peor píxel de su fondo real. Peor por estilo: 1280px → corporativo-azul 5.09 («Planeación fiscal, gobierno »), lujo-editorial 6.61 («Habitaciones con terraza, co»), aventura-bento 7.37 («Aventura Bento · Expedicione»), cinematico-surreal 5.01 («Proyecto arquitectónico, int»), fricode 11.17 («Fricode · Software a la medi») · 390px → corporativo-azul 5.09 («Corporativo Azul · Despacho »), lujo-editorial 6.84 («Lujo Editorial · Hotel bouti»), aventura-bento 6.44 («Aventura Bento · Expedicione»), cinematico-surreal 5.44 («Cinemático Surreal · Estudio»), fricode 9.71 («Fricode · Software a la medi»)"
+    },
+    {
+      "nombre": "Tokens redefinidos dentro del vidrio",
+      "estado": "ok",
+      "detalle": "26 vidrios de la demo: --fc-ink, --fc-strong, --fc-accent y --fc-foco valen la tinta del vidrio y --fc-muted es la tinta al 80 %. 11 botones sólidos de la biblioteca dentro del vidrio dan ≥ 4.5:1 entre su texto y su relleno (sin tocar el módulo 14).",
+      "datos": {
+        "vidrios": [
+          {
+            "estilo": "corporativo-azul",
+            "tono": "oscuro",
+            "tinta": "rgb(255, 255, 255)",
+            "ink": "rgb(255, 255, 255)",
+            "strong": "rgb(255, 255, 255)",
+            "accent": "rgb(255, 255, 255)",
+            "foco": "rgb(255, 255, 255)",
+            "muted": "color(srgb 1 1 1 / 0.8)"
+          },
+          {
+            "estilo": "corporativo-azul",
+            "tono": "claro",
+            "tinta": "rgb(30, 42, 71)",
+            "ink": "rgb(30, 42, 71)",
+            "strong": "rgb(30, 42, 71)",
+            "accent": "rgb(30, 42, 71)",
+            "foco": "rgb(30, 42, 71)",
+            "muted": "color(srgb 0.117647 0.164706 0.278431 / 0.8)"
+          },
+          {
+            "estilo": "corporativo-azul",
+            "tono": "oscuro",
+            "tinta": "rgb(255, 255, 255)",
+            "ink": "rgb(255, 255, 255)",
+            "strong": "rgb(255, 255, 255)",
+            "accent": "rgb(255, 255, 255)",
+            "foco": "rgb(255, 255, 255)",
+            "muted": "color(srgb 1 1 1 / 0.8)"
+          },
+          {
+            "estilo": "corporativo-azul",
+            "tono": "oscuro",
+            "tinta": "rgb(255, 255, 255)",
+            "ink": "rgb(255, 255, 255)",
+            "strong": "rgb(255, 255, 255)",
+            "accent": "rgb(255, 255, 255)",
+            "foco": "rgb(255, 255, 255)",
+            "muted": "color(srgb 1 1 1 / 0.8)"
+          },
+          {
+            "estilo": "corporativo-azul",
+            "tono": "oscuro",
+            "tinta": "rgb(255, 255, 255)",
+            "ink": "rgb(255, 255, 255)",
+            "strong": "rgb(255, 255, 255)",
+            "accent": "rgb(255, 255, 255)",
+            "foco": "rgb(255, 255, 255)",
+            "muted": "color(srgb 1 1 1 / 0.8)"
+          },
+          {
+            "estilo": "lujo-editorial",
+            "tono": "claro",
+            "tinta": "rgb(28, 35, 38)",
+            "ink": "rgb(28, 35, 38)",
+            "strong": "rgb(28, 35, 38)",
+            "accent": "rgb(28, 35, 38)",
+            "foco": "rgb(28, 35, 38)",
+            "muted": "color(srgb 0.109804 0.137255 0.14902 / 0.8)"
+          },
+          {
+            "estilo": "lujo-editorial",
+            "tono": "claro",
+            "tinta": "rgb(28, 35, 38)",
+            "ink": "rgb(28, 35, 38)",
+            "strong": "rgb(28, 35, 38)",
+            "accent": "rgb(28, 35, 38)",
+            "foco": "rgb(28, 35, 38)",
+            "muted": "color(srgb 0.109804 0.137255 0.14902 / 0.8)"
+          },
+          {
+            "estilo": "lujo-editorial",
+            "tono": "oscuro",
+            "tinta": "rgb(243, 238, 231)",
+            "ink": "rgb(243, 238, 231)",
+            "strong": "rgb(243, 238, 231)",
+            "accent": "rgb(243, 238, 231)",
+            "foco": "rgb(243, 238, 231)",
+            "muted": "color(srgb 0.952941 0.933333 0.905882 / 0.8)"
+          },
+          {
+            "estilo": "lujo-editorial",
+            "tono": "oscuro",
+            "tinta": "rgb(243, 238, 231)",
+            "ink": "rgb(243, 238, 231)",
+            "strong": "rgb(243, 238, 231)",
+            "accent": "rgb(243, 238, 231)",
+            "foco": "rgb(243, 238, 231)",
+            "muted": "color(srgb 0.952941 0.933333 0.905882 / 0.8)"
+          },
+          {
+            "estilo": "lujo-editorial",
+            "tono": "oscuro",
+            "tinta": "rgb(243, 238, 231)",
+            "ink": "rgb(243, 238, 231)",
+            "strong": "rgb(243, 238, 231)",
+            "accent": "rgb(243, 238, 231)",
+            "foco": "rgb(243, 238, 231)",
+            "muted": "color(srgb 0.952941 0.933333 0.905882 / 0.8)"
+          },
+          {
+            "estilo": "lujo-editorial",
+            "tono": "claro",
+            "tinta": "rgb(28, 35, 38)",
+            "ink": "rgb(28, 35, 38)",
+            "strong": "rgb(28, 35, 38)",
+            "accent": "rgb(28, 35, 38)",
+            "foco": "rgb(28, 35, 38)",
+            "muted": "color(srgb 0.109804 0.137255 0.14902 / 0.8)"
+          },
+          {
+            "estilo": "aventura-bento",
+            "tono": "claro",
+            "tinta": "rgb(11, 15, 25)",
+            "ink": "rgb(11, 15, 25)",
+            "strong": "rgb(11, 15, 25)",
+            "accent": "rgb(11, 15, 25)",
+            "foco": "rgb(11, 15, 25)",
+            "muted": "color(srgb 0.0431373 0.0588235 0.0980392 / 0.8)"
+          },
+          {
+            "estilo": "aventura-bento",
+            "tono": "oscuro",
+            "tinta": "rgb(255, 255, 255)",
+            "ink": "rgb(255, 255, 255)",
+            "strong": "rgb(255, 255, 255)",
+            "accent": "rgb(255, 255, 255)",
+            "foco": "rgb(255, 255, 255)",
+            "muted": "color(srgb 1 1 1 / 0.8)"
+          },
+          {
+            "estilo": "aventura-bento",
+            "tono": "claro",
+            "tinta": "rgb(11, 15, 25)",
+            "ink": "rgb(11, 15, 25)",
+            "strong": "rgb(11, 15, 25)",
+            "accent": "rgb(11, 15, 25)",
+            "foco": "rgb(11, 15, 25)",
+            "muted": "color(srgb 0.0431373 0.0588235 0.0980392 / 0.8)"
+          },
+          {
+            "estilo": "aventura-bento",
+            "tono": "claro",
+            "tinta": "rgb(11, 15, 25)",
+            "ink": "rgb(11, 15, 25)",
+            "strong": "rgb(11, 15, 25)",
+            "accent": "rgb(11, 15, 25)",
+            "foco": "rgb(11, 15, 25)",
+            "muted": "color(srgb 0.0431373 0.0588235 0.0980392 / 0.8)"
+          },
+          {
+            "estilo": "aventura-bento",
+            "tono": "claro",
+            "tinta": "rgb(11, 15, 25)",
+            "ink": "rgb(11, 15, 25)",
+            "strong": "rgb(11, 15, 25)",
+            "accent": "rgb(11, 15, 25)",
+            "foco": "rgb(11, 15, 25)",
+            "muted": "color(srgb 0.0431373 0.0588235 0.0980392 / 0.8)"
+          },
+          {
+            "estilo": "cinematico-surreal",
+            "tono": "oscuro",
+            "tinta": "rgb(245, 245, 242)",
+            "ink": "rgb(245, 245, 242)",
+            "strong": "rgb(245, 245, 242)",
+            "accent": "rgb(245, 245, 242)",
+            "foco": "rgb(245, 245, 242)",
+            "muted": "color(srgb 0.960784 0.960784 0.94902 / 0.8)"
+          },
+          {
+            "estilo": "cinematico-surreal",
+            "tono": "oscuro",
+            "tinta": "rgb(245, 245, 242)",
+            "ink": "rgb(245, 245, 242)",
+            "strong": "rgb(245, 245, 242)",
+            "accent": "rgb(245, 245, 242)",
+            "foco": "rgb(245, 245, 242)",
+            "muted": "color(srgb 0.960784 0.960784 0.94902 / 0.8)"
+          },
+          {
+            "estilo": "cinematico-surreal",
+            "tono": "claro",
+            "tinta": "rgb(35, 39, 46)",
+            "ink": "rgb(35, 39, 46)",
+            "strong": "rgb(35, 39, 46)",
+            "accent": "rgb(35, 39, 46)",
+            "foco": "rgb(35, 39, 46)",
+            "muted": "color(srgb 0.137255 0.152941 0.180392 / 0.8)"
+          },
+          {
+            "estilo": "cinematico-surreal",
+            "tono": "claro",
+            "tinta": "rgb(35, 39, 46)",
+            "ink": "rgb(35, 39, 46)",
+            "strong": "rgb(35, 39, 46)",
+            "accent": "rgb(35, 39, 46)",
+            "foco": "rgb(35, 39, 46)",
+            "muted": "color(srgb 0.137255 0.152941 0.180392 / 0.8)"
+          },
+          {
+            "estilo": "cinematico-surreal",
+            "tono": "claro",
+            "tinta": "rgb(35, 39, 46)",
+            "ink": "rgb(35, 39, 46)",
+            "strong": "rgb(35, 39, 46)",
+            "accent": "rgb(35, 39, 46)",
+            "foco": "rgb(35, 39, 46)",
+            "muted": "color(srgb 0.137255 0.152941 0.180392 / 0.8)"
+          },
+          {
+            "estilo": "fricode",
+            "tono": "oscuro",
+            "tinta": "rgb(255, 255, 255)",
+            "ink": "rgb(255, 255, 255)",
+            "strong": "rgb(255, 255, 255)",
+            "accent": "rgb(255, 255, 255)",
+            "foco": "rgb(255, 255, 255)",
+            "muted": "color(srgb 1 1 1 / 0.8)"
+          },
+          {
+            "estilo": "fricode",
+            "tono": "oscuro",
+            "tinta": "rgb(255, 255, 255)",
+            "ink": "rgb(255, 255, 255)",
+            "strong": "rgb(255, 255, 255)",
+            "accent": "rgb(255, 255, 255)",
+            "foco": "rgb(255, 255, 255)",
+            "muted": "color(srgb 1 1 1 / 0.8)"
+          },
+          {
+            "estilo": "fricode",
+            "tono": "claro",
+            "tinta": "rgb(2, 2, 2)",
+            "ink": "rgb(2, 2, 2)",
+            "strong": "rgb(2, 2, 2)",
+            "accent": "rgb(2, 2, 2)",
+            "foco": "rgb(2, 2, 2)",
+            "muted": "color(srgb 0.00784314 0.00784314 0.00784314 / 0.8)"
+          },
+          {
+            "estilo": "fricode",
+            "tono": "claro",
+            "tinta": "rgb(2, 2, 2)",
+            "ink": "rgb(2, 2, 2)",
+            "strong": "rgb(2, 2, 2)",
+            "accent": "rgb(2, 2, 2)",
+            "foco": "rgb(2, 2, 2)",
+            "muted": "color(srgb 0.00784314 0.00784314 0.00784314 / 0.8)"
+          },
+          {
+            "estilo": "fricode",
+            "tono": "claro",
+            "tinta": "rgb(2, 2, 2)",
+            "ink": "rgb(2, 2, 2)",
+            "strong": "rgb(2, 2, 2)",
+            "accent": "rgb(2, 2, 2)",
+            "foco": "rgb(2, 2, 2)",
+            "muted": "color(srgb 0.00784314 0.00784314 0.00784314 / 0.8)"
+          }
+        ],
+        "botones": [
+          {
+            "estilo": "corporativo-azul",
+            "texto": "Contacto",
+            "solido": true,
+            "color": "rgb(11, 13, 16)",
+            "relleno": "rgb(255, 255, 255)"
+          },
+          {
+            "estilo": "corporativo-azul",
+            "texto": "Agendar reunión",
+            "solido": true,
+            "color": "rgb(255, 255, 255)",
+            "relleno": "rgb(30, 42, 71)"
+          },
+          {
+            "estilo": "corporativo-azul",
+            "texto": "Ver servicios",
+            "solido": false,
+            "color": "rgb(30, 42, 71)",
+            "relleno": "rgb(30, 42, 71)"
+          },
+          {
+            "estilo": "lujo-editorial",
+            "texto": "Reservar",
+            "solido": true,
+            "color": "rgb(255, 255, 255)",
+            "relleno": "rgb(28, 35, 38)"
+          },
+          {
+            "estilo": "lujo-editorial",
+            "texto": "Ver habitaciones",
+            "solido": true,
+            "color": "rgb(255, 255, 255)",
+            "relleno": "rgb(28, 35, 38)"
+          },
+          {
+            "estilo": "lujo-editorial",
+            "texto": "Conocer el spa",
+            "solido": false,
+            "color": "rgb(28, 35, 38)",
+            "relleno": "rgb(28, 35, 38)"
+          },
+          {
+            "estilo": "lujo-editorial",
+            "texto": "Ver disponibilidad",
+            "solido": true,
+            "color": "rgb(255, 255, 255)",
+            "relleno": "rgb(28, 35, 38)"
+          },
+          {
+            "estilo": "aventura-bento",
+            "texto": "Reservar",
+            "solido": true,
+            "color": "rgb(255, 255, 255)",
+            "relleno": "rgb(11, 15, 25)"
+          },
+          {
+            "estilo": "aventura-bento",
+            "texto": "Ver rutas",
+            "solido": true,
+            "color": "rgb(11, 13, 16)",
+            "relleno": "rgb(255, 255, 255)"
+          },
+          {
+            "estilo": "aventura-bento",
+            "texto": "Hablar con un guía",
+            "solido": false,
+            "color": "rgb(255, 255, 255)",
+            "relleno": "rgb(255, 255, 255)"
+          },
+          {
+            "estilo": "cinematico-surreal",
+            "texto": "Escribir",
+            "solido": true,
+            "color": "rgb(11, 13, 16)",
+            "relleno": "rgb(245, 245, 242)"
+          },
+          {
+            "estilo": "cinematico-surreal",
+            "texto": "Ver proyectos",
+            "solido": true,
+            "color": "rgb(11, 13, 16)",
+            "relleno": "rgb(245, 245, 242)"
+          },
+          {
+            "estilo": "cinematico-surreal",
+            "texto": "Conocer el estudio",
+            "solido": false,
+            "color": "rgb(245, 245, 242)",
+            "relleno": "rgb(245, 245, 242)"
+          },
+          {
+            "estilo": "fricode",
+            "texto": "Cotizar",
+            "solido": true,
+            "color": "rgb(11, 13, 16)",
+            "relleno": "rgb(255, 255, 255)"
+          },
+          {
+            "estilo": "fricode",
+            "texto": "Cotizar proyecto",
+            "solido": true,
+            "color": "rgb(11, 13, 16)",
+            "relleno": "rgb(255, 255, 255)"
+          },
+          {
+            "estilo": "fricode",
+            "texto": "Ver proyectos",
+            "solido": false,
+            "color": "rgb(255, 255, 255)",
+            "relleno": "rgb(255, 255, 255)"
+          }
+        ]
+      }
+    },
+    {
+      "nombre": "Respaldos de accesibilidad",
+      "estado": "ok",
+      "detalle": "transparencia reducida: 100 vidrios opacos, sin desenfoque y sin grano · contraste alto: 100 vidrios opacos, sin desenfoque y sin grano · colores forzados: 100 vidrios con borde sólido en CanvasText · Sin soporte de backdrop-filter (@supports): no se puede emular en Chromium; no probado aquí"
+    },
+    {
+      "nombre": "Objetivos táctiles del contenido",
+      "estado": "ok",
+      "detalle": "19 objetivos dentro del vidrio a 390 px táctil, todos ≥ 44 × 44 px (los enlaces de la navegación se ocultan en móvil)."
+    },
+    {
+      "nombre": "Expansión del adaptador HTML",
+      "estado": "ok",
+      "detalle": "Elementos <fc-vidrio> que quedan tras cargar: 0 (26 vidrios generados). Uno añadido después también se expande a aside.fc-vidrio con sus 2 hijos."
+    },
+    {
+      "nombre": "Hojas de revisión",
+      "estado": "ok",
+      "detalle": "Generadas: revision/corporativo-azul.png, revision/lujo-editorial.png, revision/aventura-bento.png, revision/cinematico-surreal.png, revision/fricode.png",
+      "datos": {
+        "hojas": [
+          "revision/corporativo-azul.png",
+          "revision/lujo-editorial.png",
+          "revision/aventura-bento.png",
+          "revision/cinematico-surreal.png",
+          "revision/fricode.png"
+        ]
+      }
+    },
+    {
+      "nombre": "Movimiento reducido",
+      "estado": "ok",
+      "detalle": "26 elementos: 0 se desplazaron con el puntero; duración máxima de transición/animación 120.00 ms (límite 200 ms)"
+    },
+    {
+      "nombre": "Rendimiento",
+      "estado": "ok",
+      "detalle": "Interacción de 3 s. CPU 1×: 60.0 fps / p95 16.7 ms / 0 long tasks. CPU 4× (gama baja simulada), 3 corridas: 60.0 fps / p95 16.7 ms / 0 long tasks · 60.0 fps / p95 16.7 ms / 0 long tasks · 59.7 fps / p95 16.7 ms / 0 long tasks. Criterio: mediana ≥55 fps y long tasks en ≤1 de 3 corridas.",
+      "datos": {
+        "normal": {
+          "fps": 60.00398736174082,
+          "p95": 16.700000000000273,
+          "largos": 0,
+          "frames": 186
+        },
+        "lentos": [
+          {
+            "fps": 60.00190482237531,
+            "p95": 16.700000000000273,
+            "largos": 0,
+            "frames": 189
+          },
+          {
+            "fps": 60.00503916663997,
+            "p95": 16.700000000000728,
+            "largos": 0,
+            "frames": 191
+          },
+          {
+            "fps": 59.68735196589294,
+            "p95": 16.700000000000273,
+            "largos": 0,
+            "frames": 189
+          }
+        ]
+      }
+    },
+    {
+      "nombre": "Paridad HTML / React",
+      "estado": "ok",
+      "detalle": "26 elementos: 0 con marcado distinto; diferencia de píxeles a 1280 px por intento: 0.000 %"
+    },
+    {
+      "nombre": "Peso",
+      "estado": "ok",
+      "detalle": "JS por entrada (incluye el núcleo que importa): core 1.54 KB · html 1.79 KB · react 2.06 KB — máx. 2.06 / 3 KB · CSS 0.99 / 2 KB (gzip; React no incluido, es dependencia externa)",
+      "datos": {
+        "rutas": {
+          "core": 1.54296875,
+          "html": 1.7890625,
+          "react": 2.0595703125
+        },
+        "css": 0.98828125
+      }
+    },
+    {
+      "nombre": "Archivo único (artefacto)",
+      "estado": "ok",
+      "detalle": "181.6 KB, sin archivos locales; 26 elementos renderizados; consola limpia y estilos aplicados"
+    },
+    {
+      "nombre": "Contrato público",
+      "estado": "ok",
+      "detalle": "api.json coincide con el paquete construido (v0.1.0); CHANGELOG con entrada para 0.1.0"
+    },
+    {
+      "nombre": "Navegadores",
+      "estado": "no ejecutado",
+      "detalle": "Chromium: ejecutado (todas las pruebas anteriores) · Firefox: no ejecutado (navegador no instalado en este entorno) · WebKit: no ejecutado (navegador no instalado en este entorno)"
+    },
+    {
+      "nombre": "Evaluación visual",
+      "estado": "pendiente",
+      "detalle": "Director: media 4.00/5 (Fidelidad visual 4, Iluminación 4, Profundidad 4, Suavidad de animaciones 4, Consistencia tipográfica 4, Composición 4, Responsive 4, UX 4). Falta la aprobación visual del usuario.",
+      "datos": {
+        "registrada": true,
+        "media": 4,
+        "puntajes": {
+          "Fidelidad visual": 4,
+          "Iluminación": 4,
+          "Profundidad": 4,
+          "Suavidad de animaciones": 4,
+          "Consistencia tipográfica": 4,
+          "Composición": 4,
+          "Responsive": 4,
+          "UX": 4
+        },
+        "usuario": null
+      }
+    },
+    {
+      "nombre": "Estado declarado",
+      "estado": "ok",
+      "detalle": "\"En revisión visual\" respaldado por la evidencia (máximo alcanzable hoy: \"En revisión visual\")",
+      "datos": {
+        "declarado": "En revisión visual",
+        "valido": true,
+        "faltantes": [],
+        "maximo": "En revisión visual"
+      }
+    }
+  ]
+}

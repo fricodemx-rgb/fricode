@@ -1,0 +1,19 @@
+{
+  "id": "02",
+  "nombre": "Glassmorphism",
+  "version": "0.1.0",
+  "estado": "En revisión visual",
+  "descripcion": "Vidrio con mesura, legible siempre: un contenedor translúcido que desenfoca lo que tiene detrás, en dos tonos por estilo (claro y oscuro) con la opacidad mínima calculada para el peor fondo. Dentro del vidrio se redefinen los tokens (texto, líneas, botones, campos y foco), así que los componentes de la biblioteca se adaptan solos. Formas tarjeta, píldora, control y recta; grano y sombra opcionales; respaldos sin backdrop-filter, con transparencia reducida, contraste alto y colores forzados. Un núcleo; adaptadores HTML (<fc-vidrio>, que se expande a HTML semántico) y React (<Vidrio>).",
+  "produccion": [],
+  "qa": {
+    "selector": ".fc-vidrio",
+    "paginas": { "html": "demo.html", "react": "demo-react.html", "revision": "revision.html" },
+    "revisionPropia": true,
+    "presupuestoKb": { "js": 3, "css": 2 },
+    "noAplica": {
+      "Clic en deshabilitado": "El vidrio es un contenedor: no tiene estado deshabilitado. Los botones y campos que lleva dentro tienen su propia QA (módulos 14 y 19).",
+      "Objetivos táctiles": "El vidrio no es interactivo; los objetivos táctiles son del contenido (botones, enlaces y campos), medidos en sus módulos. La prueba propia «Objetivos táctiles del contenido» mide los de la demo dentro del vidrio.",
+      "Estados interactivos": "El vidrio no tiene hover, foco ni presión. Lo sustituyen las pruebas propias: contraste medido con píxeles sobre fondos difíciles, tokens redefinidos dentro del vidrio y respaldos de accesibilidad."
+    }
+  }
+}

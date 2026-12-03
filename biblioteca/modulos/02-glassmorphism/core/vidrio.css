@@ -1,0 +1,106 @@
+/* ──────────────────────────────────────────────────────────────────────────────
+   Glassmorphism · núcleo de estilos (sin dependencias). Lee solo variables --fc-*.
+   Concepto: "vidrio con mesura, legible siempre".
+
+   Tokens del estilo (tokens/semantica.json):
+     --fc-vidrio-claro / --fc-vidrio-claro-tinta     tinte del vidrio claro y su texto
+     --fc-vidrio-oscuro / --fc-vidrio-oscuro-tinta   tinte del vidrio oscuro y su texto
+     --fc-vidrio-filtro                              backdrop-filter del estilo (desenfoque + saturación)
+   La opacidad de los tintes está calculada para el PEOR fondo (negro detrás del claro, blanco detrás
+   del oscuro): con ella, el texto y el texto secundario mantienen AA. La QA lo mide con píxeles.
+
+   Variables propias (personalizables):
+     --fc-vidrio-fondo   tinte en uso   ·   --fc-vidrio-tinta   texto en uso
+     --fc-vidrio-borde   borde de 1 px  ·   --fc-vidrio-filo    filo de luz superior
+   ────────────────────────────────────────────────────────────────────────────── */
+
+.fc-vidrio {
+  position: relative;
+  isolation: isolate; /* el grano (z-index −1) queda sobre el tinte y bajo el contenido */
+  min-width: 0;
+  color: var(--fc-vidrio-tinta);
+  background-color: var(--fc-vidrio-fondo);
+  border: 1px solid var(--fc-vidrio-borde);
+  box-shadow: inset 0 1px 0 var(--fc-vidrio-filo);
+  -webkit-backdrop-filter: var(--fc-vidrio-filtro, blur(14px));
+  backdrop-filter: var(--fc-vidrio-filtro, blur(14px));
+}
+
+/* ── Tonos: tinte + tokens redefinidos para todo lo que va dentro ───────── */
+.fc-vidrio--claro {
+  --fc-vidrio-fondo: var(--fc-vidrio-claro);
+  --fc-vidrio-tinta: var(--fc-vidrio-claro-tinta);
+  --fc-vidrio-borde: rgba(255, 255, 255, 0.55);
+  --fc-vidrio-filo: rgba(255, 255, 255, 0.7);
+  --fc-on-strong: #FFFFFF;
+  --fc-on-accent: #FFFFFF;
+  --fc-campo: rgba(255, 255, 255, 0.5);
+  --fc-error: #7F1A12;
+}
+.fc-vidrio--oscuro {
+  --fc-vidrio-fondo: var(--fc-vidrio-oscuro);
+  --fc-vidrio-tinta: var(--fc-vidrio-oscuro-tinta);
+  --fc-vidrio-borde: rgba(255, 255, 255, 0.14);
+  --fc-vidrio-filo: rgba(255, 255, 255, 0.12);
+  --fc-on-strong: #0B0D10;
+  --fc-on-accent: #0B0D10;
+  --fc-campo: rgba(255, 255, 255, 0.06);
+  --fc-error: #FFC4BB;
+}
+.fc-vidrio--claro,
+.fc-vidrio--oscuro {
+  --fc-ink: var(--fc-vidrio-tinta);
+  /* Texto secundario: la tinta al 80 %. Más claro no aguanta el peor fondo (medido en la QA). */
+  --fc-muted: color-mix(in srgb, var(--fc-vidrio-tinta) 80%, transparent);
+  --fc-line: color-mix(in srgb, var(--fc-vidrio-tinta) 18%, transparent);
+  --fc-line-control: color-mix(in srgb, var(--fc-vidrio-tinta) 55%, transparent);
+  --fc-strong: var(--fc-vidrio-tinta);
+  --fc-accent: var(--fc-vidrio-tinta);
+  --fc-foco: var(--fc-vidrio-tinta);
+}
+
+/* ── Formas ─────────────────────────────────────────────────────────────── */
+.fc-vidrio--tarjeta { border-radius: var(--fc-radius-card); }
+.fc-vidrio--pildora { border-radius: 999px; }
+.fc-vidrio--control { border-radius: var(--fc-radius-control); }
+.fc-vidrio--recta { border-radius: 0; }
+
+/* ── Relleno ────────────────────────────────────────────────────────────── */
+.fc-vidrio--relleno-ninguno { padding: 0; }
+.fc-vidrio--relleno-compacto { padding: 0.625rem 1rem; }
+.fc-vidrio--relleno-normal { padding: clamp(1rem, 2.5vw, 1.5rem); }
+.fc-vidrio--relleno-amplio { padding: clamp(1.5rem, 4vw, 2.75rem); }
+.fc-vidrio--pildora.fc-vidrio--relleno-compacto { padding-inline: 1.25rem; }
+
+/* ── Elevación ──────────────────────────────────────────────────────────── */
+.fc-vidrio--sombra { box-shadow: inset 0 1px 0 var(--fc-vidrio-filo), 0 24px 48px -24px rgba(0, 0, 0, 0.35); }
+
+/* ── Grano: ruido SVG (feTurbulence) al 7 %, sobre el tinte y bajo el contenido ── */
+.fc-vidrio--grano::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0.07;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 1.4 -0.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+/* ── Respaldos ──────────────────────────────────────────────────────────── */
+/* Sin backdrop-filter, el vidrio translúcido sin desenfoque deja ver los detalles: casi opaco. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .fc-vidrio--claro { --fc-vidrio-fondo: color-mix(in srgb, var(--fc-vidrio-claro) 8%, rgba(255, 255, 255, 0.94)); }
+  .fc-vidrio--oscuro { --fc-vidrio-fondo: color-mix(in srgb, var(--fc-vidrio-oscuro) 8%, rgba(12, 14, 18, 0.94)); }
+}
+/* Quien pide menos transparencia o más contraste recibe un panel sólido con borde visible. */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .fc-vidrio { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .fc-vidrio--claro { --fc-vidrio-fondo: #FFFFFF; --fc-vidrio-borde: color-mix(in srgb, var(--fc-vidrio-tinta) 45%, transparent); }
+  .fc-vidrio--oscuro { --fc-vidrio-fondo: #0E1014; --fc-vidrio-borde: color-mix(in srgb, var(--fc-vidrio-tinta) 45%, transparent); }
+  .fc-vidrio--grano::before { display: none; }
+}
+/* Colores forzados (alto contraste de Windows): el sistema pone fondo y texto; el borde conserva la forma. */
+@media (forced-colors: active) {
+  .fc-vidrio { border-color: CanvasText; }
+}

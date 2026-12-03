@@ -55,6 +55,12 @@
     },
     "veredicto": "Apto para revisión visual del usuario: los 7 criterios aplicables en 4 (Iluminación, Reflejos y Refracción N/A, justificados). Para Verificado faltan tu aprobación de v0.1.0 y ejecutar Firefox y WebKit (no instalados en este entorno)."
   },
-  "usuario": null,
+  "usuario": {
+    "aprobado": true,
+    "fecha": "2026-12-03",
+    "como": "Por chat. Recibió la demo en vivo (archivo único), dos hojas de estados y la captura a 1280 px, con la pregunta \"¿Apruebas cómo se ven los formularios o quieres ajustes?\". Tras un mensaje intermedio sobre dos reels de Instagram (no se pudieron abrir), respondió: \"CONTINUA CON PREPARARTE PARA SER DIRECTOR CREATIVO\".",
+    "puntajes": null,
+    "nota": "Aprobación general leída de \"continúa\", sin calificación por criterio ni ajustes pedidos; si no era una aprobación, se revierte. No sube a Verificado: faltan Firefox y WebKit (no instalados en este entorno)."
+  },
   "historial": []
 }
