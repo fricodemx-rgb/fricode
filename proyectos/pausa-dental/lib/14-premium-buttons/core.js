@@ -1,0 +1,1 @@
+export { r as ICONOS, i as PROPIEDADES, a as TIPOS, o as VARIANTES, t as aplicarMagnetico, s as describirBoton, n as iniciarMagnetico, c as normalizarProps, l as propsDesdeAtributos } from "./core-B-8lUzCd.js";

@@ -1,0 +1,27 @@
+[
+ {
+  "check": "copy-fact",
+  "target": "h1#hero-h",
+  "reason": "El brief no da ningún dato (precio, dirección, horario, cifras) y la regla del estudio prohíbe inventarlos; el dato duro entra cuando el consultorio lo dé."
+ },
+ {
+  "check": "copy-headings",
+  "target": "h2#trat-h",
+  "reason": "Falso positivo de idioma: el léxico del revisor es inglés; «Tratamientos», «Preguntas» y los demás títulos son sustantivos de sección en español."
+ },
+ {
+  "check": "no-visual",
+  "target": "section#preguntas",
+  "reason": "Es el FAQ: sections.md permite una sección de preguntas sin foto, y no está junto a la otra sección sin foto (el formulario)."
+ },
+ {
+  "check": "no-visual",
+  "target": "section#cita",
+  "reason": "Es el formulario de cita: sections.md permite el booking-form sin foto, y no está junto a la otra sección sin foto (el FAQ)."
+ },
+ {
+  "check": "section-air",
+  "target": "section#consultorio",
+  "reason": "Sus dos marcos son fotos pendientes del cliente (regla del estudio: solo sus imágenes); el revisor no cuenta un hueco vacío como contenido. Se resuelve al llegar equipo.jpg y recepcion.jpg."
+ }
+]

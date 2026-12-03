@@ -1,150 +1,228 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-type="service" data-radius="soft" data-buttons="block" data-motion>
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pausa · Odontología sin prisas (ejemplo)</title>
-<meta name="description" content="Página de ejemplo de un consultorio dental: dinos qué te pasa y te explicamos qué va a pasar en tu primera cita.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pausa: consultorio dental para adultos y niños</title>
+<meta name="description" content="Limpieza, resinas, endodoncia, ortodoncia e implantes. En la primera cita te damos por escrito las opciones y su costo antes de empezar.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pausa: consultorio dental para adultos y niños">
+<meta property="og:description" content="En la primera cita te damos por escrito las opciones y su costo antes de empezar.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#eeecea">
+<!-- <link rel="canonical" href="https://[dominio del consultorio]/"> pendiente: el dominio real -->
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..700&display=swap">
-<link rel="stylesheet" href="../../biblioteca/versiones/14-premium-buttons/0.2.0/estilos.css">
-<link rel="stylesheet" href="../../biblioteca/versiones/15-responsive-layouts/0.1.0/estilos.css">
-<link rel="stylesheet" href="../../biblioteca/versiones/19-forms/0.1.0/estilos.css">
-<link rel="stylesheet" href="./estilo.css">
-<link rel="stylesheet" href="./fotos.css">
-<script type="module" src="./main.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&family=Libre+Franklin:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<!-- Biblioteca del estudio, versiones fijas: 14 Botones 0.2.0, 02 Vidrio 0.1.0 (Borrador), 19 Formularios 0.1.0 -->
+<link rel="stylesheet" href="lib/14-premium-buttons/estilos.css">
+<link rel="stylesheet" href="lib/02-glassmorphism/estilos.css">
+<link rel="stylesheet" href="lib/19-forms/estilos.css">
+<style>
+:root {
+  --p-bg: #eeecea; --p-surface: #e4e1dd; --p-ink: #333231; --p-muted: #625f5b;
+  --p-accent: #5c6b54; --p-accent-ink: #ffffff; --p-action: #5c6b54; --p-action-ink: #ffffff;
+  --p-inv-bg: #333231; --p-inv-surface: #3e3d3c; --p-inv-ink: #eeecea; --p-inv-muted: #adaba9;
+  --p-inv-accent: #eeecea; --p-inv-accent-ink: #333231; --p-inv-action: #eeecea; --p-inv-action-ink: #333231;
+  --font-display: "Source Serif 4", Georgia, serif;
+  --font-text: "Libre Franklin", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.02em;
+  --display-tracking-xl: -0.026em;
+}
+</style>
+<link rel="stylesheet" href="pagina.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js"><link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/pinned-chapters/moment.js"><link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
 </head>
-<body data-estilo="pausa">
-<a class="saltar" href="#contenido">Saltar al contenido</a>
-
-<aside class="aviso-demo" aria-label="Aviso">Página de ejemplo hecha por el estudio Fricode. No es un consultorio real: no pidas cita aquí.</aside>
-
-<header class="nav">
-  <a class="marca" href="#">Pausa <span class="marca__giro">odontología</span></a>
-  <nav class="menu" aria-label="Principal">
-    <a href="#primera-cita">Tu primera cita</a>
-    <a href="#tratamientos">Tratamientos</a>
-    <a href="#consultorio">El consultorio</a>
-  </nav>
-  <fc-boton variante="solido" icono="ninguno" href="#cita">Pedir cita</fc-boton>
+<body>
+<!-- Plan (design-taste-frontend 2.5.1)
+     1 kind: service (consultorio dental) · se vende: consultas y tratamientos dentales · acción: Pedir cita
+     2 deal: hero split (repartido sin fotos: no hay fotos del cliente todavía; el primer reparto con --has photo dio
+       photo y se descartó por eso) · paleta three-stones: piedra clara y verde oliva, los tonos de un consultorio de
+       superficies lisas y plantas, sin el azul de hospital · tipo source-serif (la primera, hanken, falló
+       hero-lines: el h1 de prueba de 45 caracteres ocupaba 4 líneas) · nav-split sin panel (no hay fotos para sus
+       tarjetas) · footer-columns · close-type · ritmo surface-pairs · botones block · marca ring
+       moments: word-highlight en #antes (la frase que distingue al consultorio se enciende al leerla);
+       pinned-chapters en #primera-cita (los cuatro pasos de la primera cita, uno a la vez junto a su foto).
+       picture-develops y photo-chapters salieron del reparto: piden fotos y aún no hay.
+     Biblioteca del estudio: botones (14), vidrio en la tarjeta flotante del hero (02) y formulario de cita (19).
+     Imágenes: solo las del cliente (imagenes/dental/); sin ellas, cada hueco dice «Imagen pendiente». -->
+<header class="nav nav--split">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Saltar al contenido</a>
+    <nav class="nav__links" aria-label="Principal">
+      <div class="nav__item"><a class="nav__link" href="#tratamientos">Tratamientos</a></div>
+      <div class="nav__item"><a class="nav__link" href="#primera-cita">Primera cita</a></div>
+      <div class="nav__item"><a class="nav__link" href="#consultorio">Consultorio</a></div>
+      <div class="nav__item"><a class="nav__link" href="#preguntas">Preguntas</a></div>
+    </nav>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="ring" aria-hidden="true"></span>Pausa</a>
+    <div class="nav__actions">
+      <fc-boton variante="solido" icono="ninguno" href="#cita">Pedir cita</fc-boton>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menú"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
 </header>
 
-<main id="contenido">
-  <!-- Hero: la pregunta es el hero. Elegir una respuesta explica la primera cita y prepara el formulario. -->
-  <section class="hero" aria-labelledby="t-hero">
-    <div class="hero__texto">
-      <h1 id="t-hero">¿Qué te trae al dentista?</h1>
-      <p class="hero__bajada">Elige lo que más se parece a lo que te pasa y te contamos qué haremos en tu primera cita.</p>
-
-      <div class="motivos" role="group" aria-label="Motivo de la consulta">
-        <button class="motivo" type="button" aria-pressed="true" data-motivo="dolor">Me duele una muela</button>
-        <button class="motivo" type="button" aria-pressed="false" data-motivo="revision">Toca revisión y limpieza</button>
-        <button class="motivo" type="button" aria-pressed="false" data-motivo="roto">Se me rompió un diente</button>
-        <button class="motivo" type="button" aria-pressed="false" data-motivo="estetica">Quiero mejorar mi sonrisa</button>
-        <button class="motivo" type="button" aria-pressed="false" data-motivo="ninos">Es para mi hija o hijo</button>
-      </div>
-
-      <div class="respuesta" aria-live="polite">
-        <div class="respuesta__cuerpo">
-          <h2 class="respuesta__titulo" id="t-respuesta">Primero quitamos el dolor</h2>
-          <p class="respuesta__texto" id="r-texto">Revisamos la muela, tomamos una radiografía si hace falta y buscamos la causa. Antes de hacer cualquier tratamiento te explicamos las opciones y lo que cuesta cada una.</p>
+<main id="top">
+  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <h1 id="hero-h">Consultorio dental para adultos y niños</h1>
+        <p class="hero__lead">Limpieza, resinas, endodoncia, ortodoncia e implantes. En la primera cita revisamos, te explicamos qué encontramos y te damos el costo por escrito antes de empezar.</p>
+        <div class="btn-row">
+          <fc-boton variante="solido" icono="ninguno" href="#cita">Pedir cita</fc-boton>
+          <fc-boton variante="fantasma" icono="ninguno" href="#tratamientos">Ver tratamientos</fc-boton>
         </div>
-        <fc-boton variante="solido" icono="ninguno" href="#cita" clase="respuesta__accion">Pedir cita para esto</fc-boton>
       </div>
-    </div>
-    <div class="foto hero__foto" data-foto="consultorio" role="img" aria-label="Sala de tratamiento del consultorio"></div>
+      <div class="hero__media span-6 start-7">
+        <div class="hueco" data-foto="consultorio" role="img" aria-label="Sala de tratamiento con el sillón y luz natural"></div>
+        <fc-vidrio tono="claro" forma="tarjeta" relleno="normal" clase="ly-float flotante">
+          <div class="ly-float__row"><span>Primera cita</span><span>Adultos y niños</span></div>
+          <div class="ly-float__title">Revisión, diagnóstico y presupuesto por escrito</div>
+        </fc-vidrio>
+      </div>
+    </div></div>
   </section>
 
-  <!-- Tu primera cita: aquí la numeración sí es información (es una secuencia real). -->
-  <fc-seccion id="primera-cita" titulado-por="t-cita1">
-    <div class="cabeza">
-      <h2 id="t-cita1" class="h2">Tu primera cita, paso a paso</h2>
-      <p class="texto">Sin sorpresas: sabes qué va a pasar antes de sentarte en el sillón.</p>
-    </div>
-    <ol class="pasos">
-      <li><span class="pasos__n" aria-hidden="true">1</span><h3>Nos cuentas qué te pasa</h3><p>Desde cuándo, qué te molesta y si algo te da miedo. Si te pones nervioso, dilo: vamos a tu ritmo.</p></li>
-      <li><span class="pasos__n" aria-hidden="true">2</span><h3>Revisamos</h3><p>Exploración de dientes y encías, y radiografía solo si hace falta para ver lo que no se ve a simple vista.</p></li>
-      <li><span class="pasos__n" aria-hidden="true">3</span><h3>Te explicamos las opciones</h3><p>Qué encontramos, qué se puede hacer y cuánto cuesta cada opción, por escrito.</p></li>
-      <li><span class="pasos__n" aria-hidden="true">4</span><h3>Tú decides</h3><p>Puedes empezar ese mismo día o llevarte el plan a casa y pensarlo.</p></li>
-    </ol>
-  </fc-seccion>
-
-  <!-- Tratamientos: lista tipográfica con <details>, no tarjetas. -->
-  <fc-seccion id="tratamientos" titulado-por="t-trat" clase="tratamientos">
-    <fc-dividido proporcion="4:8" alinear="inicio">
-      <div class="cabeza cabeza--fija">
-        <h2 id="t-trat" class="h2">Tratamientos</h2>
-        <p class="texto">Qué es cada uno, en palabras simples. Ábrelos para leer más.</p>
+  <!-- El selector de motivos: la idea de la primera versión. Al elegir, cambia la respuesta y el motivo del formulario. -->
+  <section class="section ground-surface" id="motivos" aria-labelledby="motivos-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5 stack-6">
+        <div class="section-head">
+          <h2 id="motivos-h">Motivos de consulta</h2>
+          <p>Elige lo que más se parece a lo que te pasa y te decimos qué hacemos en la primera cita.</p>
+        </div>
+        <div class="motivos" role="group" aria-label="Motivo de la consulta">
+          <button class="motivo" type="button" aria-pressed="true" data-motivo="dolor">Me duele una muela</button>
+          <button class="motivo" type="button" aria-pressed="false" data-motivo="revision">Toca revisión y limpieza</button>
+          <button class="motivo" type="button" aria-pressed="false" data-motivo="roto">Se me rompió un diente</button>
+          <button class="motivo" type="button" aria-pressed="false" data-motivo="estetica">Quiero mejorar mi sonrisa</button>
+          <button class="motivo" type="button" aria-pressed="false" data-motivo="ninos">Es para mi hija o hijo</button>
+        </div>
       </div>
-      <div class="lista">
-        <details name="trat">
-          <summary>Limpieza dental</summary>
-          <p>Quitamos el sarro y la placa que el cepillo no alcanza y pulimos los dientes. Es la base para prevenir caries y problemas de encías.</p>
-        </details>
-        <details name="trat">
-          <summary>Resinas (empastes)</summary>
-          <p>Cuando hay una caries, retiramos la parte dañada y rellenamos con resina del color de tu diente.</p>
-        </details>
-        <details name="trat">
-          <summary>Endodoncia</summary>
-          <p>Si la caries llegó al nervio, limpiamos el interior del diente y lo sellamos. Así se salva el diente en lugar de sacarlo.</p>
-        </details>
-        <details name="trat">
-          <summary>Extracciones y muelas del juicio</summary>
-          <p>Cuando un diente ya no se puede salvar o una muela del juicio da problemas, la retiramos con anestesia local.</p>
-        </details>
-        <details name="trat">
-          <summary>Coronas y puentes</summary>
-          <p>Una corona cubre y protege un diente muy dañado; un puente reemplaza uno que falta apoyándose en los de al lado.</p>
-        </details>
-        <details name="trat">
-          <summary>Implantes</summary>
-          <p>Un tornillo de titanio en el hueso hace de raíz para un diente nuevo. Es la opción más parecida a un diente propio.</p>
-        </details>
-        <details name="trat">
-          <summary>Ortodoncia y alineadores</summary>
-          <p>Brackets o alineadores transparentes para acomodar los dientes y mejorar la mordida.</p>
-        </details>
-        <details name="trat">
-          <summary>Blanqueamiento</summary>
-          <p>Aclara el tono de los dientes con un gel que se aplica en el consultorio o en casa con guardas a tu medida.</p>
-        </details>
-        <details name="trat">
-          <summary>Dentista para niñas y niños</summary>
-          <p>Revisiones, selladores y flúor para cuidar los dientes de leche y los primeros permanentes, sin prisas y explicándoles todo.</p>
-        </details>
-      </div>
-    </fc-dividido>
-  </fc-seccion>
-
-  <!-- El consultorio: fotos del usuario y opiniones reales (pendientes). -->
-  <fc-seccion id="consultorio" titulado-por="t-cons">
-    <div class="cabeza">
-      <h2 id="t-cons" class="h2">El consultorio</h2>
-      <p class="texto">Conoce a quien te va a atender antes de llegar.</p>
-    </div>
-    <div class="galeria">
-      <div class="foto galeria__a" data-foto="equipo" role="img" aria-label="La doctora o el doctor y su equipo"></div>
-      <div class="foto galeria__b" data-foto="recepcion" role="img" aria-label="Sala de espera"></div>
-      <div class="opiniones">
-        <h3>Opiniones de pacientes</h3>
-        <p>Aquí van reseñas reales, con permiso de cada paciente. No ponemos opiniones inventadas.</p>
-        <p class="pendiente">Dato pendiente: reseñas del consultorio</p>
+      <div class="span-6 start-7 respuesta" aria-live="polite">
+        <div class="respuesta__foto"><div class="hueco" id="r-foto" data-foto="motivo-dolor" role="img" aria-label="Paciente con dolor de muela en revisión"></div></div>
+        <p class="respuesta__etiqueta">En tu primera cita</p>
+        <p class="respuesta__titulo" id="r-titulo">Primero quitamos el dolor</p>
+        <p class="respuesta__texto" id="r-texto">Revisamos la muela, tomamos una radiografía si hace falta y buscamos la causa. Antes de cualquier tratamiento te explicamos las opciones y lo que cuesta cada una.</p>
+        <fc-boton variante="enlace" icono="flecha" href="#cita">Pedir cita con este motivo</fc-boton>
       </div>
     </div>
-  </fc-seccion>
+  </section>
 
-  <!-- Pedir cita: formulario del módulo 19. El motivo llega elegido desde el hero. -->
-  <fc-seccion id="cita" titulado-por="t-form" clase="cita">
-    <fc-dividido proporcion="5:7" alinear="inicio">
-      <div class="cabeza cabeza--fija">
-        <h2 id="t-form" class="h2">Pedir cita</h2>
-        <p class="texto">Déjanos tus datos y te llamamos para acordar el día. Si te duele mucho, dilo en el comentario y buscamos un espacio lo antes posible.</p>
-        <p class="urgencia">¿Es urgente? Llama directo: <span class="pendiente">Dato pendiente: teléfono</span></p>
+  <section class="section ground-surface" id="tratamientos" aria-labelledby="trat-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5">
+        <div class="section-head">
+          <h2 id="trat-h">Tratamientos</h2>
+          <p>Lo que hacemos, en palabras simples.</p>
+        </div>
+        <ul class="rows">
+          <li><span class="rows__name">Limpieza dental<small>Quitamos el sarro que el cepillo no alcanza</small></span></li>
+          <li><span class="rows__name">Resinas<small>Rellenamos la caries con material del color del diente</small></span></li>
+          <li><span class="rows__name">Endodoncia<small>Limpiamos el nervio para salvar el diente</small></span></li>
+          <li><span class="rows__name">Extracciones y muelas del juicio<small>Con anestesia local, cuando ya no se puede salvar</small></span></li>
+          <li><span class="rows__name">Coronas e implantes<small>Cubren un diente dañado o reponen uno que falta</small></span></li>
+          <li><span class="rows__name">Ortodoncia y alineadores<small>Brackets o alineadores para acomodar los dientes</small></span></li>
+          <li><span class="rows__name">Dentista para niñas y niños<small>Revisiones, selladores y flúor sin prisas</small></span></li>
+        </ul>
       </div>
-      <div class="cita__tarjeta">
-        <fc-formulario titulado-por="t-form" id="formulario">
+      <div class="span-6 start-7 frame frame--photo marco-trat">
+        <div class="hueco" data-foto="tratamiento" role="img" aria-label="La dentista trabajando con un paciente en el sillón"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section statement" id="antes" data-moment="word-highlight" aria-labelledby="antes-h">
+    <div class="wrap">
+      <h2 class="t-label" id="antes-h">Antes de empezar</h2>
+      <div class="mo-wh__text" role="group">En la primera cita revisamos tu boca, te decimos qué encontramos y te damos por escrito cada opción con <strong>lo que cuesta</strong>. Nada se hace hasta que tú lo decides.</div>
+    </div>
+  </section>
+
+  <section class="section" id="primera-cita" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="pc-h">
+    <div class="wrap mo-pc__grid">
+      <div class="mo-pc__text">
+        <h2 id="pc-h">Cómo es tu primera cita</h2>
+        <ol class="mo-pc__steps">
+          <li class="mo-pc__step">
+            <h3>Nos cuentas qué te pasa</h3>
+            <p>Desde cuándo, qué te molesta y si algo te da miedo. Si te pones nervioso, lo decimos y vamos a tu ritmo.</p>
+            <figure class="mo-pc__visual"><div class="hueco" data-foto="paso-llegada" role="img" aria-label="La recepción del consultorio al llegar"></div></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Revisamos dientes y encías</h3>
+            <p>Exploración completa y radiografía solo si hace falta para ver lo que no se ve a simple vista.</p>
+            <figure class="mo-pc__visual"><div class="hueco" data-foto="paso-revision" role="img" aria-label="La revisión en el sillón"></div></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Te explicamos las opciones</h3>
+            <p>Qué encontramos, qué se puede hacer y cuánto cuesta cada opción, por escrito.</p>
+            <figure class="mo-pc__visual"><div class="hueco" data-foto="paso-plan" role="img" aria-label="La dentista explica el plan al paciente"></div></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Tú decides cuándo empezar</h3>
+            <p>Puedes empezar ese mismo día o llevarte el plan a casa y pensarlo.</p>
+            <figure class="mo-pc__visual"><div class="hueco" data-foto="paso-tratamiento" role="img" aria-label="El paciente en tratamiento, tranquilo en el sillón"></div></figure>
+          </li>
+        </ol>
+      </div>
+      <div class="mo-pc__visuals frame"></div>
+    </div>
+  </section>
+
+  <section class="section" id="preguntas" aria-labelledby="faq-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5 stack-5">
+        <div class="section-head">
+          <h2 id="faq-h">Preguntas</h2>
+          <p>Lo que más nos preguntan antes de la primera cita.</p>
+        </div>
+        <a class="link" href="#cita">Pide cita y pregúntanos lo demás</a>
+      </div>
+      <div class="span-6 start-7 faq">
+        <div class="faq__item"><h3>¿Me va a doler?</h3><p>Usamos anestesia local en todo lo que pueda molestar y paramos cuando lo pidas.</p></div>
+        <div class="faq__item"><h3>¿Me dicen el costo antes de empezar?</h3><p>Sí. Te damos por escrito cada opción con su costo y no hacemos nada sin que lo aceptes.</p></div>
+        <div class="faq__item"><h3>¿Atienden a niñas y niños?</h3><p>Sí, desde los primeros dientes. Les explicamos todo y pueden ver y tocar antes de empezar.</p></div>
+        <div class="faq__item"><h3>¿Puedo ir solo a una limpieza?</h3><p>Sí. Pide cita con el motivo «revisión y limpieza» y te avisamos si vemos algo más.</p></div>
+        <div class="faq__item"><h3>¿Qué hago si tengo mucho dolor?</h3><p>Pide cita y escríbelo en el comentario: buscamos un espacio lo antes posible.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="consultorio" aria-labelledby="cons-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="cons-h">El consultorio y el equipo</h2>
+        <p>Conoce a quien te va a atender y dónde, antes de llegar.</p>
+      </div>
+      <div class="grid par">
+        <div class="span-6 frame frame--photo"><div class="hueco" data-foto="equipo" role="img" aria-label="La doctora o el doctor y su equipo"></div></div>
+        <div class="span-6 start-7 frame frame--photo"><div class="hueco" data-foto="recepcion" role="img" aria-label="La sala de espera"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="cita" aria-labelledby="cita-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5 section-head">
+        <h2 id="cita-h">Pedir cita</h2>
+        <p>Déjanos tu nombre, tu teléfono y el motivo. Te llamamos para acordar el día y la hora.</p>
+      </div>
+      <div class="span-6 start-7 cita__tarjeta">
+        <fc-formulario titulado-por="cita-h" id="formulario" accion="mailto:citas@pausa.example" metodo="post">
           <fc-campo nombre="nombre" etiqueta="Nombre" requerido autocompletar="name"></fc-campo>
           <fc-campo nombre="telefono" tipo="telefono" etiqueta="Teléfono" requerido ayuda="Te llamamos o escribimos por WhatsApp a este número."></fc-campo>
           <fc-campo nombre="motivo" tipo="lista" etiqueta="Motivo" requerido>
@@ -155,28 +233,52 @@
             <option value="ninos">Es para mi hija o hijo</option>
             <option value="otro">Otro motivo</option>
           </fc-campo>
-          <fc-opciones nombre="horario" etiqueta="¿Qué horario te acomoda?" requerido>
+          <fc-opciones nombre="horario" etiqueta="Horario" requerido>
             <option value="manana">Mañana</option>
             <option value="tarde">Tarde</option>
             <option value="igual">Me da igual</option>
           </fc-opciones>
-          <fc-campo nombre="comentario" tipo="area" etiqueta="Comentario" filas="3" marcador="Por ejemplo: me duele al tomar frío"></fc-campo>
+          <fc-campo nombre="comentario" tipo="area" etiqueta="Comentario" filas="2" marcador="Por ejemplo: me duele al tomar frío"></fc-campo>
           <div class="cita__acciones"><fc-boton variante="solido" icono="ninguno" tipo="submit">Pedir cita</fc-boton></div>
         </fc-formulario>
       </div>
-    </fc-dividido>
-  </fc-seccion>
+    </div>
+  </section>
 </main>
 
-<footer class="pie">
-  <div class="pie__marca">Pausa <span class="marca__giro">odontología</span></div>
-  <dl class="pie__datos">
-    <div><dt>Dirección</dt><dd class="pendiente">Dato pendiente</dd></div>
-    <div><dt>Teléfono y WhatsApp</dt><dd class="pendiente">Dato pendiente</dd></div>
-    <div><dt>Horario</dt><dd class="pendiente">Dato pendiente</dd></div>
-    <div><dt>Cédula profesional</dt><dd class="pendiente">Dato pendiente</dd></div>
-  </dl>
-  <p class="pie__nota" id="creditos"></p>
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Pide tu cita en Pausa</h2>
+        <p>Te llamamos para acordar el día y la hora.</p>
+      </div>
+      <fc-boton variante="solido" icono="flecha" href="#cita" clase="boton-xl">Pedir cita</fc-boton>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="ring" aria-hidden="true"></span>Pausa</a>
+          <p class="footer__lede">Consultorio dental para adultos y niños.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Tratamientos</h3><ul><li><a href="#tratamientos">Tratamientos</a></li><li><a href="#motivos">Motivos de consulta</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Primera cita</h3><ul><li><a href="#primera-cita">Cómo es</a></li><li><a href="#antes">Antes de empezar</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Consultorio</h3><ul><li><a href="#consultorio">El equipo</a></li><li><a href="#cita">Pedir cita</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Preguntas</h3><ul><li><a href="#preguntas">Preguntas</a></li><li><a href="#contact">Contacto</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Pausa odontología</span>
+        <div class="socials"></div>
+      </div>
+    </div>
+  </div>
 </footer>
+<script type="module" src="lib/14-premium-buttons/html.js"></script>
+<script type="module" src="lib/02-glassmorphism/html.js"></script>
+<script type="module" src="lib/19-forms/html.js"></script>
+<script type="module" src="pagina.js"></script>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
 </body>
 </html>

@@ -1,15 +1,15 @@
 {
-  "fecha": "2026-12-03T05:59:15.549Z",
+  "fecha": "2026-12-03T06:41:10.814Z",
   "pruebas": [
     {
       "nombre": "Consola limpia",
       "estado": "ok",
-      "detalle": "0 errores, 0 warnings, 0 peticiones fallidas en 4 anchos"
+      "detalle": "0 errores, 0 warnings, 0 peticiones fallidas en 390, 768, 1440 y 1920"
     },
     {
       "nombre": "Sin scroll horizontal",
       "estado": "ok",
-      "detalle": "390, 768, 1280 y 1920 px"
+      "detalle": "4 anchos"
     },
     {
       "nombre": "Accesibilidad (axe)",
@@ -17,34 +17,29 @@
       "detalle": "0 violaciones · 1 para revisión manual (color-contrast)"
     },
     {
-      "nombre": "Componentes expandidos",
+      "nombre": "Componentes de la biblioteca expandidos",
       "estado": "ok",
-      "detalle": "<fc-…> restantes: 0"
+      "detalle": "botones 6/6, vidrio con desenfoque en la tarjeta del hero 1/1, formulario: 5 campos y 0 etiquetas fc- sin expandir"
     },
     {
-      "nombre": "Selector del hero (teclado)",
+      "nombre": "Selector de motivos (teclado)",
       "estado": "ok",
-      "detalle": "aria-pressed: false,false,true,false,false; respuesta: «Vemos qué tan profundo es»; motivo en el formulario: roto; foco: solid"
+      "detalle": "aria-pressed false,false,true,false,false; «Vemos qué tan profundo es»; foto motivo-roto; motivo del formulario roto; foco solid"
     },
     {
-      "nombre": "Formulario",
+      "nombre": "Formulario: errores bajo cada campo",
       "estado": "ok",
-      "detalle": "vacío: 3 campos en error · completo: «Formulario completo. Esta es una página de ejemplo: la solicitud no se envió a ningún consultorio.»"
+      "detalle": "enviado vacío: 3 campos marcados con su error; con datos válidos envía a mailto:citas@pausa.example (dirección de prueba, .example)"
     },
     {
-      "nombre": "Imágenes del usuario",
+      "nombre": "Imágenes: solo del cliente",
       "estado": "ok",
-      "detalle": "3 de 3 huecos pendientes (consultorio: pendiente, equipo: pendiente, recepcion: pendiente); imágenes generadas en la página: 0"
+      "detalle": "9 huecos (consultorio:pendiente, motivo-roto:pendiente, tratamiento:pendiente, paso-llegada:pendiente, paso-revision:pendiente, paso-plan:pendiente, paso-tratamiento:pendiente, equipo:pendiente, recepcion:pendiente); imágenes generadas o de stock: 0"
     },
     {
       "nombre": "Movimiento reducido",
       "estado": "ok",
-      "detalle": "animaciones corriendo: 0; transición máxima en selector, respuesta y tratamientos: 0 ms; la respuesta cambia al instante («Una primera visita tranquila»)"
-    },
-    {
-      "nombre": "Rendimiento (scroll, CPU 4×)",
-      "estado": "ok",
-      "detalle": "60.4 fps de media, p95 16.8 ms por cuadro; archivo único de 63.8 KB sin fotos"
+      "detalle": "animaciones corriendo: 0; momentos: word-highlight: reduced, pinned-chapters: reduced; la respuesta cambia al instante"
     }
   ]
 }

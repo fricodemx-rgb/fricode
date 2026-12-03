@@ -1,0 +1,11 @@
+{
+ "page": "index.html",
+ "url": null,
+ "root": null,
+ "kind": "service",
+ "category": "consultorio dental",
+ "primary": "Pedir cita",
+ "rounds": 3,
+ "start": "2026-12-03T06:02:19.942Z",
+ "by": "gate.mjs --start"
+}

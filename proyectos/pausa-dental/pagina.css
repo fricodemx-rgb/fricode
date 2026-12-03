@@ -1,0 +1,152 @@
+/* Pausa v2 — CSS de página. Solo lo que el sistema de design-taste-frontend no trae:
+   el puente de tokens hacia la biblioteca del estudio, los huecos de imagen, el selector de motivos
+   y el tamaño de la tarjeta de cita. */
+
+/* Puente: los módulos de la biblioteca (14, 02, 19) leen --fc-*; aquí toman la paleta repartida. */
+:root {
+  --fc-ink: var(--p-ink);
+  --fc-muted: var(--p-muted);
+  --fc-accent: var(--p-accent);
+  --fc-on-accent: var(--p-accent-ink);
+  --fc-strong: var(--p-action);
+  --fc-on-strong: var(--p-action-ink);
+  --fc-line: rgba(51, 50, 49, 0.14);
+  --fc-line-control: rgba(51, 50, 49, 0.42);
+  --fc-campo: #FFFFFF;
+  --fc-error: #9A2B1C;
+  --fc-foco: var(--p-action);
+  --fc-font-display: var(--font-display);
+  --fc-font-text: var(--font-text);
+  --fc-radius-control: 2px;
+  --fc-radius-campo: 6px;
+  --fc-radius-card: var(--r-lg, 20px);
+  --fc-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --fc-dur: 0.15s;
+  --fc-sombra-hover: none;
+  --fc-lift: -1px;
+  --fc-glow: var(--p-accent);
+  --fc-luz: var(--p-surface);
+  /* Vidrio (02): tinte claro de la paleta; la opacidad de .78 aguanta el peor fondo (medido en la QA del módulo). */
+  --fc-vidrio-claro: rgba(238, 236, 234, 0.78);
+  --fc-vidrio-claro-tinta: var(--p-ink);
+  --fc-vidrio-oscuro: rgba(51, 50, 49, 0.78);
+  --fc-vidrio-oscuro-tinta: #FFFFFF;
+  --fc-vidrio-filtro: blur(14px) saturate(120%);
+}
+
+/* fc-boton a la altura de los botones repartidos (block: 48 px). */
+.fc-boton { min-height: var(--btn-h, 48px); }
+.btn-row { display: flex; flex-wrap: wrap; gap: var(--s-3); }
+@media (max-width: 639px) { .btn-row > fc-boton, .btn-row > .fc-boton { flex: 1 1 100%; } .btn-row .fc-boton { width: 100%; justify-content: center; } }
+.boton-xl { min-height: 72px; min-width: min(640px, 100%); font-size: 1.25rem; justify-content: space-between; }
+@media (max-width: 639px) { .boton-xl { min-height: 48px; width: 100%; font-size: 1.125rem; } }
+
+/* Huecos de imagen: regla del estudio. Solo fotos del cliente (imagenes/dental/<id>); mientras no llegan,
+   el hueco ocupa su marco y dice qué foto va. */
+.hueco {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 240px;
+  background: var(--p-surface) var(--foto, none) center / cover no-repeat;
+}
+.hueco::after {
+  content: 'Imagen pendiente · ' attr(aria-label);
+  position: absolute;
+  inset: var(--s-4);
+  display: grid;
+  place-items: center;
+  padding: var(--s-5);
+  border: 1.5px dashed rgba(51, 50, 49, 0.32);
+  border-radius: var(--r-md, 12px);
+  color: var(--p-muted);
+  font-size: var(--t-small, 14px);
+  line-height: 1.45;
+  text-align: center;
+}
+.hero__media > .hueco { position: absolute; inset: 0; border-radius: inherit; }
+.ground-surface .hueco { background-color: #D8D4CF; }
+.marco-trat { position: relative; min-height: 560px; overflow: hidden; }
+.marco-trat > .hueco { position: absolute; inset: 0; }
+.par .frame { aspect-ratio: 4 / 3; overflow: hidden; }
+.marco-lado { position: relative; aspect-ratio: 4 / 3; overflow: hidden; }
+.marco-lado > .hueco { position: absolute; inset: 0; min-height: 0; }
+[data-moment="pinned-chapters"] .mo-pc__visual > .hueco { aspect-ratio: 4 / 3; height: auto; }
+[data-moment="pinned-chapters"].is-live .mo-pc__visual > .hueco { height: 100%; aspect-ratio: auto; }
+[data-moment="pinned-chapters"]:not(.is-live) .mo-pc__visual > .hueco { max-height: 30svh; min-height: 160px; }
+
+.rows .rows__name small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-small); }
+
+/* Tarjeta flotante del hero: el vidrio de la biblioteca (02) sobre la foto. */
+.hero__media .flotante.ly-float { position: absolute; z-index: 2; width: 300px; padding: var(--s-5); }
+.flotante .ly-float__row { color: var(--p-muted); }
+
+/* Selector de motivos: el elemento propio de Pausa. */
+.motivos { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.motivo {
+  min-height: 48px;
+  padding: 0 var(--s-5);
+  border: 1px solid rgba(51, 50, 49, 0.3);
+  border-radius: 2px;
+  background: var(--p-bg);
+  color: var(--p-ink);
+  font: 500 var(--t-body, 16px)/1.2 var(--font-text);
+  cursor: pointer;
+  transition: background-color var(--m-in, 150ms) var(--ease), border-color var(--m-in, 150ms) var(--ease), color var(--m-in, 150ms) var(--ease);
+}
+@media (hover: hover) and (pointer: fine) { .motivo:hover:not([aria-pressed='true']) { border-color: var(--p-ink); } }
+.motivo[aria-pressed='true'] { background: var(--p-ink); border-color: var(--p-ink); color: var(--p-bg); }
+.respuesta {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--s-4);
+  min-height: 640px;
+  padding: var(--s-6);
+  border-radius: var(--r-lg, 20px);
+  background: var(--p-bg);
+}
+.respuesta__etiqueta { margin: 0; color: var(--p-muted); font-size: var(--t-label, 13px); font-weight: 500; }
+.respuesta__foto { position: relative; flex: 1 1 auto; min-height: 260px; margin-bottom: var(--s-3); border-radius: var(--r-md, 12px); overflow: hidden; }
+.respuesta__foto > .hueco { position: absolute; inset: 0; min-height: 0; }
+.respuesta__titulo { margin: 0; font-size: var(--t-h3, 28px); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); line-height: 1.15; }
+.respuesta__texto { margin: 0; max-width: 46ch; font-size: var(--t-lead, 20px); line-height: 1.5; }
+.respuesta.cambiando > :is(.respuesta__titulo, .respuesta__texto, .respuesta__foto) { opacity: 0; }
+.respuesta > :is(.respuesta__titulo, .respuesta__texto, .respuesta__foto) { transition: opacity 160ms var(--ease); }
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  /* tableta: la escena fija se ve como filas (moment.css); su sección sigue midiendo dos pantallas */
+  #primera-cita[data-moment="pinned-chapters"]:not(.is-live) { height: calc(2 * 100svh); }
+  .marco-trat { min-height: 360px; margin-top: var(--s-6); }
+  .par { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .par > .frame { grid-column: auto; }
+  #tratamientos { --h: 2; }
+  .respuesta { min-height: 440px; }
+  .cita__tarjeta { padding: var(--s-5); }
+  .cita__tarjeta .fc-formulario__campos { gap: var(--s-4); }
+}
+@media (max-width: 639px) {
+  #tratamientos { --hm: 2; }
+  #primera-cita[data-moment="pinned-chapters"]:not(.is-live) { height: auto; min-height: calc(2 * 100lvh); }
+  .respuesta__foto { min-height: 600px; }
+  [data-moment="pinned-chapters"]:not(.is-live) .mo-pc__visual > .hueco { aspect-ratio: 4 / 3; max-height: 30svh; min-height: 0; }
+}
+@media (max-width: 639px) { #motivos { --hm: 2; } .respuesta { min-height: 0; padding: var(--s-6); margin-top: var(--s-6); } }
+
+/* Cita: el formulario de la biblioteca (19) sobre el fondo alterno, como pide la receta booking-form. */
+.cita__tarjeta { padding: var(--s-7); border-radius: var(--r-lg, 20px); background: var(--p-surface); }
+.cita__tarjeta .fc-formulario__campos { gap: var(--s-5); }
+@media (max-width: 639px) { .cita__tarjeta { padding: var(--s-5); margin-top: var(--s-6); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .motivo, .respuesta > * { transition: none; }
+}
+
+/* word-highlight (kit): en reposo las palabras van a media tinta; con esta paleta eso daba 2.9:1. A 62 % llega a
+   más de 4.5:1 y el cambio a tinta completa se sigue viendo. (Se ajusta aquí: los archivos del kit no se tocan.) */
+#antes.mo-wh .mo-w { color: color-mix(in oklab, var(--ink) 62%, var(--bg)); }
+#antes.mo-wh .mo-w.is-on { color: var(--ink); }
+#antes.mo-wh strong .mo-w.is-on { color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { #antes.mo-wh .mo-w { color: var(--ink); } #antes.mo-wh strong .mo-w { color: var(--accent); } }
+.mo-wh__text { font-family: var(--font-display); }

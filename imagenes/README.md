@@ -22,6 +22,6 @@ Tamaño recomendado: `hero` de 2400 px de ancho como mínimo (horizontal); el re
 | `software` | Demo del módulo 02 · estilo Fricode | `hero` | Pendiente |
 | `tours-salinas` | Página de tours y reservas (dirección «Mapa vivo») | Catálogo completo en `imagenes/tours-salinas/README.md` | Pendiente de descarga (red bloqueada) |
 | `turismo-cdmx` | `proyectos/celeste-cdmx` | `bellas-artes` (hero), `centro-historico`, `xochimilco`, `coyoacan`, `chapultepec`, `roma-condesa`, `antropologia`, `angel` (uso de cada una en `proyectos/celeste-cdmx/fotos.json`) | Pendiente |
-| `dental` | `proyectos/pausa-dental` (página de ejemplo) | `consultorio` (hero), `equipo`, `recepcion` | Pendiente |
+| `dental` | `proyectos/pausa-dental` (página de ejemplo, v2) | `consultorio` (hero), `motivo-dolor`, `motivo-revision`, `motivo-roto`, `motivo-estetica`, `motivo-ninos`, `tratamiento`, `paso-llegada`, `paso-revision`, `paso-plan`, `paso-tratamiento`, `equipo`, `recepcion` (13) | Pendiente |
 
 Para el **vidrio** (módulo 02) conviene un `hero` con zonas claras y oscuras y algo de detalle detrás de donde va el texto: es lo que hace que el material se lea como vidrio.

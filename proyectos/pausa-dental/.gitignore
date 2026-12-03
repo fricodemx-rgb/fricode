@@ -1,0 +1,6 @@
+# Generado por las revisiones de design-taste-frontend: se vuelve a crear al correr los checks.
+.taste-skill/chrome*/
+.taste-skill/consistency/
+.taste-skill/gate/
+shots/
+qa/video/*.webm
