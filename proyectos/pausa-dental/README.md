@@ -45,6 +45,29 @@ QA: `node qa/run.mjs` (consola, 4 anchos, axe, componentes, teclado, formulario,
   reposo daba 2.9:1 y ahora pasa de 4.5:1; el kit ponía `aria-label` en un `<p>` y ahora va en un grupo.
 - **Evidencia:** `qa/capturas/` (390, 768, 1440, 1920) y `qa/video/recorrido.mp4` (34 s).
 
+## v2.1: más color y más movimiento (2026-12-03)
+Pedido: «busca imágenes de internet y agrégalas, pon más colores de acuerdo al nicho dental, animaciones».
+- **Fotos de internet: no se pudieron poner.** La red de la sesión rechaza Unsplash, Pexels, Wikimedia Commons y
+  Openverse (403 del proxy), y el entorno «fricode» tampoco los permite. Además, la regla de imágenes de `CLAUDE.md`
+  solo admite fotos del usuario; meter fotos de stock pide su permiso explícito para esta página.
+- **Color** (`start.mjs brand`): esmalte `#F3F8F6`, menta `#D9EEE7`, verde azulado `#0B7A68` (acción, marca),
+  petróleo `#0F2E2A` (tinta y banda oscura) y amarillo de marcador `#F6D46A` como segundo acento. El marcador solo va
+  de fondo, bajo tinta petróleo. Ritmo: menta en «Motivos» y «Tratamientos» más una banda oscura en «El presupuesto,
+  antes de empezar».
+- **Movimiento:** todo responde a algo, y nada sale solo al bajar la página fuera de los momentos repartidos.
+  - En la portada, la tarjeta de vidrio llega después de la foto.
+  - El motivo elegido se pinta de verde azulado, con un punto amarillo que entra y una pequeña presión al hacer clic.
+  - La respuesta cambia con un fundido y un desplazamiento corto.
+  - En la banda oscura, «lo que cuesta» se subraya con marcador cuando la lectura llega a esa frase.
+  - Las filas de «Tratamientos» se tiñen al pasar el puntero.
+  - Con movimiento reducido no se anima nada y se ve el estado final.
+- **Revisiones:**
+  - QA del estudio: 8 de 8.
+  - `copy-lint`: 0 FAIL.
+  - `consistency` a 1440: siguen los FAIL de las fotos que faltan (`no-visual` en «Preguntas» y «Cita»,
+    `section-air` en «El consultorio»), más `copy-fact` en el h1, que ya tenía su excepción en la v2.
+  - El `gate` no se volvió a correr: la v2 ya cerró su construcción.
+
 ## Imágenes que pide (`imagenes/dental/`, 13)
 | Archivo | Sección | Qué conviene |
 |---|---|---|

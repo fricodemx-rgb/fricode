@@ -10,8 +10,8 @@
   --fc-on-accent: var(--p-accent-ink);
   --fc-strong: var(--p-action);
   --fc-on-strong: var(--p-action-ink);
-  --fc-line: rgba(51, 50, 49, 0.14);
-  --fc-line-control: rgba(51, 50, 49, 0.42);
+  --fc-line: rgba(15, 46, 42, 0.14);
+  --fc-line-control: rgba(15, 46, 42, 0.42);
   --fc-campo: #FFFFFF;
   --fc-error: #9A2B1C;
   --fc-foco: var(--p-action);
@@ -27,11 +27,13 @@
   --fc-glow: var(--p-accent);
   --fc-luz: var(--p-surface);
   /* Vidrio (02): tinte claro de la paleta; la opacidad de .78 aguanta el peor fondo (medido en la QA del módulo). */
-  --fc-vidrio-claro: rgba(238, 236, 234, 0.78);
+  --fc-vidrio-claro: rgba(243, 248, 246, 0.78);
   --fc-vidrio-claro-tinta: var(--p-ink);
-  --fc-vidrio-oscuro: rgba(51, 50, 49, 0.78);
+  --fc-vidrio-oscuro: rgba(15, 46, 42, 0.78);
   --fc-vidrio-oscuro-tinta: #FFFFFF;
   --fc-vidrio-filtro: blur(14px) saturate(120%);
+  /* Segundo acento (v2.1): amarillo de marcador. Solo como fondo bajo tinta petróleo (12:1), nunca como texto. */
+  --marcador: #F6D46A;
 }
 
 /* fc-boton a la altura de los botones repartidos (block: 48 px). */
@@ -57,7 +59,7 @@
   display: grid;
   place-items: center;
   padding: var(--s-5);
-  border: 1.5px dashed rgba(51, 50, 49, 0.32);
+  border: 1.5px dashed rgba(11, 122, 104, 0.38);
   border-radius: var(--r-md, 12px);
   color: var(--p-muted);
   font-size: var(--t-small, 14px);
@@ -65,7 +67,7 @@
   text-align: center;
 }
 .hero__media > .hueco { position: absolute; inset: 0; border-radius: inherit; }
-.ground-surface .hueco { background-color: #D8D4CF; }
+.ground-surface .hueco { background-color: #C2E4D8; }
 .marco-trat { position: relative; min-height: 560px; overflow: hidden; }
 .marco-trat > .hueco { position: absolute; inset: 0; }
 .par .frame { aspect-ratio: 4 / 3; overflow: hidden; }
@@ -86,7 +88,7 @@
 .motivo {
   min-height: 48px;
   padding: 0 var(--s-5);
-  border: 1px solid rgba(51, 50, 49, 0.3);
+  border: 1px solid rgba(15, 46, 42, 0.3);
   border-radius: 2px;
   background: var(--p-bg);
   color: var(--p-ink);
@@ -150,3 +152,56 @@
 #antes.mo-wh strong .mo-w.is-on { color: var(--accent); }
 @media (prefers-reduced-motion: reduce) { #antes.mo-wh .mo-w { color: var(--ink); } #antes.mo-wh strong .mo-w { color: var(--accent); } }
 .mo-wh__text { font-family: var(--font-display); }
+
+/* ——— v2.1: más color y más movimiento, siempre como respuesta a algo ——— */
+
+/* La marca y los acentos en verde azulado. */
+.nav__logo .mark { color: var(--p-accent); }
+.hueco { background-image: var(--foto, linear-gradient(160deg, #E4F3EE, #D2EBE3)); }
+.ground-surface .hueco { background-image: var(--foto, linear-gradient(160deg, #CBE8DE, #B9DFD2)); }
+
+/* Selector de motivos: la opción elegida en verde azulado, con un punto de marcador que entra al elegirla. */
+.motivo { display: inline-flex; align-items: center; gap: var(--s-2); transition-property: background-color, border-color, color, transform; }
+.motivo::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--marcador); transform: scale(0); margin-left: -16px; transition: transform 220ms cubic-bezier(.3, 1.6, .5, 1), margin 220ms var(--ease); }
+.motivo[aria-pressed='true'] { background: var(--p-accent); border-color: var(--p-accent); color: var(--p-accent-ink); }
+.motivo[aria-pressed='true']::before { transform: scale(1); margin-left: 0; }
+.motivo:active { transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine) { .motivo:hover:not([aria-pressed='true']) { border-color: var(--p-accent); background: #fff; } }
+/* La respuesta cambia: la foto se asienta (escala) y el texto entra desde abajo, 160 + 320 ms. */
+.respuesta.cambiando .respuesta__foto { transform: scale(0.985); }
+.respuesta.cambiando > :is(.respuesta__titulo, .respuesta__texto) { transform: translateY(6px); }
+.respuesta > :is(.respuesta__titulo, .respuesta__texto, .respuesta__foto) { transition: opacity 320ms var(--ease), transform 320ms var(--ease); }
+.respuesta__etiqueta { display: inline-flex; align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: var(--marcador); color: var(--p-ink); }
+
+/* Hero: la tarjeta de vidrio llega después de la foto (una sola vez, dentro de la entrada de ~1.1 s). */
+@keyframes pausa-tarjeta { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.m-enter:not(.m-enter-done) .hero .flotante { animation: pausa-tarjeta 480ms 560ms var(--ease) both; }
+.flotante .ly-float__row span:first-child { padding: 2px 8px; border-radius: 999px; background: var(--marcador); color: var(--p-ink); }
+
+/* Banda oscura (#antes): la frase se enciende y «lo que cuesta» se subraya con marcador. */
+#antes.mo-wh strong { padding: 0 0.12em; border-radius: 4px; background: linear-gradient(var(--marcador), var(--marcador)) no-repeat 0 100% / 0% 100%; transition: background-size 520ms cubic-bezier(.6, 0, .2, 1); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+#antes.mo-wh strong:has(.mo-w.is-on) { background-size: 100% 100%; }
+#antes.mo-wh strong:has(.mo-w.is-on) .mo-w { color: var(--p-ink); }
+#antes .t-label { color: var(--marcador); }
+
+/* Primera cita: el paso activo en verde azulado. */
+[data-moment="pinned-chapters"].is-live .mo-pc__step.is-on { border-left-color: var(--p-accent); }
+
+/* Tratamientos: cada fila responde al puntero con un tinte. */
+@media (hover: hover) and (pointer: fine) {
+  #tratamientos .rows > li { transition: background-color 160ms var(--ease), padding 160ms var(--ease); border-radius: 6px; }
+  #tratamientos .rows > li:hover { background: rgba(243, 248, 246, 0.7); padding-inline: var(--s-3); }
+}
+
+/* Cierre: el botón grande en verde azulado (ya lo es por --p-action); la línea en petróleo. */
+
+@media (prefers-reduced-motion: reduce) {
+  .motivo::before, .respuesta > *, #tratamientos .rows > li { transition: none; }
+  .respuesta.cambiando .respuesta__foto, .respuesta.cambiando > * { transform: none; }
+  .m-enter:not(.m-enter-done) .hero .flotante { animation: none; }
+  #antes.mo-wh strong { background-size: 100% 100%; transition: none; }
+  #antes.mo-wh strong .mo-w { color: var(--p-ink); }
+}
+
+/* Banda oscura: la frase al centro de su pantalla, no pegada arriba. */
+#antes { display: grid; align-content: center; }

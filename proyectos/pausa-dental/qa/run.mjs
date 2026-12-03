@@ -119,7 +119,7 @@ r('Sin scroll horizontal', !scroll.length, scroll.length ? scroll.join(', ') : '
   await bajar(await y('#cita'), 1000); await p.waitForTimeout(900);
   await bajar(await p.evaluate(() => document.documentElement.scrollHeight - innerHeight), 1200); await p.waitForTimeout(1200);
   await ctx.close();
-  const webm = readdirSync(join(aqui, 'video')).filter((f) => f.endsWith('.webm')).map((f) => join(aqui, 'video', f)).pop();
+  const webm = readdirSync(join(aqui, 'video')).filter((f) => f.endsWith('.webm') && f !== 'recorrido.webm').map((f) => join(aqui, 'video', f)).pop();
   renameSync(webm, join(aqui, 'video', 'recorrido.webm'));
 }
 await b.close();

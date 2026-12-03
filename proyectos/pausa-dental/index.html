@@ -11,7 +11,7 @@
 <meta property="og:image" content="share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#eeecea">
+<meta name="theme-color" content="#f3f8f6">
 <!-- <link rel="canonical" href="https://[dominio del consultorio]/"> pendiente: el dominio real -->
 <meta name="site-kind" content="other">
 <meta name="page-type" content="service">
@@ -28,10 +28,10 @@
 <link rel="stylesheet" href="lib/19-forms/estilos.css">
 <style>
 :root {
-  --p-bg: #eeecea; --p-surface: #e4e1dd; --p-ink: #333231; --p-muted: #625f5b;
-  --p-accent: #5c6b54; --p-accent-ink: #ffffff; --p-action: #5c6b54; --p-action-ink: #ffffff;
-  --p-inv-bg: #333231; --p-inv-surface: #3e3d3c; --p-inv-ink: #eeecea; --p-inv-muted: #adaba9;
-  --p-inv-accent: #eeecea; --p-inv-accent-ink: #333231; --p-inv-action: #eeecea; --p-inv-action-ink: #333231;
+  --p-bg: #f3f8f6; --p-surface: #d9eee7; --p-ink: #0f2e2a; --p-muted: #44605a;
+  --p-accent: #0b7a68; --p-accent-ink: #f3f8f6; --p-action: #0b7a68; --p-action-ink: #f3f8f6;
+  --p-inv-bg: #0f2e2a; --p-inv-surface: #1e3a36; --p-inv-ink: #f3f8f6; --p-inv-muted: #96a5a2;
+  --p-inv-accent: #f3f8f6; --p-inv-accent-ink: #0f2e2a; --p-inv-action: #f3f8f6; --p-inv-action-ink: #0f2e2a;
   --font-display: "Source Serif 4", Georgia, serif;
   --font-text: "Libre Franklin", system-ui, sans-serif;
   --display-weight: 400;
@@ -49,10 +49,12 @@
 <!-- Plan (design-taste-frontend 2.5.1)
      1 kind: service (consultorio dental) · se vende: consultas y tratamientos dentales · acción: Pedir cita
      2 deal: hero split (repartido sin fotos: no hay fotos del cliente todavía; el primer reparto con --has photo dio
-       photo y se descartó por eso) · paleta three-stones: piedra clara y verde oliva, los tonos de un consultorio de
-       superficies lisas y plantas, sin el azul de hospital · tipo source-serif (la primera, hanken, falló
+       photo y se descartó por eso) · paleta de marca (start.mjs brand, v2.1, pedida por el usuario: «más colores de
+       acuerdo al nicho dental»): esmalte #F3F8F6, menta #D9EEE7, verde azulado #0B7A68 y petróleo #0F2E2A, con un
+       amarillo de marcador #F6D46A como segundo acento; el verde azulado es del mundo dental sin el azul de hospital
+       (antes: three-stones, piedra y oliva) · tipo source-serif (la primera, hanken, falló
        hero-lines: el h1 de prueba de 45 caracteres ocupaba 4 líneas) · nav-split sin panel (no hay fotos para sus
-       tarjetas) · footer-columns · close-type · ritmo surface-pairs · botones block · marca ring
+       tarjetas) · footer-columns · close-type · ritmo surface-pairs + una banda oscura (#antes, v2.1) · botones block · marca ring
        moments: word-highlight en #antes (la frase que distingue al consultorio se enciende al leerla);
        pinned-chapters en #primera-cita (los cuatro pasos de la primera cita, uno a la vez junto a su foto).
        picture-develops y photo-chapters salieron del reparto: piden fotos y aún no hay.
@@ -145,9 +147,9 @@
     </div>
   </section>
 
-  <section class="section statement" id="antes" data-moment="word-highlight" aria-labelledby="antes-h">
+  <section class="section statement ground-inverse" id="antes" data-moment="word-highlight" aria-labelledby="antes-h">
     <div class="wrap">
-      <h2 class="t-label" id="antes-h">Antes de empezar</h2>
+      <h2 class="t-label" id="antes-h">El presupuesto, antes de empezar</h2>
       <div class="mo-wh__text" role="group">En la primera cita revisamos tu boca, te decimos qué encontramos y te damos por escrito cada opción con <strong>lo que cuesta</strong>. Nada se hace hasta que tú lo decides.</div>
     </div>
   </section>
