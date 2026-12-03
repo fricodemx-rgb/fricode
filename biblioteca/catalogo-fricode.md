@@ -13,8 +13,8 @@ Cada categoría vive en `https://fricode.com.mx/estilos#<id>`. El CSS o la ficha
 | 01 | Botones (`botones`) | 14 Premium Buttons | 0 → 1 | Parcial: *Contorno que se llena* ≈ `fantasma`, *Flecha que avanza* ≈ `enlace`, *Brillo magnético* ≈ `magnetico` |
 | 02 | Navbars (`navbars`) | 11 Premium Navigation | 2 | — |
 | 03 | Tarjetas (`tarjetas`) | 13 Interactive Cards | 2 | — |
-| 04 | Formularios (`formularios`) | **Nuevo: Formularios** (propuesta: módulo 19) | 1 | — |
-| 05 | Galerías (`galerias`) | **Nuevo: Galerías** (propuesta: módulo 20) | 2 | — |
+| 04 | Formularios (`formularios`) | 19 Forms | 1 | — |
+| 05 | Galerías (`galerias`) | 20 Galleries | 2 | — |
 | 06 | Preguntas (`preguntas`) | 18 Luxury UI Components (acordeón) | 3 | — |
 | 07 | Scroll (`efectos`) | 05 Scroll Interactions + 06 Typography Animations | 2 | — |
 | 08 | Contacto flotante (`contacto-flotante`) | 18 Luxury UI Components | 3 | — |
@@ -28,7 +28,7 @@ Cada categoría vive en `https://fricode.com.mx/estilos#<id>`. El CSS o la ficha
 | 16 | Fondos (`fondos`) | 16 Background Effects | 1 / 5 | — |
 | 17 | Asistente (`asistente`) | 18 Luxury UI Components | 3 | — |
 
-**Recomendación:** Formularios y Galerías no caben bien en ningún módulo actual y son de uso diario en los nichos del usuario (reservas, tours, inmobiliaria). Propongo agregarlos como módulos 19 y 20 del roadmap. Esto queda pendiente de tu decisión: no se cambió `lab/plan.ts`.
+**Decisión (2026-12-03):** Formularios y Galerías entran al roadmap como módulos **19 Forms** (Etapa 1) y **20 Galleries** (Etapa 2), aprobados por el usuario. Son de uso diario en sus nichos (reservas, tours, inmobiliaria).
 
 ## Las 170 variantes
 

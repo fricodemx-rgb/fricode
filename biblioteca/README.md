@@ -149,7 +149,7 @@ La QA técnica no aprueba un componente por sí sola. Son tres capas:
 
 **Línea base visual ≠ aprobación estética.** `npm run qa:aprobar` fija las capturas actuales como referencia de **regresión** (detecta cambios no intencionales). La aprobación estética es tuya y queda en `evaluacion.json → usuario`.
 
-## 7. Los 18 módulos
+## 7. Los 20 módulos
 
 | # | Módulo | Etapa | Estado |
 |---|---|---|---|
@@ -171,6 +171,8 @@ La QA técnica no aprueba un componente por sí sola. Son tres capas:
 | 16 | Background Effects | 1 (CSS) / 5 (WebGL) | Pendiente |
 | 17 | Dashboard Components | 6 | Pendiente |
 | 18 | Luxury UI Components | 3 | Pendiente |
+| 19 | Forms (formularios: campos, validación, pasos) · añadido el 2026-12-03 | 1 | Pendiente |
+| 20 | Galleries (rejillas, carruseles, antes/después) · añadido el 2026-12-03 | 2 | Pendiente |
 
 ## 8. Uso diario
 
@@ -202,8 +204,8 @@ Cada etapa termina con una **página piloto** que combina sus módulos, para pro
 | Etapa | Objetivo | Módulos | Aprendizaje y técnica clave | Piloto |
 |---|---|---|---|---|
 | **0. Cimientos** ✔ aprobada (2026-12-03) | Infraestructura | Lab, tokens, núcleo + adaptadores, QA, versionado, estados, evaluación visual · primer componente: 14 Buttons | Vite + TS, Playwright, axe-core, medición de fps, Web Animations API | El Lab funcionando con el botón premium |
-| **1. Fundamentos sin dependencias** · en curso | Dominar CSS moderno | 14 Buttons (cierre) · 02 Glassmorphism · 03 Neumorphism · 15 Layouts · 16 Backgrounds (CSS) | `clamp()`, container queries, scroll-driven animations, `@property`, grano con SVG | Landing estática premium |
-| **2. Motion** | Coreografía con GSAP | 04 GSAP · 05 Scroll · 06 Typography · 07 Cursor · 11 Navigation · 12 Hero · 13 Cards | Timelines, ScrollTrigger, SplitText, Lenis, magnetismo | Página narrativa con scroll storytelling |
+| **1. Fundamentos sin dependencias** · en curso | Dominar CSS moderno | 14 Buttons (cierre) · 16 Backgrounds (CSS) · 15 Layouts · 19 Forms · 02 Glassmorphism · 03 Neumorphism | `clamp()`, container queries, scroll-driven animations, `@property`, grano con SVG | Landing estática premium |
+| **2. Motion** | Coreografía con GSAP | 04 GSAP · 05 Scroll · 06 Typography · 07 Cursor · 11 Navigation · 12 Hero · 13 Cards · 20 Galleries | Timelines, ScrollTrigger, SplitText, Lenis, magnetismo | Página narrativa con scroll storytelling |
 | **3. Materiales ópticos** | Cristal real | 01 Liquid Glass · 18 Luxury UI | `feDisplacementMap`, mapas de desplazamiento, especulares, fallbacks | Rediseño de **Tours Salinas** (Lujo Editorial + buscador de Liquid Glass) |
 | **4. Transiciones** | Navegación cinematográfica | 08 Page Transitions | View Transitions API, layout animations de Motion | Mini portafolio multipágina |
 | **5. WebGL y 3D** | Creative coding | 10 Shaders · 09 Three.js · 16 Backgrounds (WebGL) | GLSL, OGL vs. Three.js, R3F, carga diferida, limpieza de recursos | Hero inmersivo (Cinemático Surreal) |

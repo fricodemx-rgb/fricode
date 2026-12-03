@@ -18,4 +18,6 @@ export const PLAN: { id: string; nombre: string; etapa: string }[] = [
   { id: '16', nombre: 'Background Effects', etapa: '1 / 5' },
   { id: '17', nombre: 'Dashboard Components', etapa: '6' },
   { id: '18', nombre: 'Luxury UI Components', etapa: '3' },
+  { id: '19', nombre: 'Forms', etapa: '1' },
+  { id: '20', nombre: 'Galleries', etapa: '2' },
 ];
