@@ -1,13 +1,53 @@
 {
-  "_nota": "Ranuras de fotografía. Pon cada foto en img/<id>.webp (o .jpg) y ejecuta node construir.mjs: el build la coloca y agrega su crédito al pie. Mientras no haya foto se usa img/<id>.svg (ilustración del estudio generada con ilustraciones.py) y la página lo declara en su texto alternativo y al pie. Sin ninguno, la ranura muestra un marcador con el lugar.",
+  "_nota": "Ranuras de fotografía. Solo fotos que manda el usuario: cada una va en imagenes/turismo-cdmx/<id>.jpg (o .jpeg, .png, .webp, .avif) en la raíz del repositorio; escribe su crédito aquí y ejecuta node construir.mjs. Sin foto, la ranura se ve vacía y marcada como «Imagen pendiente · <lugar>». Nada se genera.",
   "fotos": [
-    { "id": "bellas-artes", "lugar": "Palacio de Bellas Artes al atardecer", "uso": "Hero (horizontal, 2400 × 1500 o más)", "credito": "" },
-    { "id": "centro-historico", "lugar": "Zócalo y Catedral Metropolitana", "uso": "Bento grande", "credito": "" },
-    { "id": "xochimilco", "lugar": "Trajineras en Xochimilco al amanecer", "uso": "Bento alto (vertical)", "credito": "" },
-    { "id": "coyoacan", "lugar": "Jardín Centenario, Coyoacán", "uso": "Bento", "credito": "" },
-    { "id": "chapultepec", "lugar": "Castillo de Chapultepec", "uso": "Bento", "credito": "" },
-    { "id": "roma-condesa", "lugar": "Calles arboladas de la Condesa", "uso": "Bento ancho", "credito": "" },
-    { "id": "antropologia", "lugar": "Patio del Museo Nacional de Antropología", "uso": "Bento ancho", "credito": "" },
-    { "id": "angel", "lugar": "Ángel de la Independencia sobre Reforma", "uso": "Sección Cómo viajamos (vertical)", "credito": "" }
+    {
+      "id": "bellas-artes",
+      "lugar": "Palacio de Bellas Artes al atardecer",
+      "uso": "Hero (horizontal, 2400 × 1500 o más)",
+      "credito": ""
+    },
+    {
+      "id": "centro-historico",
+      "lugar": "Zócalo y Catedral Metropolitana",
+      "uso": "Bento grande",
+      "credito": ""
+    },
+    {
+      "id": "xochimilco",
+      "lugar": "Trajineras en Xochimilco al amanecer",
+      "uso": "Bento alto (vertical)",
+      "credito": ""
+    },
+    {
+      "id": "coyoacan",
+      "lugar": "Jardín Centenario, Coyoacán",
+      "uso": "Bento",
+      "credito": ""
+    },
+    {
+      "id": "chapultepec",
+      "lugar": "Castillo de Chapultepec",
+      "uso": "Bento",
+      "credito": ""
+    },
+    {
+      "id": "roma-condesa",
+      "lugar": "Calles arboladas de la Condesa",
+      "uso": "Bento ancho",
+      "credito": ""
+    },
+    {
+      "id": "antropologia",
+      "lugar": "Patio del Museo Nacional de Antropología",
+      "uso": "Bento ancho",
+      "credito": ""
+    },
+    {
+      "id": "angel",
+      "lugar": "Ángel de la Independencia sobre Reforma",
+      "uso": "Sección Cómo viajamos (vertical)",
+      "credito": ""
+    }
   ]
 }

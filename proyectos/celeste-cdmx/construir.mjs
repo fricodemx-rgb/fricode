@@ -1,5 +1,5 @@
 // Construye Celeste · CDMX.
-//   1) fotos.css y fotos.js a partir de fotos.json y de los archivos que existan en img/.
+//   1) fotos.css y fotos.js a partir de fotos.json y de las fotos que mandó el usuario en imagenes/turismo-cdmx/.
 //   2) dist/celeste-cdmx.html: la página en UN archivo (CSS, JS y fotos en línea), lista para artefacto.
 // Uso: node construir.mjs            (desde esta carpeta; usa el vite de la biblioteca)
 import { readFileSync, writeFileSync, existsSync, mkdirSync, rmSync, readdirSync } from 'node:fs';
@@ -14,18 +14,21 @@ const { build } = await import(require.resolve('vite'));
 const { fotos } = JSON.parse(readFileSync(join(aqui, 'fotos.json'), 'utf8'));
 const css = [];
 const creditos = [];
-const ilustradas = [];
+const pendientes = [];
+// Solo fotos del usuario (regla del estudio: nada se genera). Sin foto, la ranura muestra «Imagen pendiente».
+const CARPETA = '../../imagenes/turismo-cdmx';
 for (const f of fotos) {
-  // Una fotografía real siempre gana a la ilustración: el .svg solo se usa si no hay foto.
-  const archivo = ['webp', 'jpg', 'jpeg', 'avif', 'svg'].map((e) => `img/${f.id}.${e}`).find((r) => existsSync(join(aqui, r)));
-  if (!archivo) continue;
-  css.push(`[data-foto='${f.id}'] { --foto: url('./${archivo}'); }\n[data-foto='${f.id}']::after { display: none; }`);
-  if (archivo.endsWith('.svg')) ilustradas.push(f.id);
-  else if (f.credito) creditos.push(`${f.lugar}: ${f.credito}`);
+  const archivo = ['jpg', 'jpeg', 'png', 'webp', 'avif'].map((e) => `${CARPETA}/${f.id}.${e}`).find((r) => existsSync(join(aqui, r)));
+  if (!archivo) {
+    pendientes.push(f.id);
+    continue;
+  }
+  css.push(`[data-foto='${f.id}'] { --foto: url('${archivo}'); }\n[data-foto='${f.id}']::after { display: none; }`);
+  if (f.credito) creditos.push(`${f.lugar}: ${f.credito}`);
 }
 writeFileSync(join(aqui, 'fotos.css'), `/* GENERADO por construir.mjs desde fotos.json: ${css.length} de ${fotos.length} fotos presentes. */\n${css.join('\n')}\n`);
-writeFileSync(join(aqui, 'fotos.js'), `// GENERADO por construir.mjs\nexport const CREDITOS = ${JSON.stringify(creditos)};\nexport const ILUSTRADAS = ${JSON.stringify(ilustradas)};\n`);
-console.log(`imágenes: ${css.length} de ${fotos.length} presentes (${ilustradas.length} ilustraciones, ${css.length - ilustradas.length} fotos)`);
+writeFileSync(join(aqui, 'fotos.js'), `// GENERADO por construir.mjs\nexport const CREDITOS = ${JSON.stringify(creditos)};\nexport const PENDIENTES = ${JSON.stringify(pendientes)};\n`);
+console.log(`fotos: ${css.length} de ${fotos.length} presentes; pendientes: ${pendientes.join(', ') || 'ninguna'}`);
 
 if (process.argv.includes('--sin-dist')) process.exit(0);
 const tmp = join(aqui, '.tmp');

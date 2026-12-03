@@ -16,10 +16,9 @@ Landing de turismo para la Ciudad de México hecha con la Biblioteca Premium Fro
 |---|---|
 | `index.html`, `estilo.css`, `main.js` | La página y el tema `celeste-noche` (variables `--fc-*`) |
 | `fotos.json` | Las 8 ranuras de fotografía: lugar, uso y crédito |
-| `ilustraciones.py` | Genera las 8 ilustraciones vectoriales de `img/*.svg` (siluetas a la hora azul) |
 | `construir.mjs` | Genera `fotos.css` y `fotos.js`, y `dist/celeste-cdmx.html` (un solo archivo) |
 | `qa/run.mjs` | QA sobre el archivo entregado; evidencia en `qa/resultado.json` y `qa/capturas/` |
 
-**Imágenes:** hoy las 8 ranuras usan ilustraciones vectoriales del estudio (`img/<id>.svg`), no fotografías: este entorno no puede descargar de Wikimedia, Unsplash ni Pexels (la red lo bloquea). La página lo declara en el texto alternativo ("Ilustración: …") y en el pie. Para usar fotos reales pon cada archivo en `img/<id>.webp` (los id están en `fotos.json`), escribe su crédito y ejecuta `node construir.mjs && node qa/run.mjs`: la foto gana a la ilustración automáticamente.
+**Imágenes:** solo fotos que mandes tú (regla del estudio; las ilustraciones generadas se quitaron). Cada foto va en `imagenes/turismo-cdmx/<id>.jpg` en la raíz del repositorio (los id y el uso de cada una están en `fotos.json`); escribe su crédito en `fotos.json` y ejecuta `node construir.mjs && node qa/run.mjs`. Mientras falte, la ranura se ve vacía y marcada como «Imagen pendiente · <lugar>».
 
 **Títulos:** sin cursiva. El acento de cada título es `.acento` (misma Inter Tight, solo cambia a celeste).

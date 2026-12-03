@@ -1,5 +1,5 @@
 {
-  "fecha": "2026-12-03T03:43:07.589Z",
+  "fecha": "2026-12-03T05:29:14.049Z",
   "pruebas": [
     {
       "nombre": "Consola limpia",
@@ -34,7 +34,7 @@
     {
       "nombre": "Rendimiento (scroll, CPU 4×)",
       "estado": "ok",
-      "detalle": "59.9 fps de media, p95 16.7 ms por cuadro, con vidrio (backdrop-filter) y fondo animado"
+      "detalle": "60.5 fps de media, p95 16.7 ms por cuadro, con vidrio (backdrop-filter) y fondo animado"
     }
   ]
 }

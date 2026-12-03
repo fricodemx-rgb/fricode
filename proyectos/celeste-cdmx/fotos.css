@@ -1,17 +1,2 @@
-/* GENERADO por construir.mjs desde fotos.json: 8 de 8 fotos presentes. */
-[data-foto='bellas-artes'] { --foto: url('./img/bellas-artes.svg'); }
-[data-foto='bellas-artes']::after { display: none; }
-[data-foto='centro-historico'] { --foto: url('./img/centro-historico.svg'); }
-[data-foto='centro-historico']::after { display: none; }
-[data-foto='xochimilco'] { --foto: url('./img/xochimilco.svg'); }
-[data-foto='xochimilco']::after { display: none; }
-[data-foto='coyoacan'] { --foto: url('./img/coyoacan.svg'); }
-[data-foto='coyoacan']::after { display: none; }
-[data-foto='chapultepec'] { --foto: url('./img/chapultepec.svg'); }
-[data-foto='chapultepec']::after { display: none; }
-[data-foto='roma-condesa'] { --foto: url('./img/roma-condesa.svg'); }
-[data-foto='roma-condesa']::after { display: none; }
-[data-foto='antropologia'] { --foto: url('./img/antropologia.svg'); }
-[data-foto='antropologia']::after { display: none; }
-[data-foto='angel'] { --foto: url('./img/angel.svg'); }
-[data-foto='angel']::after { display: none; }
+/* GENERADO por construir.mjs desde fotos.json: 0 de 8 fotos presentes. */
+

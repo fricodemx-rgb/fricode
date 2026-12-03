@@ -20,6 +20,6 @@ Tamaño recomendado: `hero` de 2400 px de ancho como mínimo (horizontal); el re
 | `tours-aventura` | Demo del módulo 02 · estilo Aventura Bento | `hero` | Pendiente |
 | `arquitectura` | Demo del módulo 02 · estilo Cinemático Surreal | `hero` | Pendiente |
 | `software` | Demo del módulo 02 · estilo Fricode | `hero` | Pendiente |
-| `turismo-cdmx` | `proyectos/celeste-cdmx` | ver `proyectos/celeste-cdmx/fotos.json` | Pendiente (hoy usa ilustraciones anteriores a esta regla) |
+| `turismo-cdmx` | `proyectos/celeste-cdmx` | `bellas-artes` (hero), `centro-historico`, `xochimilco`, `coyoacan`, `chapultepec`, `roma-condesa`, `antropologia`, `angel` (uso de cada una en `proyectos/celeste-cdmx/fotos.json`) | Pendiente |
 
 Para el **vidrio** (módulo 02) conviene un `hero` con zonas claras y oscuras y algo de detalle detrás de donde va el texto: es lo que hace que el material se lea como vidrio.

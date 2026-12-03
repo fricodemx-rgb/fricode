@@ -104,11 +104,11 @@ a { color: inherit; }
   position: relative;
   background: var(--foto, none) center / cover no-repeat, radial-gradient(120% 90% at 70% 0%, #1E2A33, transparent 60%), var(--grafito);
 }
-/* Sin archivo: marcador honesto con el lugar (fotos.css lo oculta cuando la foto existe). */
+/* Sin foto del usuario: hueco marcado con el lugar que va ahí (fotos.css lo oculta cuando la foto existe). */
 .foto::after {
-  content: 'Foto pendiente · ' attr(aria-label);
-  position: absolute; left: 16px; top: 14px;
-  font-size: 11px; letter-spacing: 0.08em; color: rgba(242, 244, 246, 0.55);
+  content: 'Imagen pendiente · ' attr(aria-label);
+  position: absolute; left: 16px; top: 14px; right: 16px;
+  font-size: 12px; letter-spacing: 0.04em; color: rgba(242, 244, 246, 0.78);
 }
 
 /* ── Hero ───────────────────────────────────────────────────────────── */
@@ -119,6 +119,7 @@ a { color: inherit; }
   padding: 140px var(--fc-margen) 40px;
 }
 .hero__foto { position: absolute; inset: 0; z-index: -2; }
+.hero__foto::after { top: 104px; left: var(--fc-margen); color: #FFFFFF; } /* bajo el velo del hero: va en blanco para seguir leyéndose */
 .hero::before {
   content: ''; position: absolute; inset: 0; z-index: -1;
   background:
