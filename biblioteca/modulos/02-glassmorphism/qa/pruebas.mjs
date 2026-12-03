@@ -1,9 +1,9 @@
 // Pruebas propias del módulo 02 (glassmorphism). Las ejecuta qa/run.mjs después de las pruebas generales.
 //
-//   1. Contraste medido en el banco: cada tono (con y sin grano) sobre blanco, negro, rayas, cuadros y la escena
-//      del estilo. Se fotografía el fondo REAL que queda detrás de cada línea de texto (texto transparente) y se
+//   1. Contraste medido en el banco: cada tono (con y sin grano) sobre patrones de prueba (blanco, negro, rayas,
+//      cuadros) y sobre la imagen del usuario de ese giro cuando ya existe. Se fotografía el fondo REAL que queda detrás de cada línea de texto (texto transparente) y se
 //      compone píxel a píxel con el color real del texto (incluida su transparencia). Se exige ≥ 4.5:1 en el PEOR píxel.
-//   2. Contraste en las escenas de la demo: lo mismo con todo el texto que va sobre vidrio (titular, texto,
+//   2. Contraste en las secciones de la demo (sobre la imagen del usuario o, si falta, sobre el fondo del estilo): lo mismo con todo el texto que va sobre vidrio (titular, texto,
 //      antetítulo, marca, enlaces, etiquetas y rótulos de campos), a 1280 y 390 px.
 //   3. Tokens redefinidos dentro del vidrio: ink, strong, accent y foco = tinta del vidrio; muted = tinta al 80 %;
 //      los botones de la biblioteca dentro del vidrio dan ≥ 4.5:1 entre su texto y su relleno.
@@ -11,6 +11,7 @@
 //      con colores forzados conserva el borde en CanvasText.
 //   5. Objetivos táctiles del contenido: a 390 px táctil, lo interactivo dentro del vidrio mide ≥ 44 × 44 px.
 //   6. Expansión del adaptador HTML.
+//   7. Imágenes del usuario: cuántas secciones de la demo ya tienen su imagen (pendiente mientras falte alguna).
 //   + Hojas de revisión por estilo (qa/revision/<estilo>.png).
 import { join } from 'node:path';
 import { writeFileSync } from 'node:fs';
@@ -50,7 +51,7 @@ const medirTextos = (page, selector) =>
         estilo: el.closest('[data-estilo]').dataset.estilo,
         tono: vidrio.classList.contains('fc-vidrio--oscuro') ? 'oscuro' : 'claro',
         grano: vidrio.classList.contains('fc-vidrio--grano'),
-        fondo: marco?.dataset.revFondo ?? 'escena',
+        fondo: marco?.dataset.revFondo ?? 'seccion',
         texto: (el.textContent || '').trim().slice(0, 28),
         clase: el.className || el.tagName.toLowerCase(),
         color: getComputedStyle(el).color,
@@ -94,6 +95,7 @@ async function ventanaCompleta(page) {
     await page.setViewportSize({ width: ancho, height: h });
     await page.waitForTimeout(150);
   }
+  await page.evaluate(() => Promise.all([...document.images].map((i) => (i.complete ? 0 : new Promise((ok) => (i.onload = i.onerror = ok))))));
 }
 
 const SIN_TEXTO = (sel) => `${sel} { color: transparent !important; text-shadow: none !important; }`;
@@ -143,7 +145,7 @@ export default async function pruebasPropias({ abrir, r, leerPng, dirQa, url, re
         'Contraste medido sobre fondos difíciles',
         fallas.length ? 'falla' : 'ok',
         (fallas.length ? `Por debajo de ${AA}:1 — ${fallas.join('; ')}. ` : '') +
-          `${textos.length} textos (5 estilos × 4 variantes × 5 fondos × principal y secundario), peor píxel detrás de cada línea compuesto con el color real del texto. Peor principal / secundario (fondo del peor secundario): ${resumen}`,
+          `${textos.length} textos (5 estilos × 4 variantes × fondos [${[...new Set(textos.map((t) => t.fondo))].join(', ')}] × principal y secundario), peor píxel detrás de cada línea compuesto con el color real del texto. Peor principal / secundario (fondo del peor secundario): ${resumen}`,
         { tabla },
       ),
     );
@@ -174,10 +176,10 @@ export default async function pruebasPropias({ abrir, r, leerPng, dirQa, url, re
     }
     resultados.push(
       r(
-        'Contraste en las escenas de la demo',
+        'Contraste en las secciones de la demo',
         fallas.length ? 'falla' : 'ok',
         (fallas.length ? `Por debajo de ${AA}:1 — ${fallas.join('; ')}. ` : '') +
-          `${n} textos sobre vidrio (titular, texto, antetítulo, marca, enlaces, etiquetas y rótulos de campos) a 1280 y 390 px, peor píxel de su fondo real. Peor por estilo: ${peores.join(' · ')}`,
+          `${n} textos sobre vidrio (titular, texto, antetítulo, marca, enlaces, etiquetas y rótulos de campos) a 1280 y 390 px, peor píxel de su fondo real (la imagen del usuario donde ya existe; si no, el fondo liso del estilo). Peor por estilo: ${peores.join(' · ')}`,
       ),
     );
   }
@@ -330,6 +332,26 @@ export default async function pruebasPropias({ abrir, r, leerPng, dirQa, url, re
         'Expansión del adaptador HTML',
         res.restantes === 0 && res.ok ? 'ok' : 'falla',
         `Elementos <fc-vidrio> que quedan tras cargar: ${res.restantes} (${res.vidrios} vidrios generados). Uno añadido después ${res.ok ? 'también se expande a aside.fc-vidrio con sus 2 hijos' : 'NO se expandió correctamente'}.`,
+      ),
+    );
+  }
+
+  // ── 7. Imágenes del usuario ────────────────────────────────────────────
+  {
+    const { ctx, page } = await abrir(url('demo.html'));
+    const res = await page.evaluate(() => ({
+      con: [...document.querySelectorAll('.demo-escena:not(.demo-escena--pendiente)')].map((s) => s.dataset.estilo),
+      sin: [...document.querySelectorAll('.demo-pendiente')].map((p) => p.textContent.replace('Imagen pendiente · ', '')),
+    }));
+    await ctx.close();
+    resultados.push(
+      r(
+        'Imágenes del usuario',
+        res.sin.length ? 'pendiente' : 'ok',
+        res.sin.length
+          ? `${res.con.length} de ${res.con.length + res.sin.length} secciones con su imagen. Faltan: ${res.sin.join(', ')}. Nada se genera: el hueco se ve vacío y marcado.`
+          : `Las ${res.con.length} secciones de la demo usan la imagen que mandó el usuario.`,
+        res,
       ),
     );
   }

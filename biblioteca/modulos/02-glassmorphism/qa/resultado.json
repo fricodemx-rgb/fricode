@@ -1,15 +1,15 @@
 {
   "modulo": "02-glassmorphism",
-  "version": "0.1.0",
-  "estadoDeclarado": "En revisión visual",
-  "estadoMaximo": "En revisión visual",
-  "fecha": "2026-12-03T05:06:11.581Z",
+  "version": "0.1.1",
+  "estadoDeclarado": "Borrador",
+  "estadoMaximo": "Borrador",
+  "fecha": "2026-12-03T05:22:30.532Z",
   "entorno": "Playwright 1.63.0, Chromium 158.0.8127.36, Node v22.23.5",
   "aprobado": false,
   "resumen": {
     "ok": 20,
     "falla": 0,
-    "pendiente": 1,
+    "pendiente": 2,
     "noEjecutado": 1,
     "noAplica": 3
   },
@@ -63,7 +63,7 @@
     {
       "nombre": "Contraste medido sobre fondos difíciles",
       "estado": "ok",
-      "detalle": "200 textos (5 estilos × 4 variantes × 5 fondos × principal y secundario), peor píxel detrás de cada línea compuesto con el color real del texto. Peor principal / secundario (fondo del peor secundario): corporativo-azul · claro: 7.57 / 4.90 (negro) · corporativo-azul · claro + grano: 7.48 / 4.87 (negro) · corporativo-azul · oscuro: 7.02 / 5.20 (blanco) · corporativo-azul · oscuro + grano: 6.30 / 4.74 (blanco) · lujo-editorial · claro: 8.48 / 5.45 (negro) · lujo-editorial · claro + grano: 8.39 / 5.41 (negro) · lujo-editorial · oscuro: 6.75 / 5.01 (blanco) · lujo-editorial · oscuro + grano: 5.96 / 4.55 (blanco) · aventura-bento · claro: 9.65 / 6.58 (negro) · aventura-bento · claro + grano: 9.65 / 6.58 (negro) · aventura-bento · oscuro: 7.19 / 5.31 (blanco) · aventura-bento · oscuro + grano: 6.44 / 4.84 (blanco) · cinematico-surreal · claro: 7.71 / 5.00 (negro) · cinematico-surreal · claro + grano: 7.71 / 5.00 (negro) · cinematico-surreal · oscuro: 6.74 / 5.01 (blanco) · cinematico-surreal · oscuro + grano: 6.05 / 4.56 (blanco) · fricode · claro: 11.04 / 7.91 (negro) · fricode · claro + grano: 10.93 / 7.85 (negro) · fricode · oscuro: 8.45 / 6.13 (blanco) · fricode · oscuro + grano: 7.46 / 5.49 (blanco)",
+      "detalle": "160 textos (5 estilos × 4 variantes × fondos [blanco, negro, rayas, cuadros] × principal y secundario), peor píxel detrás de cada línea compuesto con el color real del texto. Peor principal / secundario (fondo del peor secundario): corporativo-azul · claro: 7.57 / 4.90 (negro) · corporativo-azul · claro + grano: 7.48 / 4.87 (negro) · corporativo-azul · oscuro: 7.02 / 5.20 (blanco) · corporativo-azul · oscuro + grano: 6.30 / 4.74 (blanco) · lujo-editorial · claro: 8.48 / 5.45 (negro) · lujo-editorial · claro + grano: 8.39 / 5.41 (negro) · lujo-editorial · oscuro: 6.75 / 5.01 (blanco) · lujo-editorial · oscuro + grano: 5.96 / 4.55 (blanco) · aventura-bento · claro: 9.65 / 6.58 (negro) · aventura-bento · claro + grano: 9.65 / 6.58 (negro) · aventura-bento · oscuro: 7.19 / 5.31 (blanco) · aventura-bento · oscuro + grano: 6.44 / 4.84 (blanco) · cinematico-surreal · claro: 7.71 / 5.00 (negro) · cinematico-surreal · claro + grano: 7.71 / 5.00 (negro) · cinematico-surreal · oscuro: 6.74 / 5.01 (blanco) · cinematico-surreal · oscuro + grano: 6.05 / 4.56 (blanco) · fricode · claro: 11.04 / 7.91 (negro) · fricode · claro + grano: 10.93 / 7.85 (negro) · fricode · oscuro: 8.45 / 6.13 (blanco) · fricode · oscuro + grano: 7.46 / 5.49 (blanco)",
       "datos": {
         "tabla": {
           "corporativo-azul · claro": {
@@ -230,9 +230,9 @@
       }
     },
     {
-      "nombre": "Contraste en las escenas de la demo",
+      "nombre": "Contraste en las secciones de la demo",
       "estado": "ok",
-      "detalle": "91 textos sobre vidrio (titular, texto, antetítulo, marca, enlaces, etiquetas y rótulos de campos) a 1280 y 390 px, peor píxel de su fondo real. Peor por estilo: 1280px → corporativo-azul 5.09 («Planeación fiscal, gobierno »), lujo-editorial 6.61 («Habitaciones con terraza, co»), aventura-bento 7.37 («Aventura Bento · Expedicione»), cinematico-surreal 5.01 («Proyecto arquitectónico, int»), fricode 11.17 («Fricode · Software a la medi») · 390px → corporativo-azul 5.09 («Corporativo Azul · Despacho »), lujo-editorial 6.84 («Lujo Editorial · Hotel bouti»), aventura-bento 6.44 («Aventura Bento · Expedicione»), cinematico-surreal 5.44 («Cinemático Surreal · Estudio»), fricode 9.71 («Fricode · Software a la medi»)"
+      "detalle": "91 textos sobre vidrio (titular, texto, antetítulo, marca, enlaces, etiquetas y rótulos de campos) a 1280 y 390 px, peor píxel de su fondo real (la imagen del usuario donde ya existe; si no, el fondo liso del estilo). Peor por estilo: 1280px → corporativo-azul 7.37 («Arcos & Vega»), lujo-editorial 7.15 («Terraza privada»), aventura-bento 5.31 («Aventura Bento · Expedicione»), cinematico-surreal 8.26 («Proyecto arquitectónico, int»), fricode 11.04 («Web») · 390px → corporativo-azul 7.37 («Arcos & Vega»), lujo-editorial 7.15 («Terraza privada»), aventura-bento 5.31 («Aventura Bento · Expedicione»), cinematico-surreal 8.26 («Proyecto arquitectónico, int»), fricode 11.04 («Web»)"
     },
     {
       "nombre": "Tokens redefinidos dentro del vidrio",
@@ -620,7 +620,7 @@
     {
       "nombre": "Respaldos de accesibilidad",
       "estado": "ok",
-      "detalle": "transparencia reducida: 100 vidrios opacos, sin desenfoque y sin grano · contraste alto: 100 vidrios opacos, sin desenfoque y sin grano · colores forzados: 100 vidrios con borde sólido en CanvasText · Sin soporte de backdrop-filter (@supports): no se puede emular en Chromium; no probado aquí"
+      "detalle": "transparencia reducida: 80 vidrios opacos, sin desenfoque y sin grano · contraste alto: 80 vidrios opacos, sin desenfoque y sin grano · colores forzados: 80 vidrios con borde sólido en CanvasText · Sin soporte de backdrop-filter (@supports): no se puede emular en Chromium; no probado aquí"
     },
     {
       "nombre": "Objetivos táctiles del contenido",
@@ -631,6 +631,21 @@
       "nombre": "Expansión del adaptador HTML",
       "estado": "ok",
       "detalle": "Elementos <fc-vidrio> que quedan tras cargar: 0 (26 vidrios generados). Uno añadido después también se expande a aside.fc-vidrio con sus 2 hijos."
+    },
+    {
+      "nombre": "Imágenes del usuario",
+      "estado": "pendiente",
+      "detalle": "0 de 5 secciones con su imagen. Faltan: imagenes/despacho-fiscal/hero.jpg, imagenes/hotel-boutique/hero.jpg, imagenes/tours-aventura/hero.jpg, imagenes/arquitectura/hero.jpg, imagenes/software/hero.jpg. Nada se genera: el hueco se ve vacío y marcado.",
+      "datos": {
+        "con": [],
+        "sin": [
+          "imagenes/despacho-fiscal/hero.jpg",
+          "imagenes/hotel-boutique/hero.jpg",
+          "imagenes/tours-aventura/hero.jpg",
+          "imagenes/arquitectura/hero.jpg",
+          "imagenes/software/hero.jpg"
+        ]
+      }
     },
     {
       "nombre": "Hojas de revisión",
@@ -654,32 +669,32 @@
     {
       "nombre": "Rendimiento",
       "estado": "ok",
-      "detalle": "Interacción de 3 s. CPU 1×: 60.0 fps / p95 16.7 ms / 0 long tasks. CPU 4× (gama baja simulada), 3 corridas: 60.0 fps / p95 16.7 ms / 0 long tasks · 60.0 fps / p95 16.7 ms / 0 long tasks · 59.7 fps / p95 16.7 ms / 0 long tasks. Criterio: mediana ≥55 fps y long tasks en ≤1 de 3 corridas.",
+      "detalle": "Interacción de 3 s. CPU 1×: 60.0 fps / p95 16.7 ms / 0 long tasks. CPU 4× (gama baja simulada), 3 corridas: 59.4 fps / p95 16.8 ms / 0 long tasks · 60.0 fps / p95 16.7 ms / 0 long tasks · 60.0 fps / p95 16.8 ms / 0 long tasks. Criterio: mediana ≥55 fps y long tasks en ≤1 de 3 corridas.",
       "datos": {
         "normal": {
-          "fps": 60.00398736174082,
+          "fps": 60.00417141298593,
           "p95": 16.700000000000273,
           "largos": 0,
-          "frames": 186
+          "frames": 187
         },
         "lentos": [
           {
-            "fps": 60.00190482237531,
-            "p95": 16.700000000000273,
+            "fps": 59.378785397569104,
+            "p95": 16.800000000000182,
             "largos": 0,
-            "frames": 189
+            "frames": 190
           },
           {
-            "fps": 60.00503916663997,
-            "p95": 16.700000000000728,
-            "largos": 0,
-            "frames": 191
-          },
-          {
-            "fps": 59.68735196589294,
+            "fps": 60.003158060950575,
             "p95": 16.700000000000273,
             "largos": 0,
-            "frames": 189
+            "frames": 190
+          },
+          {
+            "fps": 60.00205901802525,
+            "p95": 16.799999999999955,
+            "largos": 0,
+            "frames": 190
           }
         ]
       }
@@ -705,12 +720,12 @@
     {
       "nombre": "Archivo único (artefacto)",
       "estado": "ok",
-      "detalle": "181.6 KB, sin archivos locales; 26 elementos renderizados; consola limpia y estilos aplicados"
+      "detalle": "57.7 KB, sin archivos locales; 26 elementos renderizados; consola limpia y estilos aplicados"
     },
     {
       "nombre": "Contrato público",
       "estado": "ok",
-      "detalle": "api.json coincide con el paquete construido (v0.1.0); CHANGELOG con entrada para 0.1.0"
+      "detalle": "api.json coincide con el paquete construido (v0.1.1); CHANGELOG con entrada para 0.1.1"
     },
     {
       "nombre": "Navegadores",
@@ -720,32 +735,20 @@
     {
       "nombre": "Evaluación visual",
       "estado": "pendiente",
-      "detalle": "Director: media 4.00/5 (Fidelidad visual 4, Iluminación 4, Profundidad 4, Suavidad de animaciones 4, Consistencia tipográfica 4, Composición 4, Responsive 4, UX 4). Falta la aprobación visual del usuario.",
+      "detalle": "La evaluación es de v0.1.0; el módulo está en v0.1.1: hay que volver a evaluar",
       "datos": {
-        "registrada": true,
-        "media": 4,
-        "puntajes": {
-          "Fidelidad visual": 4,
-          "Iluminación": 4,
-          "Profundidad": 4,
-          "Suavidad de animaciones": 4,
-          "Consistencia tipográfica": 4,
-          "Composición": 4,
-          "Responsive": 4,
-          "UX": 4
-        },
-        "usuario": null
+        "registrada": false
       }
     },
     {
       "nombre": "Estado declarado",
       "estado": "ok",
-      "detalle": "\"En revisión visual\" respaldado por la evidencia (máximo alcanzable hoy: \"En revisión visual\")",
+      "detalle": "\"Borrador\" respaldado por la evidencia (máximo alcanzable hoy: \"Borrador\")",
       "datos": {
-        "declarado": "En revisión visual",
+        "declarado": "Borrador",
         "valido": true,
         "faltantes": [],
-        "maximo": "En revisión visual"
+        "maximo": "Borrador"
       }
     }
   ]

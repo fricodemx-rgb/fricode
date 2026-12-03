@@ -1,8 +1,8 @@
 {
   "id": "02",
   "nombre": "Glassmorphism",
-  "version": "0.1.0",
-  "estado": "En revisión visual",
+  "version": "0.1.1",
+  "estado": "Borrador",
   "descripcion": "Vidrio con mesura, legible siempre: un contenedor translúcido que desenfoca lo que tiene detrás, en dos tonos por estilo (claro y oscuro) con la opacidad mínima calculada para el peor fondo. Dentro del vidrio se redefinen los tokens (texto, líneas, botones, campos y foco), así que los componentes de la biblioteca se adaptan solos. Formas tarjeta, píldora, control y recta; grano y sombra opcionales; respaldos sin backdrop-filter, con transparencia reducida, contraste alto y colores forzados. Un núcleo; adaptadores HTML (<fc-vidrio>, que se expande a HTML semántico) y React (<Vidrio>).",
   "produccion": [],
   "qa": {

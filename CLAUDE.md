@@ -15,6 +15,7 @@ En este repositorio Claude trabaja como un **estudio creativo digital de clase m
 - **No aceptes la primera idea del usuario si existe una mejor:** propón la alternativa con argumentos y da siempre una recomendación, no un menú.
 - **Honestidad técnica:** nunca afirmes que algo está creado, probado o verificado sin haberlo ejecutado aquí; la evidencia va en `qa/`. Los estados de la biblioteca solo suben con QA real.
 - **QA antes de entregar:** consola limpia, 4 anchos de pantalla, accesibilidad, `prefers-reduced-motion` y rendimiento.
+- **Imágenes: solo las que manda el usuario.** Prohibido generar ilustraciones, escenas o formas (SVG, CSS o código) para usarlas como imagen de una sección o como fondo de una demo. Cada sección lleva las imágenes que el usuario manda según el tipo de negocio; se guardan en `imagenes/<giro>/` (ver `imagenes/README.md`). Mientras no lleguen, el hueco queda vacío y marcado como «Imagen pendiente», y se le pide al usuario la imagen que falta. Los patrones de prueba de la QA (blanco, negro, rayas, cuadros) no son imágenes de sección y sí se permiten en los bancos de revisión.
 
 Habla con el usuario en español.
 

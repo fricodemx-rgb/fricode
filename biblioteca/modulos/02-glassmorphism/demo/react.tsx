@@ -6,6 +6,7 @@ import { Boton } from '../../14-premium-buttons/react';
 import { Campo, Formulario } from '../../19-forms/react';
 import { iniciarRegistro } from '../../../nucleo/registro';
 import { BUSQUEDA, PANELES, type Panel } from './datos';
+import { imagen, rutaImagen } from './imagenes';
 
 iniciarRegistro();
 
@@ -13,9 +14,10 @@ iniciarRegistro();
 document.addEventListener('submit', (e) => e.preventDefault());
 
 function Escena({ p }: { p: Panel }) {
+  const url = imagen(p.giro, 'hero');
   return (
-    <section className={`demo-escena demo-escena--${p.escena}`} data-estilo={p.slug} id={p.slug} aria-labelledby={`t-${p.slug}`}>
-      <div className="demo-fondo" role="img" aria-label={p.escenaTexto}></div>
+    <section className={`demo-escena${url ? '' : ' demo-escena--pendiente'}`} data-estilo={p.slug} id={p.slug} aria-labelledby={`t-${p.slug}`}>
+      {url ? <img className="demo-fondo" src={url} alt="" decoding="async" /> : <p className="demo-pendiente">{`Imagen pendiente · ${rutaImagen(p.giro, 'hero')}`}</p>}
       <Vidrio etiqueta="nav" tono={p.nav.tono} forma="pildora" relleno="compacto" etiquetaAccesible={`Navegación de ejemplo · ${p.nombre}`} clase="demo-nav">
         <span className="demo-marca">{p.nav.marca}</span>
         <ul className="demo-enlaces">

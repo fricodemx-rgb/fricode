@@ -1,16 +1,15 @@
 /**
- * Contenido de la demo: una escena por estilo con navegación, tarjeta principal y etiquetas de vidrio.
- * Textos de ejemplo de cada nicho, sin cifras inventadas. Las escenas de fondo son ilustraciones del
- * estudio (demo/escenas.py), no fotografías: bancos de prueba con zonas muy claras, muy oscuras y detalle fino.
+ * Contenido de la demo: una sección por estilo con navegación, tarjeta principal y etiquetas de vidrio.
+ * Textos de ejemplo de cada nicho, sin cifras inventadas. El fondo de cada sección es la imagen `hero`
+ * que manda el usuario para ese giro (imagenes/<giro>/hero.*); mientras no llega, el hueco se marca como pendiente.
  */
 export type Tono = 'claro' | 'oscuro';
 
 export interface Panel {
   slug: string;
   nombre: string;
-  escena: 'ciudad' | 'costa' | 'montana' | 'surreal' | 'neon';
-  /** Para el texto alternativo del fondo. */
-  escenaTexto: string;
+  /** Carpeta de imágenes del giro: imagenes/<giro>/. */
+  giro: string;
   nav: { tono: Tono; marca: string; enlaces: string[]; boton: string };
   tarjeta: { tono: Tono; grano: boolean; eyebrow: string; titulo: string; texto: string; botones: [string, string] };
   etiquetas: { tono: Tono; items: string[] };
@@ -22,8 +21,7 @@ export const PANELES: Panel[] = [
   {
     slug: 'corporativo-azul',
     nombre: 'Corporativo Azul',
-    escena: 'ciudad',
-    escenaTexto: 'Ilustración: avenida de torres de oficinas al anochecer, con ventanas encendidas.',
+    giro: 'despacho-fiscal',
     nav: { tono: 'oscuro', marca: 'Arcos & Vega', enlaces: ['Servicios', 'Equipo', 'Casos'], boton: 'Contacto' },
     tarjeta: {
       tono: 'claro',
@@ -38,8 +36,7 @@ export const PANELES: Panel[] = [
   {
     slug: 'lujo-editorial',
     nombre: 'Lujo Editorial',
-    escena: 'costa',
-    escenaTexto: 'Ilustración: costa al atardecer, con el sol sobre el mar y la playa clara.',
+    giro: 'hotel-boutique',
     nav: { tono: 'claro', marca: 'Casa Marea', enlaces: ['Habitaciones', 'Spa', 'Cocina'], boton: 'Reservar' },
     tarjeta: {
       tono: 'claro',
@@ -55,8 +52,7 @@ export const PANELES: Panel[] = [
   {
     slug: 'aventura-bento',
     nombre: 'Aventura Bento',
-    escena: 'montana',
-    escenaTexto: 'Ilustración: cordillera de día, con picos nevados, nubes blancas y bosque oscuro.',
+    giro: 'tours-aventura',
     nav: { tono: 'claro', marca: 'Cumbre Norte', enlaces: ['Rutas', 'Guías', 'Equipo'], boton: 'Reservar' },
     tarjeta: {
       tono: 'oscuro',
@@ -71,8 +67,7 @@ export const PANELES: Panel[] = [
   {
     slug: 'cinematico-surreal',
     nombre: 'Cinemático Surreal',
-    escena: 'surreal',
-    escenaTexto: 'Ilustración: horizonte surreal con una esfera durazno, un arco negro y un suelo casi blanco.',
+    giro: 'arquitectura',
     nav: { tono: 'oscuro', marca: 'Estudio Umbral', enlaces: ['Proyectos', 'Estudio', 'Prensa'], boton: 'Escribir' },
     tarjeta: {
       tono: 'oscuro',
@@ -87,8 +82,7 @@ export const PANELES: Panel[] = [
   {
     slug: 'fricode',
     nombre: 'Fricode',
-    escena: 'neon',
-    escenaTexto: 'Ilustración: fondo negro con resplandores violeta, cian y blanco, rejilla técnica y puntos de luz.',
+    giro: 'software',
     nav: { tono: 'oscuro', marca: 'Fricode', enlaces: ['Servicios', 'Proyectos', 'Proceso'], boton: 'Cotizar' },
     tarjeta: {
       tono: 'oscuro',

@@ -4,6 +4,7 @@ import '../../14-premium-buttons/html';
 import '../../19-forms/html';
 import { iniciarRegistro } from '../../../nucleo/registro';
 import { BUSQUEDA, PANELES } from './datos';
+import { imagen, rutaImagen } from './imagenes';
 
 iniciarRegistro();
 
@@ -59,11 +60,15 @@ for (const p of PANELES) {
     );
     cuerpo.append(form);
   }
+  const url = imagen(p.giro, 'hero');
+  const fondo = url
+    ? el('img', { class: 'demo-fondo', src: url, alt: '', decoding: 'async' })
+    : el('p', { class: 'demo-pendiente' }, `Imagen pendiente · ${rutaImagen(p.giro, 'hero')}`);
   main.append(
     el(
       'section',
-      { class: `demo-escena demo-escena--${p.escena}`, 'data-estilo': p.slug, id: p.slug, 'aria-labelledby': `t-${p.slug}` },
-      el('div', { class: 'demo-fondo', role: 'img', 'aria-label': p.escenaTexto }),
+      { class: `demo-escena${url ? '' : ' demo-escena--pendiente'}`, 'data-estilo': p.slug, id: p.slug, 'aria-labelledby': `t-${p.slug}` },
+      fondo,
       nav,
       cuerpo,
     ),

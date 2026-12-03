@@ -2,6 +2,13 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versionado: [SemVer](https://semver.org/lang/es/) con la regla de la biblioteca (ver `biblioteca/README.md` → Versionado): mientras la versión sea `0.x`, un cambio incompatible sube la *minor*.
 
+## [0.1.1] - 2026-12-03
+
+### Cambiado
+- Demo y banco de revisión: se quitan las 5 escenas ilustradas que generaba el estudio (`demo/escenas.py`). Regla nueva del estudio: las secciones solo llevan imágenes que manda el usuario. Cada sección usa `imagenes/<giro>/hero.*` (despacho-fiscal, hotel-boutique, tours-aventura, arquitectura, software); si falta, se ve el fondo liso del estilo y el aviso «Imagen pendiente». El banco prueba el vidrio sobre patrones de prueba (blanco, negro, rayas, cuadros) y sobre la imagen del usuario cuando existe.
+- QA propia: nueva prueba «Imágenes del usuario» (pendiente mientras falte alguna); la medición de contraste espera a que carguen las imágenes.
+- El componente (núcleo, adaptadores, tokens) no cambia.
+
 ## [0.1.0] - 2026-12-03
 
 ### Añadido

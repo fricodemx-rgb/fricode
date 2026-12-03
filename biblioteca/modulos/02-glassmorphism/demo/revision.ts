@@ -1,21 +1,17 @@
 /**
  * Banco de revisión: por estilo, una tabla de 4 variantes (claro, claro con grano, oscuro, oscuro con grano)
- * × 5 fondos difíciles (blanco, negro, rayas, cuadros y la escena del estilo). Usa el adaptador HTML y su API pública.
+ * × fondos difíciles (patrones de prueba: blanco, negro, rayas y cuadros) + la imagen `hero` del usuario para
+ * ese giro cuando ya la mandó. Usa el adaptador HTML y su API pública.
  * La QA mide aquí el contraste real del texto con píxeles y compone las hojas por estilo.
  */
 import '../html';
 import { PANELES } from './datos';
 import { iniciarRegistro } from '../../../nucleo/registro';
-import ciudad from './escenas/ciudad.svg';
-import costa from './escenas/costa.svg';
-import montana from './escenas/montana.svg';
-import surreal from './escenas/surreal.svg';
-import neon from './escenas/neon.svg';
+import { imagen } from './imagenes';
 
 iniciarRegistro();
 
-const ESCENAS: Record<string, string> = { ciudad, costa, montana, surreal, neon };
-export const FONDOS = ['blanco', 'negro', 'rayas', 'cuadros', 'escena'] as const;
+export const PATRONES = ['blanco', 'negro', 'rayas', 'cuadros'] as const;
 export const VARIANTES = [
   { id: 'claro', tono: 'claro', grano: false },
   { id: 'claro-grano', tono: 'claro', grano: true },
@@ -33,16 +29,19 @@ function el(tag: string, attrs: Attrs = {}, ...hijos: (Node | string)[]) {
 
 const main = document.querySelector('#revision')!;
 for (const p of PANELES) {
-  const tabla = el('div', { class: 'rev-tabla' }, el('span'), ...FONDOS.map((f) => el('p', { class: 'rev-cab' }, f)));
+  const url = imagen(p.giro, 'hero');
+  const fondos: string[] = [...PATRONES, ...(url ? ['imagen'] : [])];
+  const tabla = el('div', { class: 'rev-tabla' }, el('span'), ...fondos.map((f) => el('p', { class: 'rev-cab' }, f === 'imagen' ? `imagen (${p.giro})` : f)));
+  tabla.style.gridTemplateColumns = `150px repeat(${fondos.length}, 280px)`;
   for (const v of VARIANTES) {
     tabla.append(el('p', { class: 'rev-cab' }, v.id.replace('-', ' + ')));
-    for (const f of FONDOS) {
+    for (const f of fondos) {
       const marco = el(
         'div',
         { class: `rev-marco rev-marco--${f}`, 'data-rev-fondo': f, 'data-rev-variante': v.id },
         el('fc-vidrio', { tono: v.tono, grano: v.grano, relleno: 'normal' }, el('p', { class: 'rev-tinta' }, 'Texto principal'), el('p', { class: 'rev-sec' }, 'Texto secundario sobre el vidrio')),
       );
-      if (f === 'escena') marco.style.backgroundImage = `url("${ESCENAS[p.escena]}")`;
+      if (url && f === 'imagen') marco.style.backgroundImage = `url("${url}")`;
       tabla.append(marco);
     }
   }

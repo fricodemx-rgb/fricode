@@ -1,6 +1,6 @@
 # 02 · Glassmorphism
 
-> **Versión:** 0.1.0 · **Estado:** En revisión visual (ver §12) · **Contrato:** [`api.json`](api.json) · **Cambios:** [`CHANGELOG.md`](CHANGELOG.md) · **QA:** [`qa/reporte.md`](qa/reporte.md)
+> **Versión:** 0.1.1 · **Estado:** Borrador: faltan tus imágenes (ver §12) · **Contrato:** [`api.json`](api.json) · **Cambios:** [`CHANGELOG.md`](CHANGELOG.md) · **QA:** [`qa/reporte.md`](qa/reporte.md)
 
 ## 1. Nombre
 **Vidrio**: una pieza.
@@ -35,7 +35,7 @@
 | `@supports`, `prefers-reduced-transparency`, `prefers-contrast`, `forced-colors` | Respaldos de accesibilidad |
 
 ## 4. Dependencias
-**Ninguna.** React es dependencia del adaptador React (externa, no se incluye). La demo usa los módulos 14 (botones) y 19 (campos) solo para mostrar el contenido dentro del vidrio; el módulo no los importa.
+**Ninguna.** React es dependencia del adaptador React (externa, no se incluye). La demo usa los módulos 14 (botones) y 19 (campos) solo para mostrar el contenido dentro del vidrio; el módulo no los importa. Los fondos de la demo son **las imágenes que mandas** (`imagenes/<giro>/hero.*`, ver `imagenes/README.md`); el estudio no genera ilustraciones.
 
 Variables que consume: `--fc-vidrio-claro`, `--fc-vidrio-claro-tinta`, `--fc-vidrio-oscuro`, `--fc-vidrio-oscuro-tinta`, `--fc-vidrio-filtro`, `--fc-radius-card` y `--fc-radius-control`. Las cinco de vidrio son nuevas, definidas para los 5 estilos en `tokens/semantica.json`:
 
@@ -58,8 +58,8 @@ Variables propias (personalizables): `--fc-vidrio-fondo` (tinte en uso), `--fc-v
 | `core/vidrio.css` | Estilos (solo `--fc-*`), tonos con tokens redefinidos, formas, grano, sombra y respaldos |
 | `html/fc-vidrio.ts` | Adaptador HTML: elemento que se expande una vez |
 | `react/Vidrio.tsx` | Adaptador React |
-| `demo.html` · `demo-react.html` · `revision.html` | Una escena por estilo (HTML y React) y el banco de fondos difíciles |
-| `demo/escenas.py` → `demo/escenas/*.svg` | Las 5 escenas de fondo: ilustraciones del estudio, no fotografías |
+| `demo.html` · `demo-react.html` · `revision.html` | Una sección por estilo (HTML y React) y el banco de fondos difíciles |
+| `demo/imagenes.ts` | Busca tu imagen `imagenes/<giro>/<seccion>.*`; si falta, la demo marca el hueco como «Imagen pendiente» |
 | `qa/pruebas.mjs` | Pruebas propias del módulo (ver §12) |
 
 ## 6. Variantes visuales
@@ -126,10 +126,10 @@ El respaldo para navegadores sin `backdrop-filter` (`@supports`) no se puede emu
 - **Peso gzip:** JS core 1.54 KB · html 1.79 KB · react 2.06 KB · CSS 0.99 KB. Presupuesto: 3 KB JS y 2 KB CSS.
 - **Fluidez:** 60 fps a CPU 1× y a CPU 4× (3 corridas) con 26 vidrios en la página; 0 long tasks. `backdrop-filter` cuesta GPU: no lo animes ni pongas docenas en una pantalla de gama baja.
 - **Sin JS en marcha:** el adaptador HTML se expande una vez y desaparece.
-- **Archivo único:** 181.6 KB con todo en línea; casi todo son las 5 escenas SVG de la demo.
+- **Archivo único:** 57.7 KB con todo en línea (sin imágenes todavía; cada imagen que mandes se suma tal cual).
 
 ## 11. Accesibilidad
-- **Contraste medido con píxeles:** en el banco (5 estilos × 4 variantes × 5 fondos: blanco, negro, rayas, cuadros y escena) se fotografía el fondo real detrás de cada línea con el texto oculto y se compone con el color real del texto. **Peor píxel:** principal ≥ 5.96:1 y secundario ≥ 4.55:1 en las 200 mediciones. En las escenas de la demo, 91 textos a 1280 y 390 px, todos ≥ 5.0:1.
+- **Contraste medido con píxeles:** en el banco (5 estilos × 4 variantes × patrones de prueba blanco, negro, rayas y cuadros, más tu imagen cuando exista) se fotografía el fondo real detrás de cada línea con el texto oculto y se compone con el color real del texto. **Peor píxel:** principal ≥ 5.96:1 y secundario ≥ 4.55:1 en las 160 mediciones. En la demo, 91 textos a 1280 y 390 px, todos ≥ 5.3:1, hoy sobre el fondo liso de cada estilo: **falta medirlo sobre tus imágenes**.
 - **axe (WCAG 2.2 A/AA + buenas prácticas):** 0 violaciones en las demos HTML y React.
 - **Transparencia reducida y contraste alto:** vidrio opaco, sin desenfoque ni grano, con borde visible (emulado y medido).
 - **Colores forzados:** el sistema pone fondo y texto; el vidrio conserva su borde en `CanvasText` (emulado y medido).
@@ -140,8 +140,8 @@ El respaldo para navegadores sin `backdrop-filter` (`@supports`) no se puede emu
 ## 12. Estado de verificación
 | | |
 |---|---|
-| Estado declarado | En revisión visual (respaldado por la QA) |
-| QA técnica | Todo en `ok` salvo *Navegadores* (Firefox y WebKit no instalados). Pruebas propias: contraste medido sobre fondos difíciles (200 textos), contraste en las escenas de la demo (91 textos, 2 anchos), tokens redefinidos dentro del vidrio, respaldos de accesibilidad, objetivos táctiles del contenido y expansión del adaptador HTML |
-| Evaluación del director | Media 4.00/5; 8 criterios en 4, Reflejos y Refracción N/A (`evaluacion.json`) |
+| Estado declarado | Borrador (respaldado por la QA) |
+| QA técnica | Todo en `ok` salvo *Navegadores* (Firefox y WebKit no instalados) e *Imágenes del usuario* (0 de 5). Pruebas propias: contraste medido sobre fondos difíciles (160 textos), contraste en las secciones de la demo (91 textos, 2 anchos), tokens redefinidos dentro del vidrio, respaldos de accesibilidad, objetivos táctiles del contenido, expansión del adaptador HTML e imágenes del usuario |
+| Evaluación del director | La de v0.1.0 se hizo sobre escenas ilustradas que ya no existen; se rehace con tus imágenes |
 | Aprobación del usuario | Pendiente |
-| Qué falta para el siguiente estado | Tu aprobación visual de v0.1.0 y ejecutar Firefox y WebKit |
+| Qué falta para el siguiente estado | Las 5 imágenes `hero` (ver `imagenes/README.md`), la evaluación del director sobre ellas y tu aprobación visual; para Verificado, además, Firefox y WebKit |
