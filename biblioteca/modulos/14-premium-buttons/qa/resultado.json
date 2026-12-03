@@ -1,9 +1,9 @@
 {
   "modulo": "14-premium-buttons",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "estadoDeclarado": "En revisión visual",
   "estadoMaximo": "En revisión visual",
-  "fecha": "2026-12-02T23:15:58.035Z",
+  "fecha": "2026-12-03T00:35:45.393Z",
   "entorno": "Playwright 1.63.0, Chromium 158.0.8127.36, Node v22.23.5",
   "aprobado": false,
   "resumen": {
@@ -42,28 +42,29 @@
     {
       "nombre": "Teclado y foco visible",
       "estado": "ok",
-      "detalle": "18/18 elementos alcanzables con Tab, todos con foco visible; los deshabilitados no reciben foco"
+      "detalle": "22/22 elementos alcanzables con Tab, todos con foco visible; los deshabilitados no reciben foco"
     },
     {
       "nombre": "Clic en deshabilitado",
       "estado": "ok",
-      "detalle": "html: 8 deshabilitados clicados, 0 clics llegaron a la página · react: 8 deshabilitados clicados, 0 clics llegaron a la página"
+      "detalle": "html: 10 deshabilitados clicados, 0 clics llegaron a la página · react: 10 deshabilitados clicados, 0 clics llegaron a la página"
     },
     {
       "nombre": "Objetivos táctiles",
       "estado": "ok",
-      "detalle": "Emulación móvil táctil 390 px (pointer: coarse): 16 botones habilitados, todos ≥ 44×44 px"
+      "detalle": "Emulación móvil táctil 390 px (pointer: coarse): 20 botones habilitados, todos ≥ 44×44 px"
     },
     {
       "nombre": "Estados interactivos",
       "estado": "ok",
-      "detalle": "16 combinaciones estilo × variante: hover, foco y deshabilitado perceptibles (cambio ≥ 2 % del área del botón), la presión cambia la imagen y el deshabilitado no responde al hover (0 píxeles). Hojas: revision/corporativo-azul.png, revision/lujo-editorial.png, revision/aventura-bento.png, revision/cinematico-surreal.png",
+      "detalle": "20 combinaciones estilo × variante: hover, foco y deshabilitado perceptibles (cambio ≥ 2 % del área del botón), la presión cambia la imagen y el deshabilitado no responde al hover (0 píxeles). Hojas: revision/corporativo-azul.png, revision/lujo-editorial.png, revision/aventura-bento.png, revision/cinematico-surreal.png, revision/fricode.png",
       "datos": {
         "hojas": [
           "revision/corporativo-azul.png",
           "revision/lujo-editorial.png",
           "revision/aventura-bento.png",
-          "revision/cinematico-surreal.png"
+          "revision/cinematico-surreal.png",
+          "revision/fricode.png"
         ],
         "resumen": [
           {
@@ -71,9 +72,9 @@
             "variante": "solido",
             "duracionHoverMs": 500,
             "cambioPx": {
-              "hover": 93.48,
-              "activo": 6.24,
-              "foco": 104.11,
+              "hover": 99.95,
+              "activo": 7.9,
+              "foco": 109.88,
               "deshabilitado": 93.52,
               "deshabilitadoHover": 0
             }
@@ -83,9 +84,9 @@
             "variante": "fantasma",
             "duracionHoverMs": 500,
             "cambioPx": {
-              "hover": 97.23,
-              "activo": 8.88,
-              "foco": 108.32,
+              "hover": 101.37,
+              "activo": 10.12,
+              "foco": 111.82,
               "deshabilitado": 7.41,
               "deshabilitadoHover": 0
             }
@@ -95,10 +96,10 @@
             "variante": "enlace",
             "duracionHoverMs": 700,
             "cambioPx": {
-              "hover": 2.62,
-              "activo": 2.59,
-              "foco": 14.56,
-              "deshabilitado": 5.63,
+              "hover": 2.64,
+              "activo": 2.61,
+              "foco": 14.58,
+              "deshabilitado": 5.64,
               "deshabilitadoHover": 0
             }
           },
@@ -119,9 +120,9 @@
             "variante": "solido",
             "duracionHoverMs": 800,
             "cambioPx": {
-              "hover": 87.97,
-              "activo": 6.81,
-              "foco": 97.06,
+              "hover": 92.21,
+              "activo": 7.61,
+              "foco": 101.29,
               "deshabilitado": 88.25,
               "deshabilitadoHover": 0
             }
@@ -131,9 +132,9 @@
             "variante": "fantasma",
             "duracionHoverMs": 800,
             "cambioPx": {
-              "hover": 89.65,
-              "activo": 7.49,
-              "foco": 98.86,
+              "hover": 91.27,
+              "activo": 8.32,
+              "foco": 100.49,
               "deshabilitado": 6.23,
               "deshabilitadoHover": 0
             }
@@ -143,10 +144,10 @@
             "variante": "enlace",
             "duracionHoverMs": 1120,
             "cambioPx": {
-              "hover": 2.59,
-              "activo": 3.04,
-              "foco": 14.25,
-              "deshabilitado": 5.84,
+              "hover": 2.6,
+              "activo": 3.05,
+              "foco": 14.27,
+              "deshabilitado": 5.85,
               "deshabilitadoHover": 0
             }
           },
@@ -167,9 +168,9 @@
             "variante": "solido",
             "duracionHoverMs": 400,
             "cambioPx": {
-              "hover": 87.35,
-              "activo": 8.2,
-              "foco": 96.49,
+              "hover": 90.72,
+              "activo": 8.59,
+              "foco": 99.85,
               "deshabilitado": 87.64,
               "deshabilitadoHover": 0
             }
@@ -179,9 +180,9 @@
             "variante": "fantasma",
             "duracionHoverMs": 400,
             "cambioPx": {
-              "hover": 89.67,
-              "activo": 7.34,
-              "foco": 98.94,
+              "hover": 90.56,
+              "activo": 8.44,
+              "foco": 99.83,
               "deshabilitado": 6.76,
               "deshabilitadoHover": 0
             }
@@ -191,10 +192,10 @@
             "variante": "enlace",
             "duracionHoverMs": 560,
             "cambioPx": {
-              "hover": 2.6,
-              "activo": 2.94,
-              "foco": 14.39,
-              "deshabilitado": 6.51,
+              "hover": 2.62,
+              "activo": 2.95,
+              "foco": 14.41,
+              "deshabilitado": 6.53,
               "deshabilitadoHover": 0
             }
           },
@@ -216,7 +217,7 @@
             "duracionHoverMs": 900,
             "cambioPx": {
               "hover": 93.08,
-              "activo": 6.58,
+              "activo": 5.32,
               "foco": 104.16,
               "deshabilitado": 93.08,
               "deshabilitadoHover": 0
@@ -239,10 +240,10 @@
             "variante": "enlace",
             "duracionHoverMs": 1260,
             "cambioPx": {
-              "hover": 2.6,
-              "activo": 2.3,
-              "foco": 14.35,
-              "deshabilitado": 6.59,
+              "hover": 2.62,
+              "activo": 2.31,
+              "foco": 14.37,
+              "deshabilitado": 6.61,
               "deshabilitadoHover": 0
             }
           },
@@ -257,6 +258,54 @@
               "deshabilitado": 2.31,
               "deshabilitadoHover": 0
             }
+          },
+          {
+            "estilo": "fricode",
+            "variante": "solido",
+            "duracionHoverMs": 320,
+            "cambioPx": {
+              "hover": 12.22,
+              "activo": 7.19,
+              "foco": 21.28,
+              "deshabilitado": 88.25,
+              "deshabilitadoHover": 0
+            }
+          },
+          {
+            "estilo": "fricode",
+            "variante": "fantasma",
+            "duracionHoverMs": 320,
+            "cambioPx": {
+              "hover": 90.46,
+              "activo": 11.69,
+              "foco": 99.64,
+              "deshabilitado": 6.67,
+              "deshabilitadoHover": 0
+            }
+          },
+          {
+            "estilo": "fricode",
+            "variante": "enlace",
+            "duracionHoverMs": 448,
+            "cambioPx": {
+              "hover": 2.6,
+              "activo": 3.11,
+              "foco": 14.23,
+              "deshabilitado": 6.42,
+              "deshabilitadoHover": 0
+            }
+          },
+          {
+            "estilo": "fricode",
+            "variante": "orbita",
+            "duracionHoverMs": 320,
+            "cambioPx": {
+              "hover": 18.69,
+              "activo": 3.51,
+              "foco": 26.72,
+              "deshabilitado": 2.37,
+              "deshabilitadoHover": 0
+            }
           }
         ]
       }
@@ -264,35 +313,35 @@
     {
       "nombre": "Movimiento reducido",
       "estado": "ok",
-      "detalle": "24 elementos: 0 se desplazaron con el puntero; duración máxima de transición/animación 0.01 ms (límite 200 ms)"
+      "detalle": "30 elementos: 0 se desplazaron con el puntero; duración máxima de transición/animación 0.01 ms (límite 200 ms)"
     },
     {
       "nombre": "Rendimiento",
       "estado": "ok",
-      "detalle": "Interacción de 3 s. CPU 1×: 59.7 fps / p95 16.8 ms / 0 long tasks. CPU 4× (gama baja simulada), 3 corridas: 59.7 fps / p95 16.7 ms / 0 long tasks · 58.5 fps / p95 16.7 ms / 0 long tasks · 59.1 fps / p95 16.8 ms / 0 long tasks. Criterio: mediana ≥55 fps y long tasks en ≤1 de 3 corridas.",
+      "detalle": "Interacción de 3 s. CPU 1×: 60.0 fps / p95 16.8 ms / 0 long tasks. CPU 4× (gama baja simulada), 3 corridas: 59.4 fps / p95 16.7 ms / 0 long tasks · 60.0 fps / p95 16.8 ms / 0 long tasks · 59.7 fps / p95 16.7 ms / 0 long tasks. Criterio: mediana ≥55 fps y long tasks en ≤1 de 3 corridas.",
       "datos": {
         "normal": {
-          "fps": 59.68583661446696,
+          "fps": 60.005134129123334,
           "p95": 16.799999999999727,
           "largos": 0,
-          "frames": 188
+          "frames": 187
         },
         "lentos": [
           {
-            "fps": 59.68632929074861,
+            "fps": 59.37421462679065,
             "p95": 16.700000000000273,
             "largos": 0,
-            "frames": 188
+            "frames": 189
           },
           {
-            "fps": 58.48156277356121,
-            "p95": 16.700000000000273,
+            "fps": 60.00190482237531,
+            "p95": 16.799999999999727,
             "largos": 0,
-            "frames": 192
+            "frames": 189
           },
           {
-            "fps": 59.066191636977315,
-            "p95": 16.800000000000182,
+            "fps": 59.68633410325547,
+            "p95": 16.700000000000273,
             "largos": 0,
             "frames": 189
           }
@@ -302,30 +351,30 @@
     {
       "nombre": "Paridad HTML / React",
       "estado": "ok",
-      "detalle": "24 botones: 0 con marcado distinto; diferencia de píxeles a 1280 px por intento: 0.000 %"
+      "detalle": "30 botones: 0 con marcado distinto; diferencia de píxeles a 1280 px por intento: 0.000 %"
     },
     {
       "nombre": "Peso",
       "estado": "ok",
-      "detalle": "JS por entrada (incluye el núcleo que importa): core 2.99 KB · html 3.42 KB · react 3.62 KB — máx. 3.62 / 4 KB · CSS 1.29 / 2 KB (gzip; React no incluido, es dependencia externa)",
+      "detalle": "JS por entrada (incluye el núcleo que importa): core 2.99 KB · html 3.42 KB · react 3.62 KB — máx. 3.62 / 4 KB · CSS 1.39 / 2 KB (gzip; React no incluido, es dependencia externa)",
       "datos": {
         "rutas": {
           "core": 2.9921875,
           "html": 3.419921875,
           "react": 3.6181640625
         },
-        "css": 1.2900390625
+        "css": 1.39453125
       }
     },
     {
       "nombre": "Archivo único (artefacto)",
       "estado": "ok",
-      "detalle": "21.4 KB, sin archivos locales; 24 botones renderizados; consola limpia y estilos aplicados"
+      "detalle": "24.3 KB, sin archivos locales; 30 botones renderizados; consola limpia y estilos aplicados"
     },
     {
       "nombre": "Contrato público",
       "estado": "ok",
-      "detalle": "api.json coincide con el paquete construido (v0.1.0); CHANGELOG con entrada para 0.1.0"
+      "detalle": "api.json coincide con el paquete construido (v0.2.0); CHANGELOG con entrada para 0.2.0"
     },
     {
       "nombre": "Navegadores",
@@ -335,14 +384,14 @@
     {
       "nombre": "Evaluación visual",
       "estado": "pendiente",
-      "detalle": "Director: media 3.88/5 (Fidelidad visual 4, Iluminación 4, Profundidad 3, Suavidad de animaciones 4, Consistencia tipográfica 4, Composición 4, Responsive 4, UX 4). Falta la aprobación visual del usuario.",
+      "detalle": "Director: media 4.00/5 (Fidelidad visual 4, Iluminación 4, Profundidad 4, Suavidad de animaciones 4, Consistencia tipográfica 4, Composición 4, Responsive 4, UX 4). Falta la aprobación visual del usuario.",
       "datos": {
         "registrada": true,
-        "media": 3.88,
+        "media": 4,
         "puntajes": {
           "Fidelidad visual": 4,
           "Iluminación": 4,
-          "Profundidad": 3,
+          "Profundidad": 4,
           "Suavidad de animaciones": 4,
           "Consistencia tipográfica": 4,
           "Composición": 4,

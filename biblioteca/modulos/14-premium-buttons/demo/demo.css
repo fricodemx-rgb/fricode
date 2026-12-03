@@ -48,6 +48,8 @@ body {
   margin: 0 auto clamp(2rem, 6vw, 4.5rem);
   padding: 0 clamp(1rem, 4vw, 3rem);
 }
+/* Con un número impar de paneles, el último ocupa la fila completa en vez de dejar medio hueco. */
+.demo-rejilla > :last-child:nth-child(odd) { grid-column: 1 / -1; }
 .demo-panel {
   display: grid;
   align-content: center;

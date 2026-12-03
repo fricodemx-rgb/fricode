@@ -1,5 +1,5 @@
 /**
- * Banco de revisión: todas las variantes, habilitadas y deshabilitadas, en los cuatro estilos.
+ * Banco de revisión: todas las variantes, habilitadas y deshabilitadas, en los cinco estilos.
  * Usa el adaptador HTML (<fc-boton>) y su API pública. La QA captura aquí cada estado.
  */
 import '../html';

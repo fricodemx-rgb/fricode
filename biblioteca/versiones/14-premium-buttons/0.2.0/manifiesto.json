@@ -1,0 +1,43 @@
+{
+  "modulo": "14-premium-buttons",
+  "version": "0.2.0",
+  "estado": "En revisión visual",
+  "fecha": "2026-12-03T00:35:52.322Z",
+  "peerDependencies": {
+    "react": ">=19"
+  },
+  "qa": {
+    "fecha": "2026-12-03T00:35:45.393Z",
+    "version": "0.2.0",
+    "aprobado": false,
+    "pruebas": {
+      "Consola limpia": "ok",
+      "Registro de errores": "ok",
+      "Visual (4 anchos)": "ok",
+      "Sin scroll horizontal": "ok",
+      "Accesibilidad (axe)": "ok",
+      "Teclado y foco visible": "ok",
+      "Clic en deshabilitado": "ok",
+      "Objetivos táctiles": "ok",
+      "Estados interactivos": "ok",
+      "Movimiento reducido": "ok",
+      "Rendimiento": "ok",
+      "Paridad HTML / React": "ok",
+      "Peso": "ok",
+      "Archivo único (artefacto)": "ok",
+      "Contrato público": "ok",
+      "Navegadores": "no ejecutado",
+      "Evaluación visual": "pendiente",
+      "Estado declarado": "ok"
+    }
+  },
+  "archivos": {
+    "core-B-8lUzCd.js": "sha256-g1e2qxIRKRvTY96D+yDTNCW0BK+8QDuyujkV8qKxDfA=",
+    "core.js": "sha256-APZoDY5ULm/3n+cFI36mX3j2WQXpElbnEPXh1597OK8=",
+    "estilos.css": "sha256-b42A/5fAu65RGYpCH9Cv2k0TYt8kli7BPDB1npAlcT0=",
+    "html.js": "sha256-FjCuduzE4U8Yfb4nsjrRHNRhEgJmvMJAd6V4co7FbSU=",
+    "react.js": "sha256-VPj0Od3u0X/h9YWBs09gRFOFO34bu4w6t5SWw5g57L4=",
+    "demo.html": "sha256-cBUNQLBlK7YGky4Fnm/gwNGDcS+vQrQPYMBk/wgUJd0=",
+    "api.json": "sha256-BYaAQzlE4kWNq4VJKbtvcKLOj2oDNsfxynDoKbAD1c4="
+  }
+}

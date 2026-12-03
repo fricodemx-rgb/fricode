@@ -1,30 +1,31 @@
 {
   "modulo": "14-premium-buttons",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "rubrica": "1.0.0",
   "director": {
-    "fecha": "2026-12-02",
-    "metodo": "Revisión de las 4 hojas de estados y tiras de animación (qa/revision/) y de las capturas a 390, 768, 1280 y 1920 px (qa/referencia/, idénticas a las de la corrida), contrastadas con las mediciones automáticas del reporte de QA.",
+    "fecha": "2026-12-03",
+    "metodo": "Revisión de las 5 hojas de estados y tiras de animación (qa/revision/) y de las capturas a 390, 768, 1280 y 1920 px, contrastadas con las mediciones automáticas del reporte de QA.",
     "evidencia": [
       "revision/corporativo-azul.png",
       "revision/lujo-editorial.png",
       "revision/aventura-bento.png",
       "revision/cinematico-surreal.png",
+      "revision/fricode.png",
       "referencia/390.png",
       "referencia/1280.png"
     ],
     "criterios": {
       "fidelidad": {
         "puntaje": 4,
-        "nota": "Cada estilo se reconoce sin leer el título: Corporativo con esquinas rectas y azul marino, Lujo con píldora y cobre, Bento con píldora y azul eléctrico, Cinemático con blanco sobre carbón y acento durazno. Todo sale de tokens --fc-*. No llega a 5 porque el botón aún no usa rasgos de firma de cada estilo (p. ej. la itálica serif de Lujo en el enlace editorial)."
+        "nota": "Cinco estilos reconocibles sin leer el título. Nuevo: Fricode usa los valores reales de su sitio (píldora, Inter, 0.32s, botón blanco que se eleva 2px con su sombra y anillo, fantasma que se llena de blanco). No llega a 5: los botones aún no usan rasgos de firma como la itálica serif de Lujo en el enlace o el brillo diagonal de Fricode."
       },
       "iluminacion": {
         "puntaje": 4,
         "nota": "Componente plano: no hay luz simulada, así que se evalúa la jerarquía tonal. Sólido > fantasma > enlace se lee al instante en los cuatro estilos, también en oscuro. El deshabilitado baja de valor de forma uniforme (opacidad 0.42)."
       },
       "profundidad": {
-        "puntaje": 3,
-        "nota": "Hay capas reales (relleno que sube, etiqueta que rueda, disco que se revela y paralaje magnético de la etiqueta), pero en reposo todo es plano: no hay elevación ni sombra de contacto, y el paralaje no se aprecia en capturas fijas. Correcto, no destaca. Propuesta para 0.2: sombra de contacto sutil en hover de sólido y fantasma (solo en estilos claros) y capturar el paralaje en la tira de animación."
+        "puntaje": 4,
+        "nota": "Corregido desde 3: sólido y fantasma se separan del plano en hover y foco con la sombra y la elevación de cada estilo (−1px y sombra suave en los claros; −2px y la sombra real del sitio en Fricode). Se ve en las hojas: hover, activo y foco. Cinemático no se eleva a propósito (su ficha: cero sombras). No llega a 5: el paralaje magnético sigue sin verse en capturas fijas."
       },
       "reflejos": {
         "na": "El botón no usa materiales especulares (vidrio, metal, brillo). Los reflejos se evaluarán en Liquid Glass (módulo 01) y Glassmorphism (módulo 02)."
@@ -34,7 +35,7 @@
       },
       "suavidad": {
         "puntaje": 4,
-        "nota": "60 fps a CPU 1× y ≈59–60 fps a CPU 4×, 0 long tasks. Las tiras muestran curvas progresivas sin saltos. Corregido en esta revisión: el icono de la órbita se 'disolvía' a medio camino (75 ms en Corporativo, 270 ms en Cinemático); ahora un disco con el icono invertido se revela con clip-path y ambos aparecen juntos en cada frame. No llega a 5: la salida del hover usa la misma curva que la entrada (sin asimetría) y en los estilos píldora el borde redondeado del relleno deja dos 'medias lunas' oscuras entre el 30 y el 50 %."
+        "nota": "60 fps a CPU 1× y ≈59–60 fps a CPU 4×, 0 long tasks, también con la sombra animada. Corregido: el relleno ya no deja 'medias lunas' en los estilos píldora (en las tiras, el borde superior del relleno es recto a 96 y 240 ms). Implementado: la salida dura el 60 % de la entrada. No llega a 5: la tira solo captura la entrada, así que la asimetría no tiene evidencia visual todavía."
       },
       "tipografia": {
         "puntaje": 4,
@@ -53,7 +54,35 @@
         "nota": "Cada estado es perceptible y medido: hover y foco cambian ≥ 2 % del área; la presión escala a 0.97; el deshabilitado no responde al hover (0 píxeles) ni recibe foco. Corregido en esta revisión: el enlace terminaba el hover idéntico al reposo; ahora el subrayado pasa del 40 % al 100 % y se queda. Falta un estado de carga (pendiente para una versión futura si un proyecto lo necesita)."
       }
     },
-    "veredicto": "Apto para revisión visual del usuario. No apto aún para Verificado: Profundidad en 3 (mínimo 4) y navegadores Firefox/WebKit sin ejecutar."
+    "veredicto": "Apto para revisión visual del usuario: todos los criterios ≥ 4 (dos N/A justificados). Para Verificado faltan tu aprobación de v0.2.0 y ejecutar Firefox y WebKit (no instalados en este entorno)."
   },
-  "usuario": null
+  "usuario": null,
+  "historial": [
+    {
+      "version": "0.1.0",
+      "director": {
+        "fecha": "2026-12-02",
+        "puntajes": {
+          "fidelidad": 4,
+          "iluminacion": 4,
+          "profundidad": 3,
+          "reflejos": "N/A",
+          "refraccion": "N/A",
+          "suavidad": 4,
+          "tipografia": 4,
+          "composicion": 4,
+          "responsive": 4,
+          "ux": 4
+        },
+        "veredicto": "Apto para revisión visual del usuario. No apto aún para Verificado: Profundidad en 3 (mínimo 4) y navegadores Firefox/WebKit sin ejecutar."
+      },
+      "usuario": {
+        "aprobado": true,
+        "fecha": "2026-12-03",
+        "como": "Por chat. Revisó la demo interactiva, las 4 hojas de revisión, las capturas a 4 anchos y el PDF de la biblioteca de estilos, y respondió: \"ok continua\".",
+        "puntajes": null,
+        "nota": "Aprobación general de la dirección, sin calificación por criterio. No cambia el estado: v0.1.0 tenía Profundidad 3 (< 4) y Navegadores sin ejecutar."
+      }
+    }
+  ]
 }

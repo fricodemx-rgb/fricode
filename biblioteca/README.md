@@ -2,7 +2,7 @@
 
 Componentes reutilizables y verificados para los proyectos de Fricode. Se construye por etapas, con código real y pruebas reales.
 
-> **Estado actual: Etapa 0 (cimientos) construida; está pendiente tu revisión.** Hay **un** componente: `14 Premium Buttons v0.1.0`, en estado **En revisión visual**. No hay ningún componente `Verificado` todavía. El estado real de cada módulo vive en su `modulo.json` y lo comprueba la QA.
+> **Estado actual: Etapa 1 en curso.** La Etapa 0 (cimientos) quedó aprobada por chat el 2026-12-03. Hay **un** componente: `14 Premium Buttons v0.2.0`, en estado **En revisión visual** (con cinco estilos, incluido Fricode). No hay ningún componente `Verificado` todavía. El estado real de cada módulo vive en su `modulo.json` y lo comprueba la QA.
 
 ---
 
@@ -166,7 +166,7 @@ La QA técnica no aprueba un componente por sí sola. Son tres capas:
 | 11 | Premium Navigation | 2 | Pendiente |
 | 12 | Hero Sections | 2 | Pendiente |
 | 13 | Interactive Cards | 2 | Pendiente |
-| 14 | [Premium Buttons](modulos/14-premium-buttons/README.md) | 0 → 1 | **En revisión visual · v0.1.0** |
+| 14 | [Premium Buttons](modulos/14-premium-buttons/README.md) | 0 → 1 | **En revisión visual · v0.2.0** |
 | 15 | Responsive Layouts | 1 | Pendiente |
 | 16 | Background Effects | 1 (CSS) / 5 (WebGL) | Pendiente |
 | 17 | Dashboard Components | 6 | Pendiente |
@@ -201,8 +201,8 @@ Cada etapa termina con una **página piloto** que combina sus módulos, para pro
 
 | Etapa | Objetivo | Módulos | Aprendizaje y técnica clave | Piloto |
 |---|---|---|---|---|
-| **0. Cimientos** ✔ construida, pendiente de tu revisión | Infraestructura | Lab, tokens, núcleo + adaptadores, QA, versionado, estados, evaluación visual · primer componente: 14 Buttons | Vite + TS, Playwright, axe-core, medición de fps, Web Animations API | El Lab funcionando con el botón premium |
-| **1. Fundamentos sin dependencias** | Dominar CSS moderno | 14 Buttons (cierre) · 02 Glassmorphism · 03 Neumorphism · 15 Layouts · 16 Backgrounds (CSS) | `clamp()`, container queries, scroll-driven animations, `@property`, grano con SVG | Landing estática premium |
+| **0. Cimientos** ✔ aprobada (2026-12-03) | Infraestructura | Lab, tokens, núcleo + adaptadores, QA, versionado, estados, evaluación visual · primer componente: 14 Buttons | Vite + TS, Playwright, axe-core, medición de fps, Web Animations API | El Lab funcionando con el botón premium |
+| **1. Fundamentos sin dependencias** · en curso | Dominar CSS moderno | 14 Buttons (cierre) · 02 Glassmorphism · 03 Neumorphism · 15 Layouts · 16 Backgrounds (CSS) | `clamp()`, container queries, scroll-driven animations, `@property`, grano con SVG | Landing estática premium |
 | **2. Motion** | Coreografía con GSAP | 04 GSAP · 05 Scroll · 06 Typography · 07 Cursor · 11 Navigation · 12 Hero · 13 Cards | Timelines, ScrollTrigger, SplitText, Lenis, magnetismo | Página narrativa con scroll storytelling |
 | **3. Materiales ópticos** | Cristal real | 01 Liquid Glass · 18 Luxury UI | `feDisplacementMap`, mapas de desplazamiento, especulares, fallbacks | Rediseño de **Tours Salinas** (Lujo Editorial + buscador de Liquid Glass) |
 | **4. Transiciones** | Navegación cinematográfica | 08 Page Transitions | View Transitions API, layout animations de Motion | Mini portafolio multipágina |

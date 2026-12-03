@@ -1,0 +1,140 @@
+{
+  "modulo": "14-premium-buttons",
+  "version": "0.2.0",
+  "contrato": {
+    "clasesCss": [
+      "fc-boton",
+      "fc-boton--enlace",
+      "fc-boton--fantasma",
+      "fc-boton--orbita",
+      "fc-boton--solido",
+      "fc-boton__circulo",
+      "fc-boton__icono",
+      "fc-boton__label",
+      "fc-boton__revelado"
+    ],
+    "elementosHtml": {
+      "fc-boton": {
+        "atributos": [
+          "deshabilitado",
+          "etiqueta",
+          "etiqueta-accesible",
+          "href",
+          "icono",
+          "magnetico",
+          "tipo",
+          "variante"
+        ]
+      }
+    },
+    "exportaciones": {
+      "core": [
+        "ICONOS",
+        "PROPIEDADES",
+        "TIPOS",
+        "VARIANTES",
+        "aplicarMagnetico",
+        "describirBoton",
+        "iniciarMagnetico",
+        "normalizarProps",
+        "propsDesdeAtributos"
+      ],
+      "html": [
+        "FcBoton",
+        "registrarFcBoton"
+      ],
+      "react": [
+        "Boton"
+      ]
+    },
+    "propiedades": {
+      "deshabilitado": {
+        "atributo": "deshabilitado",
+        "defecto": false,
+        "descripcion": "Estado deshabilitado (disabled o aria-disabled).",
+        "tipo": "boolean"
+      },
+      "etiqueta": {
+        "atributo": "(contenido de texto) o etiqueta",
+        "descripcion": "Texto visible.",
+        "requerido": true,
+        "tipo": "string"
+      },
+      "etiquetaAccesible": {
+        "atributo": "etiqueta-accesible",
+        "descripcion": "aria-label alternativo.",
+        "tipo": "string"
+      },
+      "href": {
+        "atributo": "href",
+        "descripcion": "Convierte el botón en enlace <a>.",
+        "tipo": "string"
+      },
+      "icono": {
+        "atributo": "icono",
+        "defecto": "según variante",
+        "descripcion": "Icono al final (o dentro del círculo en órbita).",
+        "tipo": "enum",
+        "valores": [
+          "ninguno",
+          "flecha",
+          "abajo",
+          "reproducir"
+        ]
+      },
+      "magnetico": {
+        "atributo": "magnetico",
+        "defecto": 0,
+        "descripcion": "Fuerza del efecto magnético; 0 lo apaga.",
+        "max": 1,
+        "min": 0,
+        "tipo": "number"
+      },
+      "tipo": {
+        "atributo": "tipo",
+        "defecto": "button",
+        "descripcion": "type del <button> (sin efecto con href).",
+        "tipo": "enum",
+        "valores": [
+          "button",
+          "submit",
+          "reset"
+        ]
+      },
+      "variante": {
+        "atributo": "variante",
+        "defecto": "solido",
+        "descripcion": "Estilo visual del botón.",
+        "tipo": "enum",
+        "valores": [
+          "solido",
+          "fantasma",
+          "enlace",
+          "orbita"
+        ]
+      }
+    },
+    "variablesConsumidas": [
+      "--fc-accent",
+      "--fc-dur",
+      "--fc-ease",
+      "--fc-font-text",
+      "--fc-ink",
+      "--fc-line-control",
+      "--fc-on-accent",
+      "--fc-on-strong",
+      "--fc-radius-control",
+      "--fc-sombra-hover",
+      "--fc-strong"
+    ],
+    "variablesPersonalizables": [
+      "--fc-boton-bg",
+      "--fc-boton-borde",
+      "--fc-boton-fg",
+      "--fc-boton-fg-activo",
+      "--fc-boton-relleno",
+      "--fc-boton-t",
+      "--fc-lift"
+    ]
+  }
+}

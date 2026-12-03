@@ -48,4 +48,13 @@ export const PANELES: PanelDemo[] = [
       { titulo: 'Deshabilitado', botones: [{ variante: 'solido', etiqueta: 'Agenda cerrada', deshabilitado: true }, { variante: 'fantasma', etiqueta: 'Pronto', deshabilitado: true }] },
     ],
   },
+  {
+    slug: 'fricode',
+    nombre: 'Fricode',
+    filas: [
+      { titulo: 'Acciones', botones: [{ variante: 'solido', etiqueta: 'Empieza tu proyecto', icono: 'flecha', magnetico: m }, { variante: 'fantasma', etiqueta: 'Cotiza por WhatsApp', magnetico: m }] },
+      { titulo: 'Navegación', botones: [{ variante: 'enlace', etiqueta: 'Ver proyectos', href: '#fricode' }, { variante: 'orbita', etiqueta: 'Cómo trabajamos', magnetico: m }] },
+      { titulo: 'Deshabilitado', botones: [{ variante: 'solido', etiqueta: 'Agenda completa', deshabilitado: true }, { variante: 'fantasma', etiqueta: 'Próximamente', deshabilitado: true }] },
+    ],
+  },
 ];

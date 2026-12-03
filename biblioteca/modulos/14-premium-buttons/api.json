@@ -1,6 +1,6 @@
 {
   "modulo": "14-premium-buttons",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "contrato": {
     "clasesCss": [
       "fc-boton",
@@ -124,6 +124,7 @@
       "--fc-on-accent",
       "--fc-on-strong",
       "--fc-radius-control",
+      "--fc-sombra-hover",
       "--fc-strong"
     ],
     "variablesPersonalizables": [
@@ -131,7 +132,9 @@
       "--fc-boton-borde",
       "--fc-boton-fg",
       "--fc-boton-fg-activo",
-      "--fc-boton-relleno"
+      "--fc-boton-relleno",
+      "--fc-boton-t",
+      "--fc-lift"
     ]
   }
 }

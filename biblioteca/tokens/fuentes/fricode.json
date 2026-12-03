@@ -1,0 +1,247 @@
+{
+  "name": "Estilo · Fricode",
+  "version": 1,
+  "color": {
+    "themes": [
+      {
+        "id": "dark",
+        "name": "Oscuro"
+      }
+    ],
+    "tokens": [
+      {
+        "name": "void",
+        "value": "#020202",
+        "usage": "Fondo de página."
+      },
+      {
+        "name": "void-soft",
+        "value": "#0B0B0D",
+        "usage": "Fondo de secciones alternas."
+      },
+      {
+        "name": "surface",
+        "value": "#16181D",
+        "usage": "Tarjetas."
+      },
+      {
+        "name": "surface-high",
+        "value": "#1B1E24",
+        "usage": "Tarjetas elevadas y estado hover."
+      },
+      {
+        "name": "ink",
+        "value": "#FFFFFF",
+        "usage": "Texto principal y fondo del botón primario (texto negro encima). 20.7:1 sobre void."
+      },
+      {
+        "name": "muted",
+        "value": "#9DA0A8",
+        "usage": "Texto secundario. 7.9:1 sobre void, 6.4:1 sobre surface-high."
+      },
+      {
+        "name": "line",
+        "value": "rgba(255,255,255,0.13)",
+        "usage": "Divisores. Solo decorativo (1.3:1)."
+      },
+      {
+        "name": "card-border",
+        "value": "rgba(255,255,255,0.14)",
+        "usage": "Borde de tarjeta. Solo decorativo."
+      },
+      {
+        "name": "edge-light",
+        "value": "rgba(255,255,255,0.07)",
+        "usage": "Filo de luz superior en tarjetas y vidrio."
+      },
+      {
+        "name": "line-control",
+        "value": "rgba(255,255,255,0.40)",
+        "usage": "Ajuste del estudio: borde de campos y botón fantasma (≥3:1 sobre void)."
+      },
+      {
+        "name": "glass",
+        "value": "rgba(8,8,8,0.32)",
+        "usage": "Nav flotante y paneles de vidrio, con blur(6px) saturate(150%)."
+      },
+      {
+        "name": "brand-purple",
+        "value": "#7D2E9C",
+        "usage": "Logo </> y luz de aurora. 2.7:1 sobre void: NUNCA para texto ni como único indicador."
+      },
+      {
+        "name": "metal",
+        "value": "#9A9A9A",
+        "usage": "Gris metálico del logo."
+      },
+      {
+        "name": "focus-ring",
+        "value": "#A35BC4",
+        "usage": "Ajuste del estudio: anillo de foco. 4.8:1 sobre void, 3.9:1 sobre surface-high. El sitio usa #7D2E9C (2.7:1), que no cumple WCAG 2.2."
+      }
+    ]
+  },
+  "type": {
+    "fonts": [],
+    "families": {
+      "sans": "Inter, system-ui, -apple-system, sans-serif"
+    },
+    "groups": [
+      {
+        "name": "Texto",
+        "family": "sans",
+        "styles": [
+          {
+            "name": "display",
+            "fontSize": "94px",
+            "lineHeight": 0.95,
+            "fontWeight": 800,
+            "letterSpacing": "-0.06em",
+            "sample": "Tu idea, nuestro código",
+            "usage": "H1 del hero: clamp(48px, 8vw, 94px); ≤700px clamp(42px, 13vw, 72px); ≤480px clamp(36px, 11vw, 56px). Con brillo de degradado (280%, 9.5s)."
+          },
+          {
+            "name": "h2",
+            "fontSize": "66px",
+            "lineHeight": 1.0,
+            "fontWeight": 700,
+            "letterSpacing": "-0.05em",
+            "sample": "Software a la medida de tu negocio",
+            "usage": "Títulos de sección: clamp(34px, 6vw, 66px). Peso propuesto."
+          },
+          {
+            "name": "h3",
+            "fontSize": "34px",
+            "lineHeight": 1.1,
+            "fontWeight": 700,
+            "letterSpacing": "-0.04em",
+            "sample": "Sistemas de reservas",
+            "usage": "Título de tarjeta de servicio (móvil 25px). Peso e interlineado propuestos."
+          },
+          {
+            "name": "lead",
+            "fontSize": "22px",
+            "lineHeight": 1.8,
+            "fontWeight": 400,
+            "sample": "Diseñamos y programamos sitios, sistemas y apps para negocios en México.",
+            "usage": "Entradilla .large en muted: clamp(17px, 2vw, 22px)."
+          },
+          {
+            "name": "button",
+            "fontSize": "15px",
+            "lineHeight": 1.2,
+            "fontWeight": 600,
+            "sample": "Empieza tu proyecto",
+            "usage": "Botón, con relleno de 18px × 36px. Tamaño propuesto; el peso es del sitio."
+          },
+          {
+            "name": "nav-button",
+            "fontSize": "13.5px",
+            "lineHeight": 1.2,
+            "fontWeight": 600,
+            "sample": "Cotiza",
+            "usage": "Botón del nav, con relleno de 13px × 26px."
+          }
+        ]
+      }
+    ]
+  },
+  "spacing": {
+    "tokens": [
+      {
+        "name": "grid",
+        "value": "72px",
+        "usage": "Celda de la rejilla técnica (48px a ≤640px), líneas al 5.5 %, máscara radial y desplazamiento de 34s."
+      },
+      {
+        "name": "nav-height",
+        "value": "66px",
+        "usage": "Alto del nav flotante (del sitio)."
+      },
+      {
+        "name": "container",
+        "value": "1220px",
+        "usage": "Ancho máximo del nav y del contenido (del sitio)."
+      },
+      {
+        "name": "section-pad-y",
+        "value": "150px",
+        "usage": "Relleno vertical de sección en escritorio (min-height 100vh). ≤700px 120px; ≤480px 100px."
+      },
+      {
+        "name": "section-pad-x",
+        "value": "24px",
+        "usage": "Relleno lateral de sección en escritorio. Tableta 28px; ≤700px 20px; ≤480px 16px."
+      },
+      {
+        "name": "button-pad",
+        "value": "18px 36px",
+        "usage": "Relleno del botón; el grande de contacto usa 20px 42px."
+      }
+    ]
+  },
+  "shadow": {
+    "note": "Sombras del CSS de fricode.com.mx. El nav no lleva sombra.",
+    "tokens": [
+      {
+        "name": "shadow-card",
+        "value": "inset 0 1px 0 rgba(255,255,255,0.07), 0 22px 48px -30px rgba(0,0,0,0.9)",
+        "usage": "Tarjeta: filo de luz cenital y sombra larga y apretada. Va con borde card-border y fondo linear-gradient(180deg, rgba(255,255,255,.05), transparent 44%)."
+      },
+      {
+        "name": "shadow-button",
+        "value": "inset 0 1px 0 rgba(255,255,255,0.65), 0 8px 22px -10px rgba(0,0,0,0.9)",
+        "usage": "Botón blanco en reposo."
+      },
+      {
+        "name": "shadow-button-hover",
+        "value": "0 16px 34px -12px rgba(0,0,0,0.95), 0 0 0 1px rgba(255,255,255,0.14)",
+        "usage": "Botón blanco al hover, junto con translateY(-2px)."
+      },
+      {
+        "name": "shadow-menu",
+        "value": "0 24px 60px -20px rgba(0,0,0,0.85)",
+        "usage": "Menú desplegable, sobre fondo rgba(12,12,14,.97)."
+      }
+    ]
+  },
+  "radius": {
+    "tokens": [
+      {
+        "name": "radius-pill",
+        "value": "999px",
+        "usage": "Nav flotante y todos los botones."
+      },
+      {
+        "name": "radius-contact",
+        "value": "44px",
+        "usage": "Tarjeta de contacto (móvil 28px)."
+      },
+      {
+        "name": "radius-card",
+        "value": "38px",
+        "usage": "Tarjeta de servicio."
+      },
+      {
+        "name": "radius-modal",
+        "value": "32px",
+        "usage": "Modal."
+      },
+      {
+        "name": "radius-panel",
+        "value": "22px",
+        "usage": "FAQ y tarjeta de reseña."
+      },
+      {
+        "name": "radius-menu",
+        "value": "16px",
+        "usage": "Menú desplegable (sus opciones 11px)."
+      },
+      {
+        "name": "radius-field",
+        "value": "12px",
+        "usage": "Campos del formulario de proyecto (los de reseña, 14px)."
+      }
+    ]
+  }
+}

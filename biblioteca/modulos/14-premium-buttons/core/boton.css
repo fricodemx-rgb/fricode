@@ -3,7 +3,12 @@
    adopta cualquier estilo de la biblioteca vía [data-estilo] en un ancestro.
 
    Estados: reposo · hover · active (presión) · focus-visible · disabled.
-   Animaciones solo con transform / translate / scale / opacity → compositor (GPU). */
+   Movimiento con transform / translate / scale / opacity / clip-path (compositor). La única excepción es
+   la sombra de elevación (box-shadow) de sólido y fantasma: un repintado del tamaño del botón,
+   medido en la prueba de rendimiento.
+
+   Ritmo asimétrico: la entrada dura --fc-dur y la salida el 60 % (--fc-boton-t cambia con el estado).
+   El botón responde rápido cuando lo sueltas y se toma su tiempo cuando lo invitas. */
 
 fc-boton { display: contents; }
 
@@ -13,6 +18,7 @@ fc-boton { display: contents; }
   --fc-boton-relleno: var(--fc-strong);
   --fc-boton-fg-activo: var(--fc-on-strong);
   --fc-boton-borde: transparent;
+  --fc-boton-t: calc(var(--fc-dur) * 0.6);
 
   position: relative;
   isolation: isolate;
@@ -35,22 +41,27 @@ fc-boton { display: contents; }
   user-select: none;
   -webkit-tap-highlight-color: transparent;
   transition:
-    color var(--fc-dur) var(--fc-ease),
-    border-color var(--fc-dur) var(--fc-ease),
+    color var(--fc-boton-t) var(--fc-ease),
+    border-color var(--fc-boton-t) var(--fc-ease),
+    transform var(--fc-boton-t) var(--fc-ease),
+    box-shadow var(--fc-boton-t) var(--fc-ease),
     scale 0.18s var(--fc-ease),
     opacity 0.2s ease;
 }
+.fc-boton:not(:disabled, [aria-disabled='true']):is(:hover, :focus-visible) { --fc-boton-t: var(--fc-dur); }
 
-/* Capa de relleno: sube desde abajo en hover/foco. */
+/* Capa de relleno: sube desde abajo en hover/foco. Es un rectángulo sin radio: el overflow del botón
+   ya lo recorta a su forma. Con radio propio, en los estilos píldora el borde curvo del relleno dejaba
+   dos "medias lunas" del fondo entre el 30 y el 50 % del recorrido. */
 .fc-boton::before {
   content: '';
   position: absolute;
   inset: -1px;
   z-index: -1;
-  border-radius: inherit;
+  border-radius: 0;
   background: var(--fc-boton-relleno);
   transform: translate3d(0, 101%, 0);
-  transition: transform var(--fc-dur) var(--fc-ease);
+  transition: transform var(--fc-boton-t) var(--fc-ease);
 }
 
 /* Etiqueta con "roll": el texto sale hacia arriba y entra su copia desde abajo. */
@@ -64,7 +75,7 @@ fc-boton { display: contents; }
 .fc-boton__label > span {
   position: relative;
   display: inline-block;
-  transition: transform var(--fc-dur) var(--fc-ease);
+  transition: transform var(--fc-boton-t) var(--fc-ease);
 }
 .fc-boton__label > span[data-text]::after {
   content: attr(data-text);
@@ -78,7 +89,7 @@ fc-boton { display: contents; }
   width: 1.125rem;
   height: 1.125rem;
   flex: none;
-  transition: transform var(--fc-dur) var(--fc-ease);
+  transition: transform var(--fc-boton-t) var(--fc-ease);
 }
 
 /* ── Estados interactivos (nunca en deshabilitado) ─────────────── */
@@ -97,7 +108,7 @@ fc-boton { display: contents; }
 }
 
 /* Active: presión física sutil. `scale` es independiente del `translate` magnético. */
-.fc-boton:not(:disabled, [aria-disabled='true']):active { scale: 0.97; transition-duration: var(--fc-dur), var(--fc-dur), 0.08s, 0.2s; }
+.fc-boton:not(:disabled, [aria-disabled='true']):active { scale: 0.97; transition-duration: var(--fc-boton-t), var(--fc-boton-t), var(--fc-boton-t), var(--fc-boton-t), 0.08s, 0.2s; }
 
 /* Disabled: atenuado, sin relleno, sin magnetismo (lo bloquea el núcleo JS), sin cursor de acción. */
 .fc-boton:is(:disabled, [aria-disabled='true']) {
@@ -118,6 +129,20 @@ fc-boton { display: contents; }
 /* Fantasma: borde fino (≥3:1 con el fondo), se rellena en hover. */
 .fc-boton--fantasma { --fc-boton-borde: var(--fc-line-control); }
 
+/* Elevación (sólido y fantasma): en hover o foco el botón se separa del plano con la sombra y el
+   desplazamiento de cada estilo (--fc-sombra-hover, --fc-lift). Cinemático no se eleva: su profundidad es la imagen.
+   `transform` se compone con el `translate` del magnetismo y el `scale` de la presión: no se pisan. */
+@media (hover: hover) {
+  .fc-boton:is(.fc-boton--solido, .fc-boton--fantasma):not(:disabled, [aria-disabled='true']):hover {
+    transform: translate3d(0, var(--fc-lift, 0px), 0);
+    box-shadow: var(--fc-sombra-hover, none);
+  }
+}
+.fc-boton:is(.fc-boton--solido, .fc-boton--fantasma):focus-visible {
+  transform: translate3d(0, var(--fc-lift, 0px), 0);
+  box-shadow: var(--fc-sombra-hover, none);
+}
+
 /* Enlace editorial: el subrayado se retira y vuelve a dibujarse; la flecha avanza. */
 .fc-boton--enlace {
   min-height: 44px;
@@ -134,7 +159,7 @@ fc-boton { display: contents; }
   opacity: 0.4;
   transform: scaleX(1);
   transform-origin: right;
-  transition: transform var(--fc-dur) var(--fc-ease), opacity var(--fc-dur) var(--fc-ease);
+  transition: transform var(--fc-boton-t) var(--fc-ease), opacity var(--fc-boton-t) var(--fc-ease);
 }
 @media (hover: hover) {
   .fc-boton--enlace:not(:disabled, [aria-disabled='true']):hover { color: var(--fc-ink); }
@@ -176,7 +201,7 @@ fc-boton { display: contents; }
   flex: none;
   border: 1px solid var(--fc-line-control);
   border-radius: 50%;
-  transition: border-color var(--fc-dur) var(--fc-ease);
+  transition: border-color var(--fc-boton-t) var(--fc-ease);
 }
 /* Disco de relleno con el icono invertido. Se revela desde el centro con clip-path: el disco y su icono
    aparecen juntos en cada frame (antes el icono cambiaba de color a destiempo y se "disolvía" a medio camino). */
@@ -189,7 +214,7 @@ fc-boton { display: contents; }
   background: var(--fc-strong);
   color: var(--fc-on-strong);
   clip-path: circle(0 at 50% 50%);
-  transition: clip-path var(--fc-dur) var(--fc-ease);
+  transition: clip-path var(--fc-boton-t) var(--fc-ease);
 }
 @media (hover: hover) {
   .fc-boton--orbita:not(:disabled, [aria-disabled='true']):hover { color: var(--fc-ink); }
@@ -218,4 +243,5 @@ fc-boton { display: contents; }
     animation-iteration-count: 1 !important;
   }
   .fc-boton:active { scale: 1; }
+  .fc-boton { --fc-lift: 0px; }
 }

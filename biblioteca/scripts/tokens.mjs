@@ -26,7 +26,7 @@ for (const archivo of readdirSync(join(raiz, 'tokens/fuentes')).sort()) {
   for (const fam of ['spacing', 'radius']) for (const x of t[fam]?.tokens ?? []) lineas.push(`--${x.name}: ${x.value};`);
   for (const x of t.shadow?.tokens ?? []) lineas.push(`--${x.name}: ${valorColor(x, tema)};`);
   for (const [rol, v] of Object.entries(mapa)) lineas.push(`--fc-${rol}: ${ref(v)};`);
-  css += `\n[data-estilo="${slug}"] {\n  ${lineas.join('\n  ')}\n  color-scheme: ${slug === 'cinematico-surreal' ? 'dark' : 'light'};\n}\n`;
+  css += `\n[data-estilo="${slug}"] {\n  ${lineas.join('\n  ')}\n  color-scheme: ${(semantica.esquemaOscuro ?? []).includes(slug) ? 'dark' : 'light'};\n}\n`;
 }
 
 writeFileSync(join(raiz, 'tokens/estilos.css'), css);

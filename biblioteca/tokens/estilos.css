@@ -35,6 +35,8 @@
   --fc-radius-card: var(--radius-lg);
   --fc-ease: cubic-bezier(0.33, 1, 0.68, 1);
   --fc-dur: 0.4s;
+  --fc-sombra-hover: 0 10px 22px -12px rgba(11, 15, 25, 0.35);
+  --fc-lift: -1px;
   color-scheme: light;
 }
 
@@ -69,6 +71,8 @@
   --fc-radius-card: var(--radius-none);
   --fc-ease: cubic-bezier(0.65, 0, 0.35, 1);
   --fc-dur: 0.9s;
+  --fc-sombra-hover: none;
+  --fc-lift: 0px;
   color-scheme: dark;
 }
 
@@ -109,7 +113,63 @@
   --fc-radius-card: var(--radius-md);
   --fc-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --fc-dur: 0.5s;
+  --fc-sombra-hover: 0 10px 24px -12px rgba(30, 42, 71, 0.45);
+  --fc-lift: -1px;
   color-scheme: light;
+}
+
+[data-estilo="fricode"] {
+  --void: #020202;
+  --void-soft: #0B0B0D;
+  --surface: #16181D;
+  --surface-high: #1B1E24;
+  --ink: #FFFFFF;
+  --muted: #9DA0A8;
+  --line: rgba(255,255,255,0.13);
+  --card-border: rgba(255,255,255,0.14);
+  --edge-light: rgba(255,255,255,0.07);
+  --line-control: rgba(255,255,255,0.40);
+  --glass: rgba(8,8,8,0.32);
+  --brand-purple: #7D2E9C;
+  --metal: #9A9A9A;
+  --focus-ring: #A35BC4;
+  --font-sans: Inter, system-ui, -apple-system, sans-serif;
+  --grid: 72px;
+  --nav-height: 66px;
+  --container: 1220px;
+  --section-pad-y: 150px;
+  --section-pad-x: 24px;
+  --button-pad: 18px 36px;
+  --radius-pill: 999px;
+  --radius-contact: 44px;
+  --radius-card: 38px;
+  --radius-modal: 32px;
+  --radius-panel: 22px;
+  --radius-menu: 16px;
+  --radius-field: 12px;
+  --shadow-card: inset 0 1px 0 rgba(255,255,255,0.07), 0 22px 48px -30px rgba(0,0,0,0.9);
+  --shadow-button: inset 0 1px 0 rgba(255,255,255,0.65), 0 8px 22px -10px rgba(0,0,0,0.9);
+  --shadow-button-hover: 0 16px 34px -12px rgba(0,0,0,0.95), 0 0 0 1px rgba(255,255,255,0.14);
+  --shadow-menu: 0 24px 60px -20px rgba(0,0,0,0.85);
+  --fc-ground: var(--void);
+  --fc-surface: var(--surface);
+  --fc-ink: var(--ink);
+  --fc-muted: var(--muted);
+  --fc-accent: #FFFFFF;
+  --fc-on-accent: #000000;
+  --fc-strong: var(--ink);
+  --fc-on-strong: #000000;
+  --fc-line: var(--line);
+  --fc-line-control: var(--line-control);
+  --fc-font-display: var(--font-sans);
+  --fc-font-text: var(--font-sans);
+  --fc-radius-control: var(--radius-pill);
+  --fc-radius-card: var(--radius-card);
+  --fc-ease: cubic-bezier(0.22, 0.9, 0.3, 1);
+  --fc-dur: 0.32s;
+  --fc-sombra-hover: var(--shadow-button-hover);
+  --fc-lift: -2px;
+  color-scheme: dark;
 }
 
 [data-estilo="lujo-editorial"] {
@@ -149,5 +209,7 @@
   --fc-radius-card: var(--radius-md);
   --fc-ease: cubic-bezier(0.16, 1, 0.3, 1);
   --fc-dur: 0.8s;
+  --fc-sombra-hover: 0 14px 30px -16px rgba(28, 35, 38, 0.45);
+  --fc-lift: -1px;
   color-scheme: light;
 }

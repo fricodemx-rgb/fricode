@@ -1,7 +1,7 @@
 {
   "id": "14",
   "nombre": "Premium Buttons",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "estado": "En revisión visual",
   "descripcion": "Botón premium con cuatro variantes (sólido, fantasma, enlace editorial, órbita), estados reposo/hover/activo/foco/deshabilitado y efecto magnético opcional. Un núcleo; adaptadores HTML (<fc-boton>) y React (<Boton>).",
   "produccion": [],
