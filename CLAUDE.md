@@ -34,7 +34,7 @@ Elegidas por el usuario el 2026-12-03 (`skills-lock.json` guarda origen y commit
 No cargues más de 2 o 3 a la vez: `frontend-design` + `impeccable` como base y, según el caso, una de las otras.
 
 **Prioridad:** las reglas de este archivo y la metodología del estudio ganan a cualquier skill. En particular:
-- **Imágenes:** ninguna skill puede meter fotos de stock, renders, escenas o ilustraciones en una sección; solo las imágenes del usuario (ver la regla de imágenes). Por eso a `design-taste-frontend` se le quitaron sus 27 MB de fotos de stock al instalarla (sus iconos SVG, CSS y JS se conservan). Si `npx skills update` las vuelve a bajar, se borran otra vez.
+- **Imágenes:** ninguna skill puede meter fotos de stock, renders, escenas o ilustraciones en una sección; solo las imágenes del usuario (ver la regla de imágenes). Por eso a `design-taste-frontend` se le quitaron sus 27 MB de fotos de stock al instalarla (sus iconos SVG, CSS y JS se conservan). Si `npx skills update` las vuelve a bajar, se borran otra vez. Su script `scripts/photos.mjs` (descarga fotos de Wikimedia y Picsum) no se usa. Su hook `Stop` (`scripts/gate.mjs`) es un control de calidad local que solo actúa si se arranca un build de esa skill (`.taste-skill/build.json`).
 - **Biblioteca primero:** antes de escribir un componente, revisa si existe en `biblioteca/` (botones 14, layouts 15, fondos 16, formularios 19, vidrio 02).
 - **Honestidad técnica y QA:** lo que una skill diga que «verificó» solo cuenta con evidencia ejecutada aquí.
 
