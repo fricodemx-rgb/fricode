@@ -1,0 +1,40 @@
+{
+  "fecha": "2026-12-03T03:37:56.125Z",
+  "pruebas": [
+    {
+      "nombre": "Consola limpia",
+      "estado": "ok",
+      "detalle": "0 errores, 0 warnings, 0 peticiones fallidas en 4 anchos"
+    },
+    {
+      "nombre": "Sin scroll horizontal",
+      "estado": "ok",
+      "detalle": "390, 768, 1280 y 1920 px"
+    },
+    {
+      "nombre": "Accesibilidad (axe)",
+      "estado": "ok",
+      "detalle": "0 violaciones · 1 para revisión manual (color-contrast)"
+    },
+    {
+      "nombre": "Layouts expandidos",
+      "estado": "ok",
+      "detalle": "<fc-…> restantes: 0"
+    },
+    {
+      "nombre": "Teclado en barrios",
+      "estado": "ok",
+      "detalle": "aria-pressed tras Enter en el 3.º: false,false,true,false,false,false; contorno de foco: solid"
+    },
+    {
+      "nombre": "Movimiento reducido",
+      "estado": "ok",
+      "detalle": "animaciones corriendo: 0; duración máxima declarada 450 ms (las transiciones de hover que quedan son de color y sombra, sin desplazamiento)"
+    },
+    {
+      "nombre": "Rendimiento (scroll, CPU 4×)",
+      "estado": "ok",
+      "detalle": "60.6 fps de media, p95 16.8 ms por cuadro, con vidrio (backdrop-filter) y fondo animado"
+    }
+  ]
+}

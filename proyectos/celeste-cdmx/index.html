@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Celeste · La Ciudad de México, a tu ritmo</title>
+<meta name="description" content="Recorridos privados por la Ciudad de México con guías locales: arte, historia y comida, sin prisas ni multitudes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="../../biblioteca/versiones/14-premium-buttons/0.2.0/estilos.css">
+<link rel="stylesheet" href="../../biblioteca/versiones/15-responsive-layouts/0.1.0/estilos.css">
+<link rel="stylesheet" href="../../biblioteca/versiones/16-background-effects/0.1.0/estilos.css">
+<link rel="stylesheet" href="./estilo.css">
+<link rel="stylesheet" href="./fotos.css">
+<script type="module" src="./main.js"></script>
+</head>
+<body data-estilo="celeste-noche">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<header class="nav vidrio">
+  <a class="marca" href="#" aria-label="Celeste, inicio"><i aria-hidden="true"></i>Celeste</a>
+  <nav class="menu" aria-label="Principal">
+    <a href="#experiencias">Experiencias</a>
+    <a href="#barrios">Barrios</a>
+    <a href="#como">Cómo viajamos</a>
+  </nav>
+  <fc-boton variante="solido" icono="flecha" href="#contacto">Reservar</fc-boton>
+</header>
+
+<main id="contenido">
+  <!-- Hero: foto a sangre, degradado a negro, título y buscador de vidrio -->
+  <section class="hero" aria-labelledby="t-hero">
+    <div class="foto hero__foto" data-foto="bellas-artes" role="img" aria-label="Palacio de Bellas Artes al atardecer"></div>
+    <div class="hero__contenido">
+      <p class="eyebrow">Ciudad de México · Experiencias privadas</p>
+      <h1 id="t-hero">La ciudad,<br>a tu <em>ritmo.</em></h1>
+      <p class="bajada">Recorridos privados con guías locales: arte, historia y comida, sin prisas ni multitudes.</p>
+    </div>
+    <form class="buscador vidrio" aria-label="Buscar una experiencia" onsubmit="return false">
+      <label class="campo"><span>Experiencia</span>
+        <select name="experiencia">
+          <option>Centro Histórico</option><option>Roma y Condesa</option><option>Coyoacán</option><option>Xochimilco</option><option>Chapultepec</option>
+        </select>
+      </label>
+      <label class="campo"><span>Fecha</span><input type="date" name="fecha"></label>
+      <label class="campo"><span>Personas</span>
+        <select name="personas"><option>2 personas</option><option>1 persona</option><option>3 personas</option><option>4 personas</option><option>5 o más</option></select>
+      </label>
+      <button class="buscar" type="submit">Buscar <span aria-hidden="true">→</span></button>
+    </form>
+  </section>
+
+  <!-- Barrios: controles neumórficos -->
+  <fc-seccion id="barrios" titulado-por="t-barrios" clase="barrios">
+    <div class="barrios__cabeza">
+      <h2 id="t-barrios" class="h2">Explora por <em>barrio</em></h2>
+      <p class="texto">Cada barrio es otra ciudad. Elige por dónde empezar y armamos el día alrededor.</p>
+    </div>
+    <div class="chips" role="group" aria-label="Barrios">
+      <button class="chip" aria-pressed="true">Centro Histórico</button>
+      <button class="chip" aria-pressed="false">Roma y Condesa</button>
+      <button class="chip" aria-pressed="false">Coyoacán</button>
+      <button class="chip" aria-pressed="false">Xochimilco</button>
+      <button class="chip" aria-pressed="false">Chapultepec</button>
+      <button class="chip" aria-pressed="false">Polanco</button>
+    </div>
+  </fc-seccion>
+
+  <!-- Experiencias: bento con fotos y etiquetas de vidrio -->
+  <fc-seccion id="experiencias" titulado-por="t-exp">
+    <div class="cabeza">
+      <p class="eyebrow">Experiencias</p>
+      <h2 id="t-exp" class="h2">Lo esencial de la ciudad, <em>sin la prisa</em></h2>
+    </div>
+    <fc-bento etiqueta="ul" fila="alta">
+      <li class="tarjeta" data-fc-tam="grande">
+        <div class="foto" data-foto="centro-historico" role="img" aria-label="Zócalo y Catedral Metropolitana"></div>
+        <div class="tarjeta__info vidrio"><h3>Centro Histórico y Bellas Artes</h3><p>Del Zócalo al Palacio de Bellas Artes: murales, templos y la ciudad bajo la ciudad.</p></div>
+      </li>
+      <li class="tarjeta">
+        <div class="foto" data-foto="coyoacan" role="img" aria-label="Jardín Centenario en Coyoacán"></div>
+        <div class="tarjeta__info vidrio"><h3>Coyoacán</h3><p>Plazas, mercados y la Casa Azul.</p></div>
+      </li>
+      <li class="tarjeta" data-fc-tam="alto">
+        <div class="foto" data-foto="xochimilco" role="img" aria-label="Trajineras en Xochimilco al amanecer"></div>
+        <div class="tarjeta__info vidrio"><h3>Xochimilco al amanecer</h3><p>Los canales antes de que llegue la gente, en trajinera privada.</p></div>
+      </li>
+      <li class="tarjeta">
+        <div class="foto" data-foto="chapultepec" role="img" aria-label="Castillo de Chapultepec"></div>
+        <div class="tarjeta__info vidrio"><h3>Chapultepec</h3><p>Bosque, castillo y la vista sobre Reforma.</p></div>
+      </li>
+      <li class="tarjeta" data-fc-tam="ancho">
+        <div class="foto" data-foto="roma-condesa" role="img" aria-label="Calles arboladas de la Condesa"></div>
+        <div class="tarjeta__info vidrio"><h3>Roma y Condesa</h3><p>Art déco, cafés y cocina de autor, a pie.</p></div>
+      </li>
+      <li class="tarjeta" data-fc-tam="ancho">
+        <div class="foto" data-foto="antropologia" role="img" aria-label="Patio del Museo Nacional de Antropología"></div>
+        <div class="tarjeta__info vidrio"><h3>Museo Nacional de Antropología</h3><p>Una visita guiada por lo esencial, sin cansarte.</p></div>
+      </li>
+    </fc-bento>
+  </fc-seccion>
+
+  <!-- Cómo viajamos: dividido + rejilla con separadores -->
+  <fc-seccion id="como" titulado-por="t-como">
+    <fc-dividido proporcion="7:5" alinear="estirar">
+      <div class="como__texto">
+        <p class="eyebrow">Cómo viajamos</p>
+        <h2 id="t-como" class="h2">Un guía, un día, <em>tu ciudad</em></h2>
+        <p class="texto">Diseñamos cada recorrido alrededor de lo que te interesa. Nada de grupos grandes ni horarios fijos.</p>
+        <fc-rejilla etiqueta="ol" columnas="2" minimo="s" separadores clase="pasos">
+          <li><span class="num">01</span><h3>Nos cuentas qué te interesa</h3><p>Arte, comida, historia o todo junto.</p></li>
+          <li><span class="num">02</span><h3>Diseñamos tu día</h3><p>Ruta, tiempos y reservas resueltos.</p></li>
+          <li><span class="num">03</span><h3>Te recoge tu guía</h3><p>Una persona local, de principio a fin.</p></li>
+          <li><span class="num">04</span><h3>Ajustamos sobre la marcha</h3><p>Si algo te atrapa, nos quedamos.</p></li>
+        </fc-rejilla>
+      </div>
+      <div class="foto como__foto" data-foto="angel" role="img" aria-label="Ángel de la Independencia sobre Paseo de la Reforma"></div>
+    </fc-dividido>
+  </fc-seccion>
+
+  <!-- Cierre: fondo de la biblioteca con luz celeste -->
+  <section id="contacto" class="cierre fc-fondo-contenedor" aria-labelledby="t-cierre">
+    <fc-fondo capas="aurora halo rejilla" intensidad="media" mascara="radial"></fc-fondo>
+    <p class="eyebrow">Reserva</p>
+    <h2 id="t-cierre" class="cierre__titulo">Tu día en la ciudad empieza con <em>una conversación.</em></h2>
+    <p class="texto">Cuéntanos fechas y qué te gustaría ver. Te respondemos con una propuesta.</p>
+    <div class="cierre__acciones">
+      <fc-boton variante="solido" icono="flecha" href="#contacto">Planear mi viaje</fc-boton>
+      <fc-boton variante="fantasma" href="#contacto">Escribir por WhatsApp</fc-boton>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="pie__fila">
+    <span class="marca"><i aria-hidden="true"></i>Celeste</span>
+    <span class="pie__nota">Ciudad de México · Marca de prueba para el laboratorio de Fricode.</span>
+  </div>
+  <p class="pie__creditos" id="creditos"></p>
+</footer>
+</body>
+</html>

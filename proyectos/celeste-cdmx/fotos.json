@@ -1,0 +1,13 @@
+{
+  "_nota": "Ranuras de fotografía. Pon cada archivo en img/<id>.webp (o .jpg) y ejecuta node construir.mjs: el build la coloca y agrega su crédito al pie. Sin archivo, la ranura muestra un marcador honesto con el lugar.",
+  "fotos": [
+    { "id": "bellas-artes", "lugar": "Palacio de Bellas Artes al atardecer", "uso": "Hero (horizontal, 2400 × 1500 o más)", "credito": "" },
+    { "id": "centro-historico", "lugar": "Zócalo y Catedral Metropolitana", "uso": "Bento grande", "credito": "" },
+    { "id": "xochimilco", "lugar": "Trajineras en Xochimilco al amanecer", "uso": "Bento alto (vertical)", "credito": "" },
+    { "id": "coyoacan", "lugar": "Jardín Centenario, Coyoacán", "uso": "Bento", "credito": "" },
+    { "id": "chapultepec", "lugar": "Castillo de Chapultepec", "uso": "Bento", "credito": "" },
+    { "id": "roma-condesa", "lugar": "Calles arboladas de la Condesa", "uso": "Bento ancho", "credito": "" },
+    { "id": "antropologia", "lugar": "Patio del Museo Nacional de Antropología", "uso": "Bento ancho", "credito": "" },
+    { "id": "angel", "lugar": "Ángel de la Independencia sobre Reforma", "uso": "Sección Cómo viajamos (vertical)", "credito": "" }
+  ]
+}
