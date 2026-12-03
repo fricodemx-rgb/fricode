@@ -1,0 +1,942 @@
+{
+  "modulo": "15-responsive-layouts",
+  "version": "0.1.0",
+  "estadoDeclarado": "En revisión visual",
+  "estadoMaximo": "En revisión visual",
+  "fecha": "2026-12-03T03:15:00.108Z",
+  "entorno": "Playwright 1.63.0, Chromium 158.0.8127.36, Node v22.23.5",
+  "aprobado": false,
+  "resumen": {
+    "ok": 19,
+    "falla": 0,
+    "pendiente": 1,
+    "noEjecutado": 1,
+    "noAplica": 3
+  },
+  "pruebas": [
+    {
+      "nombre": "Consola limpia",
+      "estado": "ok",
+      "detalle": "html: 0 errores, 0 warnings, 0 peticiones fallidas · react: 0 errores, 0 warnings, 0 peticiones fallidas · revision: 0 errores, 0 warnings, 0 peticiones fallidas"
+    },
+    {
+      "nombre": "Registro de errores",
+      "estado": "ok",
+      "detalle": "Error provocado: registrado · promesa rechazada: registrada · panel de alerta: visible"
+    },
+    {
+      "nombre": "Visual (4 anchos)",
+      "estado": "ok",
+      "detalle": "Coincide con la referencia de regresión: 390px 0.000 %, 768px 0.000 %, 1280px 0.000 %, 1920px 0.000 %"
+    },
+    {
+      "nombre": "Sin scroll horizontal",
+      "estado": "ok",
+      "detalle": "html y react: sin desbordamiento en 390, 768, 1280, 1920 px"
+    },
+    {
+      "nombre": "Accesibilidad (axe)",
+      "estado": "ok",
+      "detalle": "WCAG 2.2 A/AA + buenas prácticas. html: 0 violaciones · react: 0 violaciones",
+      "datos": []
+    },
+    {
+      "nombre": "Teclado y foco visible",
+      "estado": "ok",
+      "detalle": "1/1 elementos alcanzables con Tab, todos con foco visible; los deshabilitados no reciben foco"
+    },
+    {
+      "nombre": "Clic en deshabilitado",
+      "estado": "no aplica",
+      "detalle": "Los layouts son estructura: no tienen controles ni estado deshabilitado."
+    },
+    {
+      "nombre": "Objetivos táctiles",
+      "estado": "no aplica",
+      "detalle": "Los layouts no son interactivos; los objetivos táctiles son del contenido que llevan dentro."
+    },
+    {
+      "nombre": "Estados interactivos",
+      "estado": "no aplica",
+      "detalle": "Los layouts no tienen hover, foco ni presión. Los sustituyen las pruebas propias: columnas por ancho de contenedor, orden de lectura del dividido invertido, ritmo de sección y sangrado."
+    },
+    {
+      "nombre": "Columnas por contenedor",
+      "estado": "ok",
+      "detalle": "75 mediciones (5 estilos × 5 casos × marcos de 360, 640 y 1040 px) con las columnas esperadas: rejilla 1/2/3, rejilla con separadores 1/2/4, bento 1/2/4, dividido apilado/apilado/2. La pantalla mide 2400 px en todas: solo cambia el contenedor.",
+      "datos": {
+        "medidas": [
+          {
+            "estilo": "corporativo-azul",
+            "caso": "rejilla",
+            "ancho": 360,
+            "columnas": 1
+          },
+          {
+            "estilo": "corporativo-azul",
+            "caso": "rejilla",
+            "ancho": 640,
+            "columnas": 2
+          },
+          {
+            "estilo": "corporativo-azul",
+            "caso": "rejilla",
+            "ancho": 1040,
+            "columnas": 3
+          },
+          {
+            "estilo": "corporativo-azul",
+            "caso": "separadores",
+            "ancho": 360,
+            "columnas": 1
+          },
+          {
+            "estilo": "corporativo-azul",
+            "caso": "separadores",
+            "ancho": 640,
+            "columnas": 2
+          },
+          {
+            "estilo": "corporativo-azul",
+            "caso": "separadores",
+            "ancho": 1040,
+            "columnas": 4
+          },
+          {
+            "estilo": "corporativo-azul",
+            "caso": "bento",
+            "ancho": 360,
+            "columnas": 1
+          },
+          {
+            "estilo": "corporativo-azul",
+            "caso": "bento",
+            "ancho": 640,
+            "columnas": 2
+          },
+          {
+            "estilo": "corporativo-azul",
+            "caso": "bento",
+            "ancho": 1040,
+            "columnas": 4
+          },
+          {
+            "estilo": "corporativo-azul",
+            "caso": "dividido",
+            "ancho": 360,
+            "columnas": 1
+          },
+          {
+            "estilo": "corporativo-azul",
+            "caso": "dividido",
+            "ancho": 640,
+            "columnas": 1
+          },
+          {
+            "estilo": "corporativo-azul",
+            "caso": "dividido",
+            "ancho": 1040,
+            "columnas": 2
+          },
+          {
+            "estilo": "corporativo-azul",
+            "caso": "invertido",
+            "ancho": 360,
+            "columnas": 1
+          },
+          {
+            "estilo": "corporativo-azul",
+            "caso": "invertido",
+            "ancho": 640,
+            "columnas": 1
+          },
+          {
+            "estilo": "corporativo-azul",
+            "caso": "invertido",
+            "ancho": 1040,
+            "columnas": 2
+          },
+          {
+            "estilo": "corporativo-azul",
+            "caso": "seccion",
+            "ancho": 360,
+            "columnas": null
+          },
+          {
+            "estilo": "corporativo-azul",
+            "caso": "seccion",
+            "ancho": 640,
+            "columnas": null
+          },
+          {
+            "estilo": "corporativo-azul",
+            "caso": "seccion",
+            "ancho": 1040,
+            "columnas": null
+          },
+          {
+            "estilo": "lujo-editorial",
+            "caso": "rejilla",
+            "ancho": 360,
+            "columnas": 1
+          },
+          {
+            "estilo": "lujo-editorial",
+            "caso": "rejilla",
+            "ancho": 640,
+            "columnas": 2
+          },
+          {
+            "estilo": "lujo-editorial",
+            "caso": "rejilla",
+            "ancho": 1040,
+            "columnas": 3
+          },
+          {
+            "estilo": "lujo-editorial",
+            "caso": "separadores",
+            "ancho": 360,
+            "columnas": 1
+          },
+          {
+            "estilo": "lujo-editorial",
+            "caso": "separadores",
+            "ancho": 640,
+            "columnas": 2
+          },
+          {
+            "estilo": "lujo-editorial",
+            "caso": "separadores",
+            "ancho": 1040,
+            "columnas": 4
+          },
+          {
+            "estilo": "lujo-editorial",
+            "caso": "bento",
+            "ancho": 360,
+            "columnas": 1
+          },
+          {
+            "estilo": "lujo-editorial",
+            "caso": "bento",
+            "ancho": 640,
+            "columnas": 2
+          },
+          {
+            "estilo": "lujo-editorial",
+            "caso": "bento",
+            "ancho": 1040,
+            "columnas": 4
+          },
+          {
+            "estilo": "lujo-editorial",
+            "caso": "dividido",
+            "ancho": 360,
+            "columnas": 1
+          },
+          {
+            "estilo": "lujo-editorial",
+            "caso": "dividido",
+            "ancho": 640,
+            "columnas": 1
+          },
+          {
+            "estilo": "lujo-editorial",
+            "caso": "dividido",
+            "ancho": 1040,
+            "columnas": 2
+          },
+          {
+            "estilo": "lujo-editorial",
+            "caso": "invertido",
+            "ancho": 360,
+            "columnas": 1
+          },
+          {
+            "estilo": "lujo-editorial",
+            "caso": "invertido",
+            "ancho": 640,
+            "columnas": 1
+          },
+          {
+            "estilo": "lujo-editorial",
+            "caso": "invertido",
+            "ancho": 1040,
+            "columnas": 2
+          },
+          {
+            "estilo": "lujo-editorial",
+            "caso": "seccion",
+            "ancho": 360,
+            "columnas": null
+          },
+          {
+            "estilo": "lujo-editorial",
+            "caso": "seccion",
+            "ancho": 640,
+            "columnas": null
+          },
+          {
+            "estilo": "lujo-editorial",
+            "caso": "seccion",
+            "ancho": 1040,
+            "columnas": null
+          },
+          {
+            "estilo": "aventura-bento",
+            "caso": "rejilla",
+            "ancho": 360,
+            "columnas": 1
+          },
+          {
+            "estilo": "aventura-bento",
+            "caso": "rejilla",
+            "ancho": 640,
+            "columnas": 2
+          },
+          {
+            "estilo": "aventura-bento",
+            "caso": "rejilla",
+            "ancho": 1040,
+            "columnas": 3
+          },
+          {
+            "estilo": "aventura-bento",
+            "caso": "separadores",
+            "ancho": 360,
+            "columnas": 1
+          },
+          {
+            "estilo": "aventura-bento",
+            "caso": "separadores",
+            "ancho": 640,
+            "columnas": 2
+          },
+          {
+            "estilo": "aventura-bento",
+            "caso": "separadores",
+            "ancho": 1040,
+            "columnas": 4
+          },
+          {
+            "estilo": "aventura-bento",
+            "caso": "bento",
+            "ancho": 360,
+            "columnas": 1
+          },
+          {
+            "estilo": "aventura-bento",
+            "caso": "bento",
+            "ancho": 640,
+            "columnas": 2
+          },
+          {
+            "estilo": "aventura-bento",
+            "caso": "bento",
+            "ancho": 1040,
+            "columnas": 4
+          },
+          {
+            "estilo": "aventura-bento",
+            "caso": "dividido",
+            "ancho": 360,
+            "columnas": 1
+          },
+          {
+            "estilo": "aventura-bento",
+            "caso": "dividido",
+            "ancho": 640,
+            "columnas": 1
+          },
+          {
+            "estilo": "aventura-bento",
+            "caso": "dividido",
+            "ancho": 1040,
+            "columnas": 2
+          },
+          {
+            "estilo": "aventura-bento",
+            "caso": "invertido",
+            "ancho": 360,
+            "columnas": 1
+          },
+          {
+            "estilo": "aventura-bento",
+            "caso": "invertido",
+            "ancho": 640,
+            "columnas": 1
+          },
+          {
+            "estilo": "aventura-bento",
+            "caso": "invertido",
+            "ancho": 1040,
+            "columnas": 2
+          },
+          {
+            "estilo": "aventura-bento",
+            "caso": "seccion",
+            "ancho": 360,
+            "columnas": null
+          },
+          {
+            "estilo": "aventura-bento",
+            "caso": "seccion",
+            "ancho": 640,
+            "columnas": null
+          },
+          {
+            "estilo": "aventura-bento",
+            "caso": "seccion",
+            "ancho": 1040,
+            "columnas": null
+          },
+          {
+            "estilo": "cinematico-surreal",
+            "caso": "rejilla",
+            "ancho": 360,
+            "columnas": 1
+          },
+          {
+            "estilo": "cinematico-surreal",
+            "caso": "rejilla",
+            "ancho": 640,
+            "columnas": 2
+          },
+          {
+            "estilo": "cinematico-surreal",
+            "caso": "rejilla",
+            "ancho": 1040,
+            "columnas": 3
+          },
+          {
+            "estilo": "cinematico-surreal",
+            "caso": "separadores",
+            "ancho": 360,
+            "columnas": 1
+          },
+          {
+            "estilo": "cinematico-surreal",
+            "caso": "separadores",
+            "ancho": 640,
+            "columnas": 2
+          },
+          {
+            "estilo": "cinematico-surreal",
+            "caso": "separadores",
+            "ancho": 1040,
+            "columnas": 4
+          },
+          {
+            "estilo": "cinematico-surreal",
+            "caso": "bento",
+            "ancho": 360,
+            "columnas": 1
+          },
+          {
+            "estilo": "cinematico-surreal",
+            "caso": "bento",
+            "ancho": 640,
+            "columnas": 2
+          },
+          {
+            "estilo": "cinematico-surreal",
+            "caso": "bento",
+            "ancho": 1040,
+            "columnas": 4
+          },
+          {
+            "estilo": "cinematico-surreal",
+            "caso": "dividido",
+            "ancho": 360,
+            "columnas": 1
+          },
+          {
+            "estilo": "cinematico-surreal",
+            "caso": "dividido",
+            "ancho": 640,
+            "columnas": 1
+          },
+          {
+            "estilo": "cinematico-surreal",
+            "caso": "dividido",
+            "ancho": 1040,
+            "columnas": 2
+          },
+          {
+            "estilo": "cinematico-surreal",
+            "caso": "invertido",
+            "ancho": 360,
+            "columnas": 1
+          },
+          {
+            "estilo": "cinematico-surreal",
+            "caso": "invertido",
+            "ancho": 640,
+            "columnas": 1
+          },
+          {
+            "estilo": "cinematico-surreal",
+            "caso": "invertido",
+            "ancho": 1040,
+            "columnas": 2
+          },
+          {
+            "estilo": "cinematico-surreal",
+            "caso": "seccion",
+            "ancho": 360,
+            "columnas": null
+          },
+          {
+            "estilo": "cinematico-surreal",
+            "caso": "seccion",
+            "ancho": 640,
+            "columnas": null
+          },
+          {
+            "estilo": "cinematico-surreal",
+            "caso": "seccion",
+            "ancho": 1040,
+            "columnas": null
+          },
+          {
+            "estilo": "fricode",
+            "caso": "rejilla",
+            "ancho": 360,
+            "columnas": 1
+          },
+          {
+            "estilo": "fricode",
+            "caso": "rejilla",
+            "ancho": 640,
+            "columnas": 2
+          },
+          {
+            "estilo": "fricode",
+            "caso": "rejilla",
+            "ancho": 1040,
+            "columnas": 3
+          },
+          {
+            "estilo": "fricode",
+            "caso": "separadores",
+            "ancho": 360,
+            "columnas": 1
+          },
+          {
+            "estilo": "fricode",
+            "caso": "separadores",
+            "ancho": 640,
+            "columnas": 2
+          },
+          {
+            "estilo": "fricode",
+            "caso": "separadores",
+            "ancho": 1040,
+            "columnas": 4
+          },
+          {
+            "estilo": "fricode",
+            "caso": "bento",
+            "ancho": 360,
+            "columnas": 1
+          },
+          {
+            "estilo": "fricode",
+            "caso": "bento",
+            "ancho": 640,
+            "columnas": 2
+          },
+          {
+            "estilo": "fricode",
+            "caso": "bento",
+            "ancho": 1040,
+            "columnas": 4
+          },
+          {
+            "estilo": "fricode",
+            "caso": "dividido",
+            "ancho": 360,
+            "columnas": 1
+          },
+          {
+            "estilo": "fricode",
+            "caso": "dividido",
+            "ancho": 640,
+            "columnas": 1
+          },
+          {
+            "estilo": "fricode",
+            "caso": "dividido",
+            "ancho": 1040,
+            "columnas": 2
+          },
+          {
+            "estilo": "fricode",
+            "caso": "invertido",
+            "ancho": 360,
+            "columnas": 1
+          },
+          {
+            "estilo": "fricode",
+            "caso": "invertido",
+            "ancho": 640,
+            "columnas": 1
+          },
+          {
+            "estilo": "fricode",
+            "caso": "invertido",
+            "ancho": 1040,
+            "columnas": 2
+          },
+          {
+            "estilo": "fricode",
+            "caso": "seccion",
+            "ancho": 360,
+            "columnas": null
+          },
+          {
+            "estilo": "fricode",
+            "caso": "seccion",
+            "ancho": 640,
+            "columnas": null
+          },
+          {
+            "estilo": "fricode",
+            "caso": "seccion",
+            "ancho": 1040,
+            "columnas": null
+          }
+        ]
+      }
+    },
+    {
+      "nombre": "Orden de lectura del dividido",
+      "estado": "ok",
+      "detalle": "30 casos: A es siempre el primer hijo del DOM (orden de lectura y de foco). Apilado (360 y 640 px), A va arriba; en ancho (1040 px), A va a la izquierda y, invertido, a la derecha."
+    },
+    {
+      "nombre": "Sección: ancho y sangrado",
+      "estado": "ok",
+      "detalle": "15 casos: el contenido mide min(ancho − 2 × margen, --fc-ancho) y deja al menos --fc-margen a cada lado; el hijo con data-fc-sangre mide todo el ancho de la sección.",
+      "datos": {
+        "seccion": [
+          {
+            "estilo": "corporativo-azul",
+            "marco": 360,
+            "seccion": 360,
+            "contenido": 280,
+            "izq": 40,
+            "esperado": 280,
+            "sangre": 360,
+            "margen": 40,
+            "padding": "0px"
+          },
+          {
+            "estilo": "corporativo-azul",
+            "marco": 640,
+            "seccion": 640,
+            "contenido": 560,
+            "izq": 40,
+            "esperado": 560,
+            "sangre": 640,
+            "margen": 40,
+            "padding": "0px"
+          },
+          {
+            "estilo": "corporativo-azul",
+            "marco": 1040,
+            "seccion": 1040,
+            "contenido": 960,
+            "izq": 40,
+            "esperado": 960,
+            "sangre": 1040,
+            "margen": 40,
+            "padding": "0px"
+          },
+          {
+            "estilo": "lujo-editorial",
+            "marco": 360,
+            "seccion": 360,
+            "contenido": 232,
+            "izq": 64,
+            "esperado": 232,
+            "sangre": 360,
+            "margen": 64,
+            "padding": "0px"
+          },
+          {
+            "estilo": "lujo-editorial",
+            "marco": 640,
+            "seccion": 640,
+            "contenido": 512,
+            "izq": 64,
+            "esperado": 512,
+            "sangre": 640,
+            "margen": 64,
+            "padding": "0px"
+          },
+          {
+            "estilo": "lujo-editorial",
+            "marco": 1040,
+            "seccion": 1040,
+            "contenido": 912,
+            "izq": 64,
+            "esperado": 912,
+            "sangre": 1040,
+            "margen": 64,
+            "padding": "0px"
+          },
+          {
+            "estilo": "aventura-bento",
+            "marco": 360,
+            "seccion": 360,
+            "contenido": 264,
+            "izq": 48,
+            "esperado": 264,
+            "sangre": 360,
+            "margen": 48,
+            "padding": "0px"
+          },
+          {
+            "estilo": "aventura-bento",
+            "marco": 640,
+            "seccion": 640,
+            "contenido": 544,
+            "izq": 48,
+            "esperado": 544,
+            "sangre": 640,
+            "margen": 48,
+            "padding": "0px"
+          },
+          {
+            "estilo": "aventura-bento",
+            "marco": 1040,
+            "seccion": 1040,
+            "contenido": 944,
+            "izq": 48,
+            "esperado": 944,
+            "sangre": 1040,
+            "margen": 48,
+            "padding": "0px"
+          },
+          {
+            "estilo": "cinematico-surreal",
+            "marco": 360,
+            "seccion": 360,
+            "contenido": 168,
+            "izq": 96,
+            "esperado": 168,
+            "sangre": 360,
+            "margen": 96,
+            "padding": "0px"
+          },
+          {
+            "estilo": "cinematico-surreal",
+            "marco": 640,
+            "seccion": 640,
+            "contenido": 448,
+            "izq": 96,
+            "esperado": 448,
+            "sangre": 640,
+            "margen": 96,
+            "padding": "0px"
+          },
+          {
+            "estilo": "cinematico-surreal",
+            "marco": 1040,
+            "seccion": 1040,
+            "contenido": 848,
+            "izq": 96,
+            "esperado": 848,
+            "sangre": 1040,
+            "margen": 96,
+            "padding": "0px"
+          },
+          {
+            "estilo": "fricode",
+            "marco": 360,
+            "seccion": 360,
+            "contenido": 312,
+            "izq": 24,
+            "esperado": 312,
+            "sangre": 360,
+            "margen": 24,
+            "padding": "0px"
+          },
+          {
+            "estilo": "fricode",
+            "marco": 640,
+            "seccion": 640,
+            "contenido": 592,
+            "izq": 24,
+            "esperado": 592,
+            "sangre": 640,
+            "margen": 24,
+            "padding": "0px"
+          },
+          {
+            "estilo": "fricode",
+            "marco": 1040,
+            "seccion": 1040,
+            "contenido": 992,
+            "izq": 24,
+            "esperado": 992,
+            "sangre": 1040,
+            "margen": 24,
+            "padding": "0px"
+          }
+        ]
+      }
+    },
+    {
+      "nombre": "Ritmo de sección (datos de Fricode)",
+      "estado": "ok",
+      "detalle": "Coincide con el CSS del sitio (±1.5 px): 390px → 100.3px (dato 100), margen 16.0px, contenido 358px · 700px → 120.5px (dato 120), margen 23.5px, contenido 653px · 1280px → 150.0px (dato 150), margen 30.0px, contenido 1220px. El 52px de tableta del sitio se ignora a propósito (ver tokens/semantica.json → _ritmo).",
+      "datos": {
+        "ritmo": [
+          {
+            "ancho": 390,
+            "esperado": 100,
+            "padding": 100.35,
+            "margen": 16,
+            "contenido": 358
+          },
+          {
+            "ancho": 700,
+            "esperado": 120,
+            "padding": 120.5,
+            "margen": 23.5,
+            "contenido": 653
+          },
+          {
+            "ancho": 1280,
+            "esperado": 150,
+            "padding": 150,
+            "margen": 30,
+            "contenido": 1220
+          }
+        ]
+      }
+    },
+    {
+      "nombre": "Expansión del adaptador HTML",
+      "estado": "ok",
+      "detalle": "Elementos <fc-…> que quedan tras cargar: 0 (15 secciones generadas). Un <fc-rejilla> añadido después también se expande a div.fc-rejilla con sus 2 hijos."
+    },
+    {
+      "nombre": "Hojas de revisión",
+      "estado": "ok",
+      "detalle": "Generadas: revision/corporativo-azul.png, revision/lujo-editorial.png, revision/aventura-bento.png, revision/cinematico-surreal.png, revision/fricode.png",
+      "datos": {
+        "hojas": [
+          "revision/corporativo-azul.png",
+          "revision/lujo-editorial.png",
+          "revision/aventura-bento.png",
+          "revision/cinematico-surreal.png",
+          "revision/fricode.png"
+        ]
+      }
+    },
+    {
+      "nombre": "Movimiento reducido",
+      "estado": "ok",
+      "detalle": "15 elementos: 0 se desplazaron con el puntero; duración máxima de transición/animación 0.00 ms (límite 200 ms)"
+    },
+    {
+      "nombre": "Rendimiento",
+      "estado": "ok",
+      "detalle": "Interacción de 3 s. CPU 1×: 60.0 fps / p95 16.7 ms / 0 long tasks. CPU 4× (gama baja simulada), 3 corridas: 60.0 fps / p95 16.7 ms / 0 long tasks · 59.7 fps / p95 16.8 ms / 0 long tasks · 60.0 fps / p95 16.8 ms / 0 long tasks. Criterio: mediana ≥55 fps y long tasks en ≤1 de 3 corridas.",
+      "datos": {
+        "normal": {
+          "fps": 60.00394864694321,
+          "p95": 16.700000000000273,
+          "largos": 0,
+          "frames": 186
+        },
+        "lentos": [
+          {
+            "fps": 60.00453367587773,
+            "p95": 16.700000000000273,
+            "largos": 0,
+            "frames": 189
+          },
+          {
+            "fps": 59.68866392894662,
+            "p95": 16.799999999999727,
+            "largos": 0,
+            "frames": 190
+          },
+          {
+            "fps": 60.00194292005645,
+            "p95": 16.800000000000182,
+            "largos": 0,
+            "frames": 189
+          }
+        ]
+      }
+    },
+    {
+      "nombre": "Paridad HTML / React",
+      "estado": "ok",
+      "detalle": "15 elementos: 0 con marcado distinto; diferencia de píxeles a 1280 px por intento: 0.000 %"
+    },
+    {
+      "nombre": "Peso",
+      "estado": "ok",
+      "detalle": "JS por entrada (incluye el núcleo que importa): core 2.42 KB · html 2.71 KB · react 2.92 KB — máx. 2.92 / 3 KB · CSS 0.96 / 2 KB (gzip; React no incluido, es dependencia externa)",
+      "datos": {
+        "rutas": {
+          "core": 2.4228515625,
+          "html": 2.7080078125,
+          "react": 2.923828125
+        },
+        "css": 0.955078125
+      }
+    },
+    {
+      "nombre": "Archivo único (artefacto)",
+      "estado": "ok",
+      "detalle": "26.8 KB, sin archivos locales; 15 elementos renderizados; consola limpia y estilos aplicados"
+    },
+    {
+      "nombre": "Contrato público",
+      "estado": "ok",
+      "detalle": "api.json coincide con el paquete construido (v0.1.0); CHANGELOG con entrada para 0.1.0"
+    },
+    {
+      "nombre": "Navegadores",
+      "estado": "no ejecutado",
+      "detalle": "Chromium: ejecutado (todas las pruebas anteriores) · Firefox: no ejecutado (navegador no instalado en este entorno) · WebKit: no ejecutado (navegador no instalado en este entorno)"
+    },
+    {
+      "nombre": "Evaluación visual",
+      "estado": "pendiente",
+      "detalle": "Director: media 4.00/5 (Fidelidad visual 4, Profundidad 4, Suavidad de animaciones 4, Consistencia tipográfica 4, Composición 4, Responsive 4, UX 4). Falta la aprobación visual del usuario.",
+      "datos": {
+        "registrada": true,
+        "media": 4,
+        "puntajes": {
+          "Fidelidad visual": 4,
+          "Profundidad": 4,
+          "Suavidad de animaciones": 4,
+          "Consistencia tipográfica": 4,
+          "Composición": 4,
+          "Responsive": 4,
+          "UX": 4
+        },
+        "usuario": null
+      }
+    },
+    {
+      "nombre": "Estado declarado",
+      "estado": "ok",
+      "detalle": "\"En revisión visual\" respaldado por la evidencia (máximo alcanzable hoy: \"En revisión visual\")",
+      "datos": {
+        "declarado": "En revisión visual",
+        "valido": true,
+        "faltantes": [],
+        "maximo": "En revisión visual"
+      }
+    }
+  ]
+}

@@ -56,6 +56,12 @@
     },
     "veredicto": "Apto para revisión visual del usuario: todos los criterios aplicables ≥ 4 (dos N/A justificados). Para Verificado faltan tu aprobación de v0.1.0 y ejecutar Firefox y WebKit (no instalados en este entorno)."
   },
-  "usuario": null,
+  "usuario": {
+    "aprobado": true,
+    "fecha": "2026-12-03",
+    "como": "Por chat. Recibió la demo en vivo (archivo único) y las 5 hojas de revisión, con la pregunta \"¿Apruebas cómo se ven los fondos, o quieres ajustes?\", y respondió: \"Continua\".",
+    "puntajes": null,
+    "nota": "Aprobación general sin calificación por criterio ni ajustes pedidos. No sube a Verificado: faltan Firefox y WebKit (no instalados en este entorno)."
+  },
   "historial": []
 }

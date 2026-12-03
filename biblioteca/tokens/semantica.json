@@ -20,7 +20,11 @@
     "sombra-hover": "Sombra de elevación en hover de los botones con caja (sólido, fantasma). 'none' si el estilo no usa sombras.",
     "lift": "Desplazamiento vertical en hover de los botones con caja (0px si el estilo no se eleva).",
     "glow": "Color de la luz ambiental (aurora): el acento del estilo usado como luz, nunca como texto.",
-    "luz": "Color del halo y del haz. En fondos oscuros, la luz más clara; en fondos claros, un tono del estilo (el blanco no se ve sobre blanco)."
+    "luz": "Color del halo y del haz. En fondos oscuros, la luz más clara; en fondos claros, un tono del estilo (el blanco no se ve sobre blanco).",
+    "ancho": "Ancho máximo del contenido de una sección.",
+    "margen": "Margen lateral mínimo entre el contenido y el borde de la pantalla.",
+    "seccion": "Espacio vertical arriba y abajo de cada sección (ritmo de la página).",
+    "hueco": "Separación entre columnas y celdas de rejillas y bentos."
   },
   "fuentesGoogle": "https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;1,400&family=Manrope:wght@400;500;600&family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500&family=Inter:wght@400;500;600;700;800&display=swap",
   "estilos": {
@@ -44,7 +48,11 @@
       "sombra-hover": "0 10px 24px -12px rgba(30, 42, 71, 0.45)",
       "lift": "-1px",
       "glow": "{steel}",
-      "luz": "{steel}"
+      "luz": "{steel}",
+      "ancho": "1200px",
+      "margen": "clamp(16px, 4vw, 40px)",
+      "seccion": "clamp(64px, 8vw, 112px)",
+      "hueco": "24px"
     },
     "lujo-editorial": {
       "ground": "{sand}",
@@ -66,7 +74,11 @@
       "sombra-hover": "0 14px 30px -16px rgba(28, 35, 38, 0.45)",
       "lift": "-1px",
       "glow": "{star}",
-      "luz": "{star}"
+      "luz": "{star}",
+      "ancho": "1280px",
+      "margen": "clamp(16px, 5vw, 64px)",
+      "seccion": "clamp(72px, 10vw, 144px)",
+      "hueco": "20px"
     },
     "aventura-bento": {
       "ground": "{paper}",
@@ -88,7 +100,11 @@
       "sombra-hover": "0 10px 22px -12px rgba(11, 15, 25, 0.35)",
       "lift": "-1px",
       "glow": "{accent}",
-      "luz": "{accent}"
+      "luz": "{accent}",
+      "ancho": "1240px",
+      "margen": "clamp(16px, 4vw, 48px)",
+      "seccion": "clamp(56px, 7vw, 104px)",
+      "hueco": "16px"
     },
     "cinematico-surreal": {
       "ground": "{dusk}",
@@ -110,7 +126,11 @@
       "sombra-hover": "none",
       "lift": "0px",
       "glow": "{peach}",
-      "luz": "{pearl}"
+      "luz": "{pearl}",
+      "ancho": "1440px",
+      "margen": "clamp(20px, 6vw, 96px)",
+      "seccion": "clamp(80px, 12vw, 176px)",
+      "hueco": "32px"
     },
     "fricode": {
       "ground": "{void}",
@@ -132,11 +152,16 @@
       "sombra-hover": "{shadow-button-hover}",
       "lift": "-2px",
       "glow": "{brand-purple}",
-      "luz": "{ink}"
+      "luz": "{ink}",
+      "ancho": "1220px",
+      "margen": "clamp(16px, 2.5vw + 6px, 24px)",
+      "seccion": "clamp(100px, 6.5vw + 75px, 150px)",
+      "hueco": "20px"
     }
   },
   "esquemaOscuro": [
     "cinematico-surreal",
     "fricode"
-  ]
+  ],
+  "_ritmo": "Origen de ancho, margen, seccion y hueco. Fricode: datos medidos de su CSS (nav máx. 1220px; secciones 150px en escritorio, 120px a ≤700px y 100px a ≤480px; margen 24/20/16px); el clamp pasa por esos tres puntos e ignora el 52px de tableta del sitio, que rompe el ritmo. Su hueco (20px) es propuesta. Corporativo, Lujo, Bento y Cinemático: PROPUESTA del estudio derivada de su ficha (densidad, radios y carácter), sin medición de un sitio real."
 }

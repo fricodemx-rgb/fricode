@@ -1,0 +1,19 @@
+{
+  "id": "15",
+  "nombre": "Responsive Layouts",
+  "version": "0.1.0",
+  "estado": "En revisión visual",
+  "descripcion": "Cuatro primitivas de composición: Sección (ritmo vertical del estilo y rejilla de sangrado), Rejilla (columnas intrínsecas con máximo), Bento (4 → 2 → 1 por container queries) y Dividido (dos columnas con proporción que se apilan). Responden al ancho de su contenedor, no al de la pantalla; el ritmo lo pone cada estilo con --fc-ancho, --fc-margen, --fc-seccion y --fc-hueco. Un núcleo; adaptadores HTML (<fc-seccion>, <fc-rejilla>, <fc-bento>, <fc-dividido>, que se expanden a HTML semántico) y React.",
+  "produccion": [],
+  "qa": {
+    "selector": ".fc-seccion",
+    "paginas": { "html": "demo.html", "react": "demo-react.html", "revision": "revision.html" },
+    "revisionPropia": true,
+    "presupuestoKb": { "js": 3, "css": 2 },
+    "noAplica": {
+      "Clic en deshabilitado": "Los layouts son estructura: no tienen controles ni estado deshabilitado.",
+      "Objetivos táctiles": "Los layouts no son interactivos; los objetivos táctiles son del contenido que llevan dentro.",
+      "Estados interactivos": "Los layouts no tienen hover, foco ni presión. Los sustituyen las pruebas propias: columnas por ancho de contenedor, orden de lectura del dividido invertido, ritmo de sección y sangrado."
+    }
+  }
+}

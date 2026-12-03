@@ -151,5 +151,5 @@ El alias `@fricode/biblioteca` todavía no existe como paquete npm: hoy se impor
 | Estado declarado | **En revisión visual**, respaldado por la evidencia (prueba *Estado declarado* en ok) |
 | QA técnica | Sin fallas. Detalle y números en [`qa/reporte.md`](qa/reporte.md); historial en `qa/historial.jsonl` |
 | Evaluación del director | v0.1.0: media 4.00/5 (8 criterios aplicables en 4; Reflejos y Refracción N/A). Ver [`evaluacion.json`](evaluacion.json) |
-| Aprobación del usuario | **Pendiente** |
+| Aprobación del usuario | v0.1.0: aprobada por chat el 2026-12-03 ("Continua"), registrada en `evaluacion.json → usuario` |
 | Qué falta para `Verificado` | 1) Tu aprobación visual de v0.1.0. 2) Ejecutar la QA en Firefox y WebKit (no instalados en este entorno) |

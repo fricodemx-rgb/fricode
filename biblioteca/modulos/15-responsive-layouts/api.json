@@ -1,0 +1,319 @@
+{
+  "modulo": "15-responsive-layouts",
+  "version": "0.1.0",
+  "contrato": {
+    "clasesCss": [
+      "fc-bento",
+      "fc-bento--fila-alta",
+      "fc-bento--fila-baja",
+      "fc-bento__rejilla",
+      "fc-dividido",
+      "fc-dividido--4-8",
+      "fc-dividido--5-7",
+      "fc-dividido--7-5",
+      "fc-dividido--8-4",
+      "fc-dividido--estirar",
+      "fc-dividido--inicio",
+      "fc-dividido--invertido",
+      "fc-dividido__rejilla",
+      "fc-rejilla",
+      "fc-rejilla--1",
+      "fc-rejilla--2",
+      "fc-rejilla--3",
+      "fc-rejilla--4",
+      "fc-rejilla--5",
+      "fc-rejilla--6",
+      "fc-rejilla--min-l",
+      "fc-rejilla--min-m",
+      "fc-rejilla--min-s",
+      "fc-rejilla--min-xl",
+      "fc-rejilla--separadores",
+      "fc-seccion",
+      "fc-seccion--amplio",
+      "fc-seccion--estrecho",
+      "fc-seccion--pantalla"
+    ],
+    "elementosHtml": {
+      "fc-bento": {
+        "atributos": []
+      },
+      "fc-dividido": {
+        "atributos": []
+      },
+      "fc-rejilla": {
+        "atributos": []
+      },
+      "fc-seccion": {
+        "atributos": []
+      }
+    },
+    "exportaciones": {
+      "core": [
+        "ALINEACIONES",
+        "ALTOS_SECCION",
+        "ANCHOS_SECCION",
+        "DESCRIPTORES",
+        "ETIQUETAS_LISTA",
+        "ETIQUETAS_SECCION",
+        "FILAS",
+        "MINIMOS",
+        "PROPIEDADES",
+        "PROPORCIONES",
+        "RANURA",
+        "TAMANOS_BENTO",
+        "describirBento",
+        "describirDividido",
+        "describirRejilla",
+        "describirSeccion",
+        "normalizarBento",
+        "normalizarDividido",
+        "normalizarRejilla",
+        "normalizarSeccion",
+        "propsDesdeAtributos"
+      ],
+      "html": [
+        "FcBento",
+        "FcDividido",
+        "FcRejilla",
+        "FcSeccion",
+        "expandir",
+        "registrarFcLayouts"
+      ],
+      "react": [
+        "Bento",
+        "Dividido",
+        "Rejilla",
+        "Seccion"
+      ]
+    },
+    "propiedades": {
+      "bento": {
+        "clase": {
+          "atributo": "clase",
+          "descripcion": "Clases extra del proyecto.",
+          "tipo": "string"
+        },
+        "etiqueta": {
+          "atributo": "etiqueta",
+          "defecto": "div",
+          "descripcion": "Elemento HTML (ul/ol exigen hijos li).",
+          "tipo": "enum",
+          "valores": [
+            "div",
+            "ul",
+            "ol"
+          ]
+        },
+        "etiquetaAccesible": {
+          "atributo": "etiqueta-accesible",
+          "descripcion": "aria-label.",
+          "tipo": "string"
+        },
+        "fila": {
+          "atributo": "fila",
+          "defecto": "media",
+          "descripcion": "Alto mínimo de fila: baja 9rem · media 11rem · alta 14rem.",
+          "tipo": "enum",
+          "valores": [
+            "baja",
+            "media",
+            "alta"
+          ]
+        },
+        "id": {
+          "atributo": "id",
+          "descripcion": "id del elemento.",
+          "tipo": "string"
+        },
+        "tituladoPor": {
+          "atributo": "titulado-por",
+          "descripcion": "aria-labelledby (id del titular).",
+          "tipo": "string"
+        }
+      },
+      "dividido": {
+        "alinear": {
+          "atributo": "alinear",
+          "defecto": "centro",
+          "descripcion": "Alineación vertical.",
+          "tipo": "enum",
+          "valores": [
+            "centro",
+            "inicio",
+            "estirar"
+          ]
+        },
+        "clase": {
+          "atributo": "clase",
+          "descripcion": "Clases extra del proyecto.",
+          "tipo": "string"
+        },
+        "etiquetaAccesible": {
+          "atributo": "etiqueta-accesible",
+          "descripcion": "aria-label.",
+          "tipo": "string"
+        },
+        "id": {
+          "atributo": "id",
+          "descripcion": "id del elemento.",
+          "tipo": "string"
+        },
+        "invertir": {
+          "atributo": "invertir",
+          "defecto": false,
+          "descripcion": "Segundo hijo a la izquierda (solo visual).",
+          "tipo": "boolean"
+        },
+        "proporcion": {
+          "atributo": "proporcion",
+          "defecto": "1:1",
+          "descripcion": "Proporción de las dos columnas.",
+          "tipo": "enum",
+          "valores": [
+            "1:1",
+            "5:7",
+            "7:5",
+            "4:8",
+            "8:4"
+          ]
+        },
+        "tituladoPor": {
+          "atributo": "titulado-por",
+          "descripcion": "aria-labelledby (id del titular).",
+          "tipo": "string"
+        }
+      },
+      "rejilla": {
+        "clase": {
+          "atributo": "clase",
+          "descripcion": "Clases extra del proyecto.",
+          "tipo": "string"
+        },
+        "columnas": {
+          "atributo": "columnas",
+          "defecto": 3,
+          "descripcion": "Máximo de columnas.",
+          "max": 6,
+          "min": 1,
+          "tipo": "number"
+        },
+        "etiqueta": {
+          "atributo": "etiqueta",
+          "defecto": "div",
+          "descripcion": "Elemento HTML (ul/ol exigen hijos li).",
+          "tipo": "enum",
+          "valores": [
+            "div",
+            "ul",
+            "ol"
+          ]
+        },
+        "etiquetaAccesible": {
+          "atributo": "etiqueta-accesible",
+          "descripcion": "aria-label.",
+          "tipo": "string"
+        },
+        "id": {
+          "atributo": "id",
+          "descripcion": "id del elemento.",
+          "tipo": "string"
+        },
+        "minimo": {
+          "atributo": "minimo",
+          "defecto": "m",
+          "descripcion": "Ancho mínimo de columna: s 13rem · m 16rem · l 20rem · xl 24rem.",
+          "tipo": "enum",
+          "valores": [
+            "s",
+            "m",
+            "l",
+            "xl"
+          ]
+        },
+        "separadores": {
+          "atributo": "separadores",
+          "defecto": false,
+          "descripcion": "Líneas finas entre celdas.",
+          "tipo": "boolean"
+        },
+        "tituladoPor": {
+          "atributo": "titulado-por",
+          "descripcion": "aria-labelledby (id del titular).",
+          "tipo": "string"
+        }
+      },
+      "seccion": {
+        "alto": {
+          "atributo": "alto",
+          "defecto": "auto",
+          "descripcion": "\"pantalla\": al menos 100svh.",
+          "tipo": "enum",
+          "valores": [
+            "auto",
+            "pantalla"
+          ]
+        },
+        "ancho": {
+          "atributo": "ancho",
+          "defecto": "normal",
+          "descripcion": "Ancho del contenido.",
+          "tipo": "enum",
+          "valores": [
+            "normal",
+            "estrecho",
+            "amplio"
+          ]
+        },
+        "clase": {
+          "atributo": "clase",
+          "descripcion": "Clases extra del proyecto.",
+          "tipo": "string"
+        },
+        "etiqueta": {
+          "atributo": "etiqueta",
+          "defecto": "section",
+          "descripcion": "Elemento HTML.",
+          "tipo": "enum",
+          "valores": [
+            "section",
+            "div",
+            "header",
+            "footer",
+            "article",
+            "aside"
+          ]
+        },
+        "etiquetaAccesible": {
+          "atributo": "etiqueta-accesible",
+          "descripcion": "aria-label.",
+          "tipo": "string"
+        },
+        "id": {
+          "atributo": "id",
+          "descripcion": "id del elemento.",
+          "tipo": "string"
+        },
+        "tituladoPor": {
+          "atributo": "titulado-por",
+          "descripcion": "aria-labelledby (id del titular).",
+          "tipo": "string"
+        }
+      }
+    },
+    "variablesConsumidas": [
+      "--fc-ancho",
+      "--fc-hueco",
+      "--fc-line",
+      "--fc-margen",
+      "--fc-seccion"
+    ],
+    "variablesPersonalizables": [
+      "--fc-bento-fila",
+      "--fc-dividido-a",
+      "--fc-dividido-b",
+      "--fc-rejilla-min",
+      "--fc-rejilla-n",
+      "--fc-seccion-ancho"
+    ]
+  }
+}

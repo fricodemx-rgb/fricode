@@ -2,7 +2,7 @@
 
 Componentes reutilizables y verificados para los proyectos de Fricode. Se construye por etapas, con código real y pruebas reales.
 
-> **Estado actual: Etapa 1 en curso.** La Etapa 0 (cimientos) quedó aprobada por chat el 2026-12-03. Hay **dos** componentes, ambos en estado **En revisión visual**: `14 Premium Buttons v0.2.0` y `16 Background Effects v0.1.0` (la parte CSS; la de WebGL es de la Etapa 5). No hay ningún componente `Verificado` todavía. El estado real de cada módulo vive en su `modulo.json` y lo comprueba la QA.
+> **Estado actual: Etapa 1 en curso.** La Etapa 0 (cimientos) quedó aprobada por chat el 2026-12-03. Hay **tres** componentes, los tres en estado **En revisión visual**: `14 Premium Buttons v0.2.0`, `15 Responsive Layouts v0.1.0` y `16 Background Effects v0.1.0` (la parte CSS; la de WebGL es de la Etapa 5). La apariencia de 16 v0.1.0 ya tiene tu aprobación por chat; le faltan Firefox y WebKit. No hay ningún componente `Verificado` todavía. El estado real de cada módulo vive en su `modulo.json` y lo comprueba la QA.
 
 ---
 
@@ -52,6 +52,7 @@ biblioteca/
 │   ├── semantica.json        ← roles --fc-* y su valor en cada estilo
 │   └── estilos.css           ← GENERADO: un bloque [data-estilo="…"] por estilo
 ├── modulos/
+│   ├── 15-responsive-layouts/
 │   ├── 16-background-effects/
 │   └── 14-premium-buttons/   (todos los módulos tienen esta estructura)
 │       ├── modulo.json       ← id, versión, ESTADO declarado, presupuestos y páginas de QA
@@ -169,8 +170,8 @@ La QA técnica no aprueba un componente por sí sola. Son tres capas:
 | 12 | Hero Sections | 2 | Pendiente |
 | 13 | Interactive Cards | 2 | Pendiente |
 | 14 | [Premium Buttons](modulos/14-premium-buttons/README.md) | 0 → 1 | **En revisión visual · v0.2.0** |
-| 15 | Responsive Layouts | 1 | Pendiente |
-| 16 | [Background Effects](modulos/16-background-effects/README.md) | 1 (CSS) / 5 (WebGL) | **CSS: En revisión visual · v0.1.0** · WebGL: Pendiente |
+| 15 | [Responsive Layouts](modulos/15-responsive-layouts/README.md) | 1 | **En revisión visual · v0.1.0** |
+| 16 | [Background Effects](modulos/16-background-effects/README.md) | 1 (CSS) / 5 (WebGL) | **CSS: En revisión visual · v0.1.0** (apariencia aprobada por ti; faltan Firefox y WebKit) · WebGL: Pendiente |
 | 17 | Dashboard Components | 6 | Pendiente |
 | 18 | Luxury UI Components | 3 | Pendiente |
 | 19 | Forms (formularios: campos, validación, pasos) · añadido el 2026-12-03 | 1 | Pendiente |

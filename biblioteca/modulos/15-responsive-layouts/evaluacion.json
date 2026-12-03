@@ -1,0 +1,60 @@
+{
+  "modulo": "15-responsive-layouts",
+  "version": "0.1.0",
+  "rubrica": "1.0.0",
+  "director": {
+    "fecha": "2026-12-03",
+    "metodo": "Revisión de las 5 hojas de revisión (qa/revision/: cada primitiva en marcos de 360, 640 y 1040 px) y de la landing de cada estilo a 390, 768, 1280 y 1920 px, contrastadas con las mediciones automáticas (columnas por contenedor, orden de lectura, sección y sangrado, ritmo de Fricode contra los datos de su CSS).",
+    "evidencia": [
+      "revision/corporativo-azul.png",
+      "revision/lujo-editorial.png",
+      "revision/aventura-bento.png",
+      "revision/cinematico-surreal.png",
+      "revision/fricode.png",
+      "referencia/390.png",
+      "referencia/1280.png"
+    ],
+    "criterios": {
+      "fidelidad": {
+        "puntaje": 4,
+        "nota": "Cada estilo pone su ritmo: Fricode con los datos de su CSS (1220 px de ancho, secciones de 100/120/150 px medidas a 390/700/1280), Corporativo con sus 4 columnas separadas por líneas finas (de su ficha), Cinemático con mucho aire (hasta 176 px) y Bento compacto. No llega a 5: el ritmo de los cuatro estilos que no son Fricode es propuesta del estudio, no medición de un sitio real, y la demo usa marcadores en lugar de fotografías."
+      },
+      "iluminacion": {
+        "na": "Los layouts no tienen luz ni valor tonal propio: solo posicionan. El contraste y la jerarquía tonal son del contenido que llevan (y de los módulos que lo visten)."
+      },
+      "profundidad": {
+        "puntaje": 4,
+        "nota": "La profundidad que sí le toca al layout es de escala y de planos: en el bento, la celda grande manda y las normales acompañan; el sangrado (data-fc-sangre) separa el plano de fondo del plano del contenido. No llega a 5: no hay superposición de capas (contenido que se monta sobre una imagen), algo que Corporativo usa en su ficha y que este módulo aún no ofrece."
+      },
+      "reflejos": {
+        "na": "Los layouts no tienen material especular. Los reflejos se evaluarán en Liquid Glass (módulo 01) y Glassmorphism (módulo 02)."
+      },
+      "refraccion": {
+        "na": "Los layouts no son un material translúcido. La refracción se evaluará en Liquid Glass (módulo 01)."
+      },
+      "suavidad": {
+        "puntaje": 4,
+        "nota": "Los layouts no animan (prueba de movimiento reducido: 0 ms). Reflujo sin saltos de contenido: el cambio de columnas es instantáneo y estable al redimensionar; 60 fps a CPU 1× y 59.4–60 fps a CPU 4×, 0 long tasks. No llega a 5: el paso entre 1, 2 y 4 columnas del bento no tiene transición (View Transitions sería el siguiente paso, opcional)."
+      },
+      "tipografia": {
+        "puntaje": 4,
+        "nota": "El layout cuida la medida de lectura: el mínimo de columna (13–24 rem) impide columnas de 2 o 3 palabras por línea, y la sección 'estrecho' (46 rem) da ≈ 70 caracteres para texto largo. Los titulares de la demo usan la tipografía display de cada estilo. No llega a 5: el layout no ajusta tamaños tipográficos por contenedor (cqi); eso queda para cuando un módulo de tipografía lo pida."
+      },
+      "composicion": {
+        "puntaje": 4,
+        "nota": "La rejilla de sangrado centra el contenido con márgenes mínimos garantizados; el bento de 4 columnas compone grande + alto + dos normales + dos anchas sin huecos (dense). El dividido 5:7 y 4:8 da asimetría editorial sin perder alineación. No llega a 5: en Corporativo, con 7:5 a 1280 px, el titular de 14 caracteres por línea deja aire de sobra en la columna ancha; la proporción ideal depende del contenido y se elige por proyecto."
+      },
+      "responsive": {
+        "puntaje": 4,
+        "nota": "75 mediciones confirman las columnas esperadas por ancho de contenedor, con la pantalla fija a 2400 px. Corregido en esta revisión: en una columna el bento apilaba seis celdas de 176 px medio vacías; ahora miden según su contenido y solo la grande conserva altura. Sin scroll horizontal a 390/768/1280/1920 px. Probado solo en emulación Chromium."
+      },
+      "ux": {
+        "puntaje": 4,
+        "nota": "El orden de lectura y de foco nunca cambia: el dividido invertido solo mueve la posición visual en ancho y, apilado, respeta el DOM (30 casos medidos). Las regiones se nombran con titulado-por (aria-labelledby). El adaptador HTML no deja envolturas ni JS en marcha. No llega a 5: cambiar atributos de un <fc-…> después de cargar no tiene efecto (se expanden una vez); está documentado, pero puede sorprender."
+      }
+    },
+    "veredicto": "Apto para revisión visual del usuario: los 7 criterios aplicables en 4 (Iluminación, Reflejos y Refracción N/A, justificados). Para Verificado faltan tu aprobación de v0.1.0 y ejecutar Firefox y WebKit (no instalados en este entorno)."
+  },
+  "usuario": null,
+  "historial": []
+}

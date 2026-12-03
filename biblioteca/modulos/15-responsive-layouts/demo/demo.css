@@ -1,0 +1,122 @@
+/* Estilos solo de la página de demostración (no forman parte del componente).
+   El módulo solo pone la estructura; aquí se visten las celdas con los tokens de cada estilo. */
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #F4F4F2;
+  color: #16181D;
+  font: 400 1rem/1.6 "Inter Tight", system-ui, sans-serif;
+}
+.demo-cabecera {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: clamp(2rem, 6vw, 4.5rem) clamp(1rem, 4vw, 3rem) 2rem;
+}
+.demo-cabecera .demo-eyebrow { color: #5A5F6A; }
+.demo-cabecera h1 {
+  margin: 0;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.demo-intro { max-width: 62ch; margin: 1rem 0 0; color: #4A4F59; }
+.demo-volver { display: inline-block; margin-top: 1rem; color: #16181D; }
+
+/* Cada estilo es una landing completa a todo lo ancho. */
+.demo-estilo {
+  background: var(--fc-ground);
+  color: var(--fc-ink);
+  font-family: var(--fc-font-text);
+}
+.demo-estilo + .demo-estilo { border-top: 1px solid var(--fc-line); }
+.demo-seccion + .demo-seccion { padding-top: 0; }
+
+.demo-eyebrow {
+  margin: 0 0 1.25rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--fc-muted);
+}
+.demo-titulo {
+  margin: 0;
+  max-width: 14ch;
+  font-family: var(--fc-font-display);
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.demo-texto {
+  max-width: 44ch;
+  margin: 1.25rem 0 0;
+  font-size: clamp(1rem, 1.5vw, 1.125rem);
+  color: var(--fc-muted);
+}
+.demo-subtitulo {
+  margin: 0;
+  font-family: var(--fc-font-display);
+  font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+/* Lugar de la imagen: es un marcador honesto (no hay fotografías en el repositorio), con la luz del estilo. */
+.demo-medio {
+  position: relative;
+  display: grid;
+  align-items: start;
+  aspect-ratio: 4 / 3;
+  padding: 1.25rem;
+  overflow: hidden;
+  border-radius: var(--fc-radius-card);
+  border: 1px solid var(--fc-line);
+  background:
+    radial-gradient(120% 90% at 20% 110%, color-mix(in srgb, var(--fc-glow) 55%, transparent), transparent 70%),
+    linear-gradient(160deg, var(--fc-surface), var(--fc-ground));
+}
+.demo-medio__nota {
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: var(--fc-muted);
+}
+
+/* Celdas */
+.demo-celda {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: clamp(1.25rem, 2.4vw, 2rem);
+  background: var(--fc-surface);
+  border: 1px solid var(--fc-line);
+  border-radius: var(--fc-radius-card);
+}
+.demo-celda__titulo {
+  margin: 0;
+  font-family: var(--fc-font-display);
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+.demo-celda__texto { margin: 0; font-size: 0.9375rem; color: var(--fc-muted); }
+.fc-rejilla--separadores > .demo-celda {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding-block: 0.5rem;
+}
+.demo-celda--bento { justify-content: flex-end; }
+.demo-celda--bento[data-fc-tam='grande'] {
+  background:
+    radial-gradient(100% 80% at 100% 0%, color-mix(in srgb, var(--fc-glow) 30%, transparent), transparent 70%),
+    var(--fc-surface);
+}
+.demo-celda--bento[data-fc-tam='grande'] .demo-celda__titulo { font-size: clamp(1.5rem, 3vw, 2.25rem); letter-spacing: -0.02em; }
+
+[data-estilo='fricode'] .demo-titulo { font-weight: 800; letter-spacing: -0.06em; line-height: 0.95; }
+[data-estilo='fricode'] :is(.demo-subtitulo, .demo-celda__titulo) { font-weight: 700; letter-spacing: -0.03em; }
+[data-estilo='cinematico-surreal'] :is(.demo-titulo, .demo-subtitulo) { font-weight: 300; }
+[data-estilo='lujo-editorial'] :is(.demo-titulo, .demo-subtitulo) { font-weight: 400; }

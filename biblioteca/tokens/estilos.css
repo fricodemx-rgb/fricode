@@ -39,6 +39,10 @@
   --fc-lift: -1px;
   --fc-glow: var(--accent);
   --fc-luz: var(--accent);
+  --fc-ancho: 1240px;
+  --fc-margen: clamp(16px, 4vw, 48px);
+  --fc-seccion: clamp(56px, 7vw, 104px);
+  --fc-hueco: 16px;
   color-scheme: light;
 }
 
@@ -77,6 +81,10 @@
   --fc-lift: 0px;
   --fc-glow: var(--peach);
   --fc-luz: var(--pearl);
+  --fc-ancho: 1440px;
+  --fc-margen: clamp(20px, 6vw, 96px);
+  --fc-seccion: clamp(80px, 12vw, 176px);
+  --fc-hueco: 32px;
   color-scheme: dark;
 }
 
@@ -121,6 +129,10 @@
   --fc-lift: -1px;
   --fc-glow: var(--steel);
   --fc-luz: var(--steel);
+  --fc-ancho: 1200px;
+  --fc-margen: clamp(16px, 4vw, 40px);
+  --fc-seccion: clamp(64px, 8vw, 112px);
+  --fc-hueco: 24px;
   color-scheme: light;
 }
 
@@ -177,6 +189,10 @@
   --fc-lift: -2px;
   --fc-glow: var(--brand-purple);
   --fc-luz: var(--ink);
+  --fc-ancho: 1220px;
+  --fc-margen: clamp(16px, 2.5vw + 6px, 24px);
+  --fc-seccion: clamp(100px, 6.5vw + 75px, 150px);
+  --fc-hueco: 20px;
   color-scheme: dark;
 }
 
@@ -221,5 +237,9 @@
   --fc-lift: -1px;
   --fc-glow: var(--star);
   --fc-luz: var(--star);
+  --fc-ancho: 1280px;
+  --fc-margen: clamp(16px, 5vw, 64px);
+  --fc-seccion: clamp(72px, 10vw, 144px);
+  --fc-hueco: 20px;
   color-scheme: light;
 }

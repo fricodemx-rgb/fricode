@@ -1,0 +1,139 @@
+/* Layouts responsivos — núcleo visual compartido por todos los adaptadores.
+   Lee solo variables semánticas --fc-* (ancho, margen, seccion, hueco, line): cada estilo pone su ritmo.
+   Sin breakpoints de pantalla en Rejilla, Bento y Dividido: responden al ancho de SU contenedor
+   (rejilla intrínseca y container queries), así funcionan igual en una sección ancha o en una columna. */
+
+/* ── Sección ─────────────────────────────────────────────────────────────
+   Rejilla de sangrado: tres pistas (margen · contenido · margen). Todo hijo va a la pista central;
+   un hijo con data-fc-sangre ocupa todo el ancho (fotos, cintas, fondos). */
+.fc-seccion {
+  --fc-seccion-ancho: var(--fc-ancho, 1200px);
+  --_m: var(--fc-margen, 16px);
+  display: grid;
+  grid-template-columns:
+    [completo-start] minmax(var(--_m), 1fr)
+    [contenido-start] min(100% - 2 * var(--_m), var(--fc-seccion-ancho))
+    [contenido-end] minmax(var(--_m), 1fr) [completo-end];
+  align-content: start;
+  row-gap: calc(var(--fc-hueco, 24px) * 2.5);
+  padding-block: var(--fc-seccion, 96px);
+}
+.fc-seccion > * {
+  grid-column: contenido;
+  min-width: 0;
+}
+.fc-seccion > [data-fc-sangre] { grid-column: completo; }
+.fc-seccion--estrecho { --fc-seccion-ancho: 46rem; }
+.fc-seccion--amplio { --fc-seccion-ancho: calc(var(--fc-ancho, 1200px) + 12rem); }
+.fc-seccion--pantalla {
+  min-height: 100vh;
+  min-height: 100svh;
+  align-content: center;
+}
+
+/* ── Rejilla ─────────────────────────────────────────────────────────────
+   Tantas columnas como quepan con el mínimo, sin pasar del máximo: la columna nunca es menor que
+   --fc-rejilla-min ni que 1/n del ancho. Sin media queries. */
+.fc-rejilla {
+  --fc-rejilla-n: 3;
+  --fc-rejilla-min: 16rem;
+  --_g: var(--fc-hueco, 24px);
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, max(var(--fc-rejilla-min), (100% - (var(--fc-rejilla-n) - 1) * var(--_g)) / var(--fc-rejilla-n))), 1fr)
+  );
+  gap: var(--_g);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fc-rejilla > * { min-width: 0; }
+.fc-rejilla--1 { --fc-rejilla-n: 1; }
+.fc-rejilla--2 { --fc-rejilla-n: 2; }
+.fc-rejilla--3 { --fc-rejilla-n: 3; }
+.fc-rejilla--4 { --fc-rejilla-n: 4; }
+.fc-rejilla--5 { --fc-rejilla-n: 5; }
+.fc-rejilla--6 { --fc-rejilla-n: 6; }
+.fc-rejilla--min-s { --fc-rejilla-min: 13rem; }
+.fc-rejilla--min-m { --fc-rejilla-min: 16rem; }
+.fc-rejilla--min-l { --fc-rejilla-min: 20rem; }
+.fc-rejilla--min-xl { --fc-rejilla-min: 24rem; }
+/* Separadores: sin hueco, una línea fina a la izquierda y arriba de cada celda. Las líneas de la
+   primera columna y la primera fila caen fuera de la caja y se recortan: solo quedan las interiores. */
+.fc-rejilla--separadores {
+  --_g: 0px;
+  overflow: clip;
+}
+.fc-rejilla--separadores > * {
+  box-shadow: -1px 0 0 0 var(--fc-line, currentColor), 0 -1px 0 0 var(--fc-line, currentColor);
+}
+
+/* ── Bento ───────────────────────────────────────────────────────────────
+   1 columna (alto según contenido) · 2 desde 34rem de contenedor · 4 desde 56rem. Celdas: data-fc-tam="ancho | alto | grande".
+   grid-auto-flow: dense rellena los huecos que dejan las celdas grandes. */
+.fc-bento {
+  --fc-bento-fila: 11rem;
+  container-type: inline-size;
+}
+.fc-bento--fila-baja { --fc-bento-fila: 9rem; }
+.fc-bento--fila-alta { --fc-bento-fila: 14rem; }
+.fc-bento__rejilla {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: auto;
+  grid-auto-flow: row dense;
+  gap: var(--fc-hueco, 24px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fc-bento__rejilla > * { min-width: 0; }
+/* En una columna cada celda mide lo que su contenido: una pila de celdas altas y medio vacías
+   cansa en el teléfono. Solo la grande conserva presencia. */
+.fc-bento__rejilla > [data-fc-tam='grande'] { min-height: var(--fc-bento-fila); }
+@container (min-width: 34rem) {
+  .fc-bento__rejilla {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: minmax(var(--fc-bento-fila), auto);
+  }
+  .fc-bento__rejilla > [data-fc-tam='grande'] { min-height: 0; }
+  .fc-bento__rejilla > :is([data-fc-tam='ancho'], [data-fc-tam='grande']) { grid-column: span 2; }
+  .fc-bento__rejilla > :is([data-fc-tam='alto'], [data-fc-tam='grande']) { grid-row: span 2; }
+}
+@container (min-width: 56rem) {
+  .fc-bento__rejilla { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* ── Dividido ────────────────────────────────────────────────────────────
+   Dos columnas (proporción sobre 12) desde 45rem de contenedor; debajo, apiladas en el orden del DOM.
+   "invertido" cambia solo la posición visual en ancho: el orden de lectura y de foco no cambia. */
+.fc-dividido {
+  --fc-dividido-a: 1fr;
+  --fc-dividido-b: 1fr;
+  container-type: inline-size;
+}
+.fc-dividido--5-7 { --fc-dividido-a: 5fr; --fc-dividido-b: 7fr; }
+.fc-dividido--7-5 { --fc-dividido-a: 7fr; --fc-dividido-b: 5fr; }
+.fc-dividido--4-8 { --fc-dividido-a: 4fr; --fc-dividido-b: 8fr; }
+.fc-dividido--8-4 { --fc-dividido-a: 8fr; --fc-dividido-b: 4fr; }
+.fc-dividido__rejilla {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--fc-hueco, 24px) * 2);
+  align-items: center;
+}
+.fc-dividido--inicio > .fc-dividido__rejilla { align-items: start; }
+.fc-dividido--estirar > .fc-dividido__rejilla { align-items: stretch; }
+.fc-dividido__rejilla > * { min-width: 0; }
+@container (min-width: 45rem) {
+  .fc-dividido__rejilla {
+    grid-template-columns: minmax(0, var(--fc-dividido-a)) minmax(0, var(--fc-dividido-b));
+    column-gap: clamp(2rem, 6cqi, 6rem);
+  }
+  .fc-dividido--invertido > .fc-dividido__rejilla {
+    grid-template-columns: minmax(0, var(--fc-dividido-b)) minmax(0, var(--fc-dividido-a));
+  }
+  .fc-dividido--invertido > .fc-dividido__rejilla > :nth-child(1) { grid-area: 1 / 2; }
+  .fc-dividido--invertido > .fc-dividido__rejilla > :nth-child(2) { grid-area: 1 / 1; }
+}

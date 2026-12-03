@@ -1,0 +1,49 @@
+{
+  "modulo": "15-responsive-layouts",
+  "version": "0.1.0",
+  "estado": "En revisión visual",
+  "fecha": "2026-12-03T03:15:00.457Z",
+  "peerDependencies": {
+    "react": ">=19"
+  },
+  "qa": {
+    "fecha": "2026-12-03T03:15:00.108Z",
+    "version": "0.1.0",
+    "aprobado": false,
+    "pruebas": {
+      "Consola limpia": "ok",
+      "Registro de errores": "ok",
+      "Visual (4 anchos)": "ok",
+      "Sin scroll horizontal": "ok",
+      "Accesibilidad (axe)": "ok",
+      "Teclado y foco visible": "ok",
+      "Clic en deshabilitado": "no aplica",
+      "Objetivos táctiles": "no aplica",
+      "Estados interactivos": "no aplica",
+      "Columnas por contenedor": "ok",
+      "Orden de lectura del dividido": "ok",
+      "Sección: ancho y sangrado": "ok",
+      "Ritmo de sección (datos de Fricode)": "ok",
+      "Expansión del adaptador HTML": "ok",
+      "Hojas de revisión": "ok",
+      "Movimiento reducido": "ok",
+      "Rendimiento": "ok",
+      "Paridad HTML / React": "ok",
+      "Peso": "ok",
+      "Archivo único (artefacto)": "ok",
+      "Contrato público": "ok",
+      "Navegadores": "no ejecutado",
+      "Evaluación visual": "pendiente",
+      "Estado declarado": "ok"
+    }
+  },
+  "archivos": {
+    "core-BTuuNLV-.js": "sha256-X1qpMDF8FUEwxS4j+6Yjw3Xr0qbS4QxV3VvXSZxgTtU=",
+    "core.js": "sha256-a5RS2Jl4lWVFMfkm7BYkn9Rtl1hYU3+c1XjUOH2e/80=",
+    "estilos.css": "sha256-hb8pBzc8n+rTtCtvUbjQiCTiAb//Oymd2wJ9LPGWcvo=",
+    "html.js": "sha256-g92nEVqT98vmyyi6bp6er7ZMLvMqybN4t4jJXYy7paw=",
+    "react.js": "sha256-AUm1sYtwDKLVvcKu78HUS1pQFU31jQBdE/VJJFBhU+0=",
+    "demo.html": "sha256-hj2ocY6ykDCGE5SWEuxBbAp+L6h3QBKu6wkxAmvdFME=",
+    "api.json": "sha256-G0zZWB2eeABrDk33R4neOwYN/ZSnvMz9EOlRBwBQKjE="
+  }
+}
