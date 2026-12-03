@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pausa · Odontología sin prisas (ejemplo)</title>
+<meta name="description" content="Página de ejemplo de un consultorio dental: dinos qué te pasa y te explicamos qué va a pasar en tu primera cita.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..700&display=swap">
+<link rel="stylesheet" href="../../biblioteca/versiones/14-premium-buttons/0.2.0/estilos.css">
+<link rel="stylesheet" href="../../biblioteca/versiones/15-responsive-layouts/0.1.0/estilos.css">
+<link rel="stylesheet" href="../../biblioteca/versiones/19-forms/0.1.0/estilos.css">
+<link rel="stylesheet" href="./estilo.css">
+<link rel="stylesheet" href="./fotos.css">
+<script type="module" src="./main.js"></script>
+</head>
+<body data-estilo="pausa">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<aside class="aviso-demo" aria-label="Aviso">Página de ejemplo hecha por el estudio Fricode. No es un consultorio real: no pidas cita aquí.</aside>
+
+<header class="nav">
+  <a class="marca" href="#">Pausa <span class="marca__giro">odontología</span></a>
+  <nav class="menu" aria-label="Principal">
+    <a href="#primera-cita">Tu primera cita</a>
+    <a href="#tratamientos">Tratamientos</a>
+    <a href="#consultorio">El consultorio</a>
+  </nav>
+  <fc-boton variante="solido" icono="ninguno" href="#cita">Pedir cita</fc-boton>
+</header>
+
+<main id="contenido">
+  <!-- Hero: la pregunta es el hero. Elegir una respuesta explica la primera cita y prepara el formulario. -->
+  <section class="hero" aria-labelledby="t-hero">
+    <div class="hero__texto">
+      <h1 id="t-hero">¿Qué te trae al dentista?</h1>
+      <p class="hero__bajada">Elige lo que más se parece a lo que te pasa y te contamos qué haremos en tu primera cita.</p>
+
+      <div class="motivos" role="group" aria-label="Motivo de la consulta">
+        <button class="motivo" type="button" aria-pressed="true" data-motivo="dolor">Me duele una muela</button>
+        <button class="motivo" type="button" aria-pressed="false" data-motivo="revision">Toca revisión y limpieza</button>
+        <button class="motivo" type="button" aria-pressed="false" data-motivo="roto">Se me rompió un diente</button>
+        <button class="motivo" type="button" aria-pressed="false" data-motivo="estetica">Quiero mejorar mi sonrisa</button>
+        <button class="motivo" type="button" aria-pressed="false" data-motivo="ninos">Es para mi hija o hijo</button>
+      </div>
+
+      <div class="respuesta" aria-live="polite">
+        <div class="respuesta__cuerpo">
+          <h2 class="respuesta__titulo" id="t-respuesta">Primero quitamos el dolor</h2>
+          <p class="respuesta__texto" id="r-texto">Revisamos la muela, tomamos una radiografía si hace falta y buscamos la causa. Antes de hacer cualquier tratamiento te explicamos las opciones y lo que cuesta cada una.</p>
+        </div>
+        <fc-boton variante="solido" icono="ninguno" href="#cita" clase="respuesta__accion">Pedir cita para esto</fc-boton>
+      </div>
+    </div>
+    <div class="foto hero__foto" data-foto="consultorio" role="img" aria-label="Sala de tratamiento del consultorio"></div>
+  </section>
+
+  <!-- Tu primera cita: aquí la numeración sí es información (es una secuencia real). -->
+  <fc-seccion id="primera-cita" titulado-por="t-cita1">
+    <div class="cabeza">
+      <h2 id="t-cita1" class="h2">Tu primera cita, paso a paso</h2>
+      <p class="texto">Sin sorpresas: sabes qué va a pasar antes de sentarte en el sillón.</p>
+    </div>
+    <ol class="pasos">
+      <li><span class="pasos__n" aria-hidden="true">1</span><h3>Nos cuentas qué te pasa</h3><p>Desde cuándo, qué te molesta y si algo te da miedo. Si te pones nervioso, dilo: vamos a tu ritmo.</p></li>
+      <li><span class="pasos__n" aria-hidden="true">2</span><h3>Revisamos</h3><p>Exploración de dientes y encías, y radiografía solo si hace falta para ver lo que no se ve a simple vista.</p></li>
+      <li><span class="pasos__n" aria-hidden="true">3</span><h3>Te explicamos las opciones</h3><p>Qué encontramos, qué se puede hacer y cuánto cuesta cada opción, por escrito.</p></li>
+      <li><span class="pasos__n" aria-hidden="true">4</span><h3>Tú decides</h3><p>Puedes empezar ese mismo día o llevarte el plan a casa y pensarlo.</p></li>
+    </ol>
+  </fc-seccion>
+
+  <!-- Tratamientos: lista tipográfica con <details>, no tarjetas. -->
+  <fc-seccion id="tratamientos" titulado-por="t-trat" clase="tratamientos">
+    <fc-dividido proporcion="4:8" alinear="inicio">
+      <div class="cabeza cabeza--fija">
+        <h2 id="t-trat" class="h2">Tratamientos</h2>
+        <p class="texto">Qué es cada uno, en palabras simples. Ábrelos para leer más.</p>
+      </div>
+      <div class="lista">
+        <details name="trat">
+          <summary>Limpieza dental</summary>
+          <p>Quitamos el sarro y la placa que el cepillo no alcanza y pulimos los dientes. Es la base para prevenir caries y problemas de encías.</p>
+        </details>
+        <details name="trat">
+          <summary>Resinas (empastes)</summary>
+          <p>Cuando hay una caries, retiramos la parte dañada y rellenamos con resina del color de tu diente.</p>
+        </details>
+        <details name="trat">
+          <summary>Endodoncia</summary>
+          <p>Si la caries llegó al nervio, limpiamos el interior del diente y lo sellamos. Así se salva el diente en lugar de sacarlo.</p>
+        </details>
+        <details name="trat">
+          <summary>Extracciones y muelas del juicio</summary>
+          <p>Cuando un diente ya no se puede salvar o una muela del juicio da problemas, la retiramos con anestesia local.</p>
+        </details>
+        <details name="trat">
+          <summary>Coronas y puentes</summary>
+          <p>Una corona cubre y protege un diente muy dañado; un puente reemplaza uno que falta apoyándose en los de al lado.</p>
+        </details>
+        <details name="trat">
+          <summary>Implantes</summary>
+          <p>Un tornillo de titanio en el hueso hace de raíz para un diente nuevo. Es la opción más parecida a un diente propio.</p>
+        </details>
+        <details name="trat">
+          <summary>Ortodoncia y alineadores</summary>
+          <p>Brackets o alineadores transparentes para acomodar los dientes y mejorar la mordida.</p>
+        </details>
+        <details name="trat">
+          <summary>Blanqueamiento</summary>
+          <p>Aclara el tono de los dientes con un gel que se aplica en el consultorio o en casa con guardas a tu medida.</p>
+        </details>
+        <details name="trat">
+          <summary>Dentista para niñas y niños</summary>
+          <p>Revisiones, selladores y flúor para cuidar los dientes de leche y los primeros permanentes, sin prisas y explicándoles todo.</p>
+        </details>
+      </div>
+    </fc-dividido>
+  </fc-seccion>
+
+  <!-- El consultorio: fotos del usuario y opiniones reales (pendientes). -->
+  <fc-seccion id="consultorio" titulado-por="t-cons">
+    <div class="cabeza">
+      <h2 id="t-cons" class="h2">El consultorio</h2>
+      <p class="texto">Conoce a quien te va a atender antes de llegar.</p>
+    </div>
+    <div class="galeria">
+      <div class="foto galeria__a" data-foto="equipo" role="img" aria-label="La doctora o el doctor y su equipo"></div>
+      <div class="foto galeria__b" data-foto="recepcion" role="img" aria-label="Sala de espera"></div>
+      <div class="opiniones">
+        <h3>Opiniones de pacientes</h3>
+        <p>Aquí van reseñas reales, con permiso de cada paciente. No ponemos opiniones inventadas.</p>
+        <p class="pendiente">Dato pendiente: reseñas del consultorio</p>
+      </div>
+    </div>
+  </fc-seccion>
+
+  <!-- Pedir cita: formulario del módulo 19. El motivo llega elegido desde el hero. -->
+  <fc-seccion id="cita" titulado-por="t-form" clase="cita">
+    <fc-dividido proporcion="5:7" alinear="inicio">
+      <div class="cabeza cabeza--fija">
+        <h2 id="t-form" class="h2">Pedir cita</h2>
+        <p class="texto">Déjanos tus datos y te llamamos para acordar el día. Si te duele mucho, dilo en el comentario y buscamos un espacio lo antes posible.</p>
+        <p class="urgencia">¿Es urgente? Llama directo: <span class="pendiente">Dato pendiente: teléfono</span></p>
+      </div>
+      <div class="cita__tarjeta">
+        <fc-formulario titulado-por="t-form" id="formulario">
+          <fc-campo nombre="nombre" etiqueta="Nombre" requerido autocompletar="name"></fc-campo>
+          <fc-campo nombre="telefono" tipo="telefono" etiqueta="Teléfono" requerido ayuda="Te llamamos o escribimos por WhatsApp a este número."></fc-campo>
+          <fc-campo nombre="motivo" tipo="lista" etiqueta="Motivo" requerido>
+            <option value="dolor">Me duele una muela</option>
+            <option value="revision">Toca revisión y limpieza</option>
+            <option value="roto">Se me rompió un diente</option>
+            <option value="estetica">Quiero mejorar mi sonrisa</option>
+            <option value="ninos">Es para mi hija o hijo</option>
+            <option value="otro">Otro motivo</option>
+          </fc-campo>
+          <fc-opciones nombre="horario" etiqueta="¿Qué horario te acomoda?" requerido>
+            <option value="manana">Mañana</option>
+            <option value="tarde">Tarde</option>
+            <option value="igual">Me da igual</option>
+          </fc-opciones>
+          <fc-campo nombre="comentario" tipo="area" etiqueta="Comentario" filas="3" marcador="Por ejemplo: me duele al tomar frío"></fc-campo>
+          <div class="cita__acciones"><fc-boton variante="solido" icono="ninguno" tipo="submit">Pedir cita</fc-boton></div>
+        </fc-formulario>
+      </div>
+    </fc-dividido>
+  </fc-seccion>
+</main>
+
+<footer class="pie">
+  <div class="pie__marca">Pausa <span class="marca__giro">odontología</span></div>
+  <dl class="pie__datos">
+    <div><dt>Dirección</dt><dd class="pendiente">Dato pendiente</dd></div>
+    <div><dt>Teléfono y WhatsApp</dt><dd class="pendiente">Dato pendiente</dd></div>
+    <div><dt>Horario</dt><dd class="pendiente">Dato pendiente</dd></div>
+    <div><dt>Cédula profesional</dt><dd class="pendiente">Dato pendiente</dd></div>
+  </dl>
+  <p class="pie__nota" id="creditos"></p>
+</footer>
+</body>
+</html>
